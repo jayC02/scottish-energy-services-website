@@ -11,14 +11,15 @@ const { pinBase = '', showKey = true } = Astro.props;
 const { outside, groups } = buildDotMap();
 const glasgow = project(55.86, -4.25);
 
-type Label = { name: string; lat: number; lon: number; anchor?: 'start' | 'end'; dx?: number; dy?: number };
+type Label = { name: string; lat: number; lon: number; anchor?: 'start' | 'middle' | 'end'; dx?: number; dy?: number };
+// Offsets keep each name clear of the project pins and of the map edge at phone width.
 const labels: Label[] = [
   { name: 'Lerwick', lat: 60.15, lon: -1.15, dx: 12, dy: 5 },
   { name: 'Kirkwall', lat: 58.98, lon: -2.75, dx: 14, dy: 5 },
-  { name: 'Stornoway', lat: 58.2, lon: -6.95, anchor: 'end', dx: -6, dy: 5 },
+  { name: 'Stornoway', lat: 58.2, lon: -6.95, dx: -8, dy: -18 },
   { name: 'Inverness', lat: 57.48, lon: -4.22, dx: 10, dy: -8 },
   { name: 'Aberdeen', lat: 57.15, lon: -2.1, dx: 12, dy: 5 },
-  { name: 'Dundee', lat: 56.46, lon: -2.6, dx: 10, dy: 5 },
+  { name: 'Dundee', lat: 56.46, lon: -2.6, dx: 10, dy: -4 },
   { name: 'Edinburgh', lat: 55.95, lon: -2.45, dx: 8, dy: 0 },
   { name: 'Carlisle', lat: 54.89, lon: -3.5, anchor: 'end', dx: -8, dy: 5 },
   { name: 'Newcastle', lat: 54.98, lon: -1.4, dx: 10, dy: 5 },
@@ -61,7 +62,8 @@ const labels: Label[] = [
       <circle class="dot-map__pulse" cx={glasgow.x} cy={glasgow.y} r="9" />
       <circle class="dot-map__pulse dot-map__pulse--late" cx={glasgow.x} cy={glasgow.y} r="9" />
       <circle class="dot-map__core" cx={glasgow.x} cy={glasgow.y} r="7.5" />
-      <text x={glasgow.x - 14} y={glasgow.y + 6} text-anchor="end">Glasgow</text>
+      <!-- Above the office dot: the Paisley and Clydebank pins sit just to its west. -->
+      <text x={glasgow.x} y={glasgow.y - 20} text-anchor="middle">Glasgow</text>
     </g>
   </svg>
   {showKey && <figcaption class="dot-map__key">
@@ -138,6 +140,9 @@ const labels: Label[] = [
   .dot-map__pin text { fill: #fff; font-size: 16px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
   .dot-map__pin:is(:hover, :focus-visible) .dot-map__pin-dot { fill: var(--dot-glow); transform: scale(1.5); }
   .dot-map__pin:is(:hover, :focus-visible) text { opacity: 1; }
+  /* While a pin's name shows, fade the town names so the two never sit on top of each other. */
+  .dot-map__labels, .dot-map__base text { transition: opacity .2s ease; }
+  svg:has(.dot-map__pin:is(:hover, :focus-visible)) :is(.dot-map__labels, .dot-map__base text) { opacity: .12; }
 
   /* Hovering a region in the list dims everything else on the map. */
   svg[data-active] :is(.dot-map__dots, .dot-map__pin) { opacity: .2 !important; }
@@ -159,9 +164,9 @@ const labels: Label[] = [
   .dot-map__swatch--pin { background: var(--pin); }
 
   @media (max-width: 700px) {
-    .dot-map__labels text { font-size: 20px; }
-    .dot-map__base text { font-size: 25px; }
-    .dot-map__pin text { font-size: 21px; }
+    .dot-map__labels text { font-size: 17px; }
+    .dot-map__base text { font-size: 21px; }
+    .dot-map__pin text { font-size: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .dot-map__dots, .dot-map__labels text, .dot-map__pin { animation: none; }
