@@ -1,22 +1,11 @@
 ---
-// Homepage services: a list of every service beside one large preview that
-// follows the pointer or keyboard focus. Phones get the list with thumbnails.
-import { services, turnaroundOf, categoryLabel } from '../../data/services';
+// Homepage services: the photo-card grid, tightened to the shared homepage
+// scale (card radius, title weight, hairlines) in global.css.
+import { services, turnaroundOf } from '../../data/services';
 import { serviceVisuals } from '../../data/service-visuals';
 import { getServicePrice, startingPrice } from '../../data/pricing';
 import { turnaroundPromise } from '../../data/site';
 
-const items = services.map((service, index) => {
-  const price = getServicePrice(service.slug);
-  return {
-    service,
-    index: String(index + 1).padStart(2, '0'),
-    image: serviceVisuals[service.slug],
-    turnaround: turnaroundOf(service).short,
-    price: price ? startingPrice(price) : 'Tailored quote',
-    href: `/services/${service.slug}`
-  };
-});
 const hasClients = Astro.slots.has('clients');
 ---
 <section class="hs" aria-labelledby="services-heading">
@@ -34,76 +23,39 @@ const hasClients = Astro.slots.has('clients');
       </div>
     </header>
 
-    <div class="hs-browser" data-hs>
-      <ol class="hs-list">
-        {items.map((item, i) => (
-          <li>
-            <a class:list={['hs-row', { 'is-active': i === 0 }]} href={item.href} data-hs-item={i}>
-              <span class="hs-row__index" aria-hidden="true">{item.index}</span>
-              <span class="hs-row__thumb" aria-hidden="true">
-                <img src={item.image.small ?? item.image.src} alt="" width="96" height="72" loading="lazy" decoding="async" style={`object-position: ${item.image.position || '50% 45%'}`} />
-              </span>
-              <span class="hs-row__text">
-                <span class="hs-row__title">{item.service.title}</span>
-                <span class="hs-row__meta">{item.turnaround}<span aria-hidden="true"> · </span><span class="sr-only">, </span>{item.price}</span>
-                <span class="sr-only">. {item.service.short}</span>
-              </span>
-              <span class="hs-row__arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </span>
+    <ul class="hs-grid">
+      {services.map((service, index) => {
+        const image = serviceVisuals[service.slug];
+        const price = getServicePrice(service.slug);
+        return (
+          <li class="hs-card" data-animate style={`--d:${(index % 3) * 80}ms`}>
+            <a class="hs-card__link" href={`/services/${service.slug}`} aria-labelledby={`service-${service.slug}`}>
+              <div class="hs-card__media">
+                <img src={image.src} srcset={image.small ? `${image.small} ${image.smallWidth || 640}w, ${image.src} ${image.width || 1280}w` : undefined} sizes="(min-width: 1051px) 380px, (min-width: 661px) 46vw, 92vw" width={image.width || 1280} height={image.height || 720} alt="" loading="lazy" decoding="async" style={`object-position: ${image.position || '50% 45%'}`} />
+              </div>
+              <div class="hs-card__body">
+                <h3 id={`service-${service.slug}`}>{service.title}</h3>
+                <p class="hs-card__desc">{service.short}</p>
+                <div class="hs-card__meta">
+                  <span class="hs-card__speed">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    {turnaroundOf(service).short}
+                  </span>
+                  <span class:list={['hs-card__price', { 'hs-card__price--bespoke': !price }]}>{price ? startingPrice(price) : 'Tailored quote'}</span>
+                  <span class="hs-card__arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                </div>
+              </div>
             </a>
           </li>
-        ))}
-      </ol>
-
-      <!-- Decorative: the list above carries every link and description. -->
-      <div class="hs-preview" aria-hidden="true">
-        {items.map((item, i) => (
-          <a class:list={['hs-panel', { 'is-active': i === 0 }]} href={item.href} tabindex="-1" data-hs-panel={i}>
-            <span class="hs-panel__media">
-              <img src={item.image.src} srcset={item.image.small ? `${item.image.small} ${item.image.smallWidth || 640}w, ${item.image.src} ${item.image.width || 1280}w` : undefined} sizes="(min-width: 900px) 520px, 1px" alt="" width={item.image.width || 1280} height={item.image.height || 720} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={`object-position: ${item.image.position || '50% 45%'}`} />
-              <span class="hs-panel__tag">{categoryLabel(item.service.category)}</span>
-            </span>
-            <span class="hs-panel__body">
-              <span class="hs-panel__title">{item.service.title}</span>
-              <span class="hs-panel__desc">{item.service.short}</span>
-              <span class="hs-panel__meta">
-                <span class="hs-panel__speed">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                  {item.turnaround}
-                </span>
-                <span class="hs-panel__price">{item.price}</span>
-              </span>
-              <span class="hs-panel__cta">Explore service <span>→</span></span>
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
+        );
+      })}
+    </ul>
 
     <p class="hs-note">Prices exclude VAT. We confirm the scope and full fee before work begins. <a href="#pricing">See pricing</a>.</p>
   </div>
 </section>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-hs]').forEach((root) => {
-    const rows = [...root.querySelectorAll<HTMLElement>('[data-hs-item]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-hs-panel]')];
-    let current = 0;
-    const show = (index: number) => {
-      if (index === current) return;
-      rows[current]?.classList.remove('is-active');
-      panels[current]?.classList.remove('is-active');
-      rows[index]?.classList.add('is-active');
-      panels[index]?.classList.add('is-active');
-      current = index;
-    };
-    rows.forEach((row, index) => {
-      row.addEventListener('pointerenter', () => show(index));
-      row.addEventListener('focus', () => show(index));
-    });
-  });
-</script>
 
 <style>
   /* Rises over the bottom of the hero video as a rounded sheet, so the page
@@ -113,62 +65,36 @@ const hasClients = Astro.slots.has('clients');
   .hs-clients { margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); padding-bottom: clamp(1.5rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
   .hs-clients :global(.clients) { margin: 0; }
 
-  .hs-browser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  /* Cards */
+  .hs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .hs-card { min-width: 0; }
+  .hs-card__link { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; color: var(--navy); transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .3s ease; }
+  .hs-card__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #dfe7ee; }
+  .hs-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
+  .hs-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1.25rem 1rem; }
+  .hs-card h3 { margin: 0; font-size: 1.12rem; font-weight: var(--fw-title); letter-spacing: -.02em; line-height: 1.3; }
+  .hs-card__desc { display: -webkit-box; margin: .4rem 0 1rem; overflow: hidden; color: var(--muted); font-size: .88rem; line-height: 1.55; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .hs-card__meta { display: flex; align-items: center; gap: .9rem; margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .8rem; font-weight: 650; }
+  .hs-card__speed { display: inline-flex; align-items: center; gap: .35rem; color: var(--mint-strong); }
+  .hs-card__price { color: var(--navy); }
+  .hs-card__price--bespoke { color: var(--muted); font-weight: 550; }
+  .hs-card__arrow { display: grid; place-items: center; width: 32px; height: 32px; margin-left: auto; border: 1px solid #d5e0e9; border-radius: 999px; transition: background-color .3s ease, border-color .3s ease, color .3s ease, transform .45s var(--ease-out); }
+  .hs-card__link:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 
-  /* List */
-  .hs-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .hs-row { position: relative; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1.1rem .5rem 1.1rem 0; border-bottom: 1px solid var(--line); color: var(--navy); transition: padding-left .45s var(--ease-out); }
-  .hs-row::before { content: ''; position: absolute; left: -1px; top: 18%; bottom: 18%; width: 3px; border-radius: 3px; background: var(--mint); transform: scaleY(0); transition: transform .45s var(--ease-out); }
-  .hs-row__index { color: #b4c3cf; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; transition: color .3s ease; }
-  .hs-row__thumb { display: none; }
-  .hs-row__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .25rem 1rem; min-width: 0; }
-  .hs-row__title { font-size: clamp(1.05rem, 1.5vw, 1.22rem); font-weight: var(--fw-title); letter-spacing: -.02em; line-height: 1.3; transition: color .3s ease; }
-  .hs-row__meta { color: var(--muted); font-size: .84rem; font-weight: 550; white-space: nowrap; }
-  .hs-row__arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #d5e0e9; border-radius: 999px; color: var(--navy); transition: background-color .3s ease, border-color .3s ease, color .3s ease, transform .45s var(--ease-out); }
-  .hs-row.is-active { padding-left: .9rem; }
-  .hs-row.is-active::before { transform: scaleY(1); }
-  .hs-row.is-active .hs-row__index { color: var(--mint-strong); }
-  .hs-row.is-active .hs-row__title { color: var(--brand-strong); }
-  .hs-row.is-active .hs-row__arrow { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateX(3px); }
-  .hs-row:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
-
-  /* Preview */
-  .hs-preview { position: sticky; top: 110px; display: grid; }
-  .hs-panel { grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; color: var(--navy); box-shadow: 0 30px 60px -36px rgba(10, 34, 56, .4); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .45s ease, transform .6s var(--ease-out), visibility 0s linear .45s; }
-  .hs-panel.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .6s var(--ease-out), visibility 0s; }
-  .hs-panel__media { position: relative; display: block; aspect-ratio: 16 / 10.5; overflow: hidden; background: #dfe7ee; }
-  .hs-panel__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease-out); }
-  .hs-panel.is-active .hs-panel__media img { transform: scale(1); }
-  .hs-panel__tag { position: absolute; left: 1rem; top: 1rem; padding: .35rem .7rem; border-radius: 999px; background: rgba(10, 34, 56, .72); color: #fff; font-size: .74rem; font-weight: 650; backdrop-filter: blur(6px); }
-  .hs-panel__body { display: flex; flex-direction: column; gap: .6rem; padding: 1.4rem 1.5rem 1.5rem; }
-  .hs-panel__title { font-size: 1.35rem; font-weight: var(--fw-title); letter-spacing: -.025em; line-height: 1.2; }
-  .hs-panel__desc { color: var(--muted); font-size: .94rem; line-height: 1.6; }
-  .hs-panel__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-top: .3rem; padding: .85rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .84rem; font-weight: 650; }
-  .hs-panel__speed { display: inline-flex; align-items: center; gap: .4rem; color: var(--mint-strong); }
-  .hs-panel__cta { display: inline-flex; gap: .45rem; margin-top: .3rem; color: var(--brand-strong); font-size: .92rem; font-weight: 700; }
+  @media (hover: hover) {
+    .hs-card__link:hover { transform: translateY(-4px); border-color: transparent; box-shadow: 0 26px 48px -26px rgba(10, 34, 56, .35); }
+    .hs-card__link:hover .hs-card__media img { transform: scale(1.05); }
+    .hs-card__link:hover h3 { color: var(--brand-strong); }
+    .hs-card__link:hover .hs-card__arrow { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateX(3px); }
+  }
 
   .hs-note { margin: 1.4rem 0 0; color: var(--muted); font-size: .8rem; }
   .hs-note a { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
 
-  @media (hover: hover) {
-    .hs-row:hover .hs-row__title { color: var(--brand-strong); }
-  }
-
-  /* Phones and small tablets: no preview, the list carries a thumbnail. */
-  @media (max-width: 900px) {
-    .hs-browser { grid-template-columns: 1fr; }
-    .hs-preview { display: none; }
-    .hs-row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: .9rem; padding: .85rem 0; }
-    .hs-row.is-active { padding-left: 0; }
-    .hs-row::before, .hs-row__index { display: none; }
-    .hs-row.is-active .hs-row__title { color: var(--navy); }
-    .hs-row.is-active .hs-row__arrow { background: transparent; border-color: #d5e0e9; color: var(--navy); transform: none; }
-    .hs-row__thumb { display: block; width: 72px; height: 54px; overflow: hidden; border-radius: 8px; background: #dfe7ee; }
-    .hs-row__thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .hs-row__text { grid-template-columns: minmax(0, 1fr); }
-  }
-
+  @media (max-width: 1050px) { .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 660px) { .hs-grid { grid-template-columns: 1fr; gap: 1rem; } }
   @media (prefers-reduced-motion: reduce) {
-    .hs-row, .hs-row::before, .hs-row__arrow, .hs-panel, .hs-panel__media img { transition: none; }
+    .hs-card__link, .hs-card__media img, .hs-card__arrow { transition: none; }
+    .hs-card__link:hover { transform: none; }
   }
 </style>
