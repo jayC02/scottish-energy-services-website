@@ -2,8 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQGroup from '../components/FAQGroup.astro';
 import { faqColumns } from '../data/faq-page';
+import { productionSite } from '../data/seo-routing.mjs';
+
+// Every question shown below, word for word, as FAQPage data.
+const faqSchema = {
+  '@type': 'FAQPage', '@id': `${productionSite}/faq#faq`, isPartOf: { '@id': `${productionSite}/faq#webpage` },
+  mainEntity: faqColumns.flat().flatMap(group => group.items).map(item => ({
+    '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer }
+  }))
+};
 ---
-<BaseLayout title="Energy & Building Compliance FAQs" description="Answers on Scottish EPCs, Section 63, SAP, SBEM, overheating and assessment timescales, with links to detailed service guidance.">
+<BaseLayout title="Energy & Building Compliance FAQs" description="Answers on Scottish EPCs, Section 63, SAP, SBEM, overheating and assessment timescales, with links to detailed service guidance." structuredData={faqSchema}>
   <section class="section faq-intro">
     <div class="container">
       <h1 class="section-title">FAQs</h1>

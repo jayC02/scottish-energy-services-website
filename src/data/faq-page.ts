@@ -40,7 +40,7 @@ const pricing: FaqGroup = {
     {
       question: 'How much does an assessment cost?',
       answer: pricingNote,
-      links: [{ label: 'View service starting prices', href: '/#pricing' }]
+      links: [{ label: 'View service starting prices', href: '/pricing' }]
     },
     { question: 'Do your advertised prices include VAT?', answer: `No. ${vatNote}` },
     {
@@ -113,4 +113,7 @@ const performance: FaqGroup = {
 };
 
 // Independent stacks avoid blank rows when an accordion in the other column opens.
+/** The pricing and turnaround answers, also shown and marked up on /pricing. */
+export const pricingFaqs = pricing;
+
 export const faqColumns: FaqGroup[][] = [[general, pricing, calculations], [compliance, performance]];

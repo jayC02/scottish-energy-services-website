@@ -43,7 +43,7 @@
 .home-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .home-eyebrow { display: inline-flex; align-items: center; gap: .7rem; margin: 0 0 1rem; color: var(--mint-strong); font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
 .home-eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; }
-.home-head h2 { margin: 0; max-width: 17ch; color: var(--navy); font-size: var(--heading-size); font-weight: var(--fw-display); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.home-head :is(h1, h2) { margin: 0; max-width: 17ch; color: var(--navy); font-size: var(--heading-size); font-weight: var(--fw-display); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
 .home-head p { margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
 .home-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; padding-bottom: .2rem; border-bottom: 2px solid var(--brand); color: var(--brand-strong); font-weight: 700; transition: gap .25s var(--ease-out); }
 .home-link:hover { gap: .85rem; }

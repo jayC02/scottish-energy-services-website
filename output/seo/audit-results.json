@@ -1,11 +1,9 @@
 {
-  "pages": 23,
-  "canonicalPages": 17,
-  "sitemapURLs": 17,
+  "pages": 58,
+  "canonicalPages": 52,
+  "sitemapURLs": 52,
   "errors": [],
-  "notes": [
-    "/: 0 H1s; homepage excluded from body edits by request"
-  ],
+  "notes": [],
   "routes": [
     {
       "path": "/404",
@@ -20,29 +18,29 @@
       "canonical": "https://www.scottishenergyservices.co.uk/",
       "title": "Building Energy Consultants Glasgow | Scottish Energy Services",
       "description": "Glasgow-based building energy consultants providing commercial EPCs, Section 63, SAP, SBEM, fire risk assessments and building modelling across Scotland.",
-      "h1": 0,
+      "h1": 1,
       "canonicalIndexable": true
     },
     {
       "path": "/about",
       "canonical": "https://www.scottishenergyservices.co.uk/about",
-      "title": "About Our Glasgow Consultancy | Scottish Energy Services",
-      "description": "Meet Scottish Energy Services: Glasgow-based energy assessment and building-compliance support for property owners, developers and professional teams.",
+      "title": "About Scottish Energy Services",
+      "description": "Around 15 years of energy assessment work from Glasgow. Meet SES and explore our services, project experience and energy assessor accreditation.",
       "h1": 1,
       "canonicalIndexable": true
     },
     {
       "path": "/areas",
       "canonical": "https://www.scottishenergyservices.co.uk/areas",
-      "title": "Glasgow, Edinburgh & UK Service Coverage | Scottish Energy Services",
-      "description": "Energy assessment coverage from Glasgow across Edinburgh, the Central Belt and wider Scotland. Contact SES to confirm survey availability for your site.",
+      "title": "Scotland & North England Coverage | Scottish Energy Services",
+      "description": "Energy assessments across all of Scotland and the north of England from our Glasgow office. EPCs, SAP, SBEM, Section 63 and fire risk assessments.",
       "h1": 1,
       "canonicalIndexable": true
     },
     {
       "path": "/commercial-epc-glasgow-scotland",
       "canonical": "https://www.scottishenergyservices.co.uk/services/commercial-epcs",
-      "title": "Commercial EPC Assessments Glasgow & Scotland | Scottish Energy Services",
+      "title": "Commercial EPCs Glasgow & Scotland | Scottish Energy Services",
       "description": "Commercial and non-domestic EPC assessments in Glasgow, Edinburgh and across Scotland. Survey, energy rating, lodgement and recommendations for owners and agents.",
       "h1": 1,
       "canonicalIndexable": false
@@ -52,6 +50,14 @@
       "canonical": "https://www.scottishenergyservices.co.uk/contact",
       "title": "Contact Our Glasgow Team | Scottish Energy Services",
       "description": "Contact Scottish Energy Services at 272 Bath St, Glasgow. Call 0141 255 1360 for EPC, Section 63, modelling and fire risk assessment enquiries.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/cookies",
+      "canonical": "https://www.scottishenergyservices.co.uk/cookies",
+      "title": "Cookie Policy | Scottish Energy Services",
+      "description": "Essential website technologies and your analytics and advertising choices.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -66,16 +72,40 @@
     {
       "path": "/fire-risk-assessments-scotland",
       "canonical": "https://www.scottishenergyservices.co.uk/services/fras",
-      "title": "Fire Risk Assessments Glasgow & Scotland | Scottish Energy Services",
+      "title": "Fire Risk Assessments Glasgow | Scottish Energy Services",
       "description": "Fire risk assessments in Glasgow and across Scotland for businesses, landlords and dutyholders. Premises inspection, clear findings and prioritised actions.",
       "h1": 1,
       "canonicalIndexable": false
     },
     {
+      "path": "/photo-credits",
+      "canonical": "https://www.scottishenergyservices.co.uk/photo-credits",
+      "title": "Image credits | Scottish Energy Services",
+      "description": "Sources and licences for the project photographs and other images used on the Scottish Energy Services website.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/pricing",
+      "canonical": "https://www.scottishenergyservices.co.uk/pricing",
+      "title": "EPC & Fire Risk Assessment Prices | Scottish Energy Services",
+      "description": "Starting prices for commercial and domestic EPCs, SAP, SBEM, Section 63, DECs, TM59 and fire risk assessments in Glasgow and across Scotland. Fees exclude VAT.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/privacy",
+      "canonical": "https://www.scottishenergyservices.co.uk/privacy",
+      "title": "Privacy Policy | Scottish Energy Services",
+      "description": "How Scottish Energy Services in Glasgow uses the enquiry, quote and project information you send to us.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects",
       "canonical": "https://www.scottishenergyservices.co.uk/projects",
-      "title": "Selected Projects | Scottish Buildings & Estates | Scottish Energy Services",
-      "description": "Explore selected Scottish Energy Services projects, including Glasgow Airport, the University of Edinburgh, St James Quarter, SEC Armadillo and Kelvingrove Art Gallery.",
+      "title": "Projects | Scottish Energy Services",
+      "description": "EPC, SAP, SBEM and compliance work for universities, venues, shopping centres, hotels and developments.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -114,15 +144,263 @@
     {
       "path": "/services",
       "canonical": "https://www.scottishenergyservices.co.uk/services",
-      "title": "Energy & Building Compliance Services Scotland | Scottish Energy Services",
-      "description": "Commercial EPCs, Section 63, SAP, SBEM, DSM, TM59, DECs and fire risk assessments from Glasgow, with service coverage across Scotland and the UK.",
+      "title": "Energy Assessment Services Scotland | Scottish Energy Services",
+      "description": "Commercial EPCs, Section 63, SAP, SBEM, DSM, TM59, DECs and fire risk assessments from Glasgow, with reports within 48 hours of the site visit.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/terms",
+      "canonical": "https://www.scottishenergyservices.co.uk/terms",
+      "title": "Website Terms | Scottish Energy Services",
+      "description": "Terms that apply when you use the website of Scottish Energy Services, a Glasgow-based building energy consultancy.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/adventure-planet-paisley",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/adventure-planet-paisley",
+      "title": "Adventure Planet | Scottish Energy Services",
+      "description": "Adventure Planet, Paisley: SBEM calculation work for the New Sneddon Street project. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/aldi-stores",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/aldi-stores",
+      "title": "ALDI stores | Scottish Energy Services",
+      "description": "ALDI stores (across scotland): Commercial and as built EPC work for store projects. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/banchory-business-park",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/banchory-business-park",
+      "title": "Banchory Business Park | Scottish Energy Services",
+      "description": "Banchory Business Park: SBEM calculations for Blocks 1\u20134 at Burn O\u2019Bennie Road. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/clyde-shopping-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/clyde-shopping-centre",
+      "title": "Clyde Shopping Centre | Scottish Energy Services",
+      "description": "Clyde Shopping Centre, Clydebank: EPC assessments for retail units across the centre. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/covault-polmadie",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/covault-polmadie",
+      "title": "CoVault Polmadie | Scottish Energy Services",
+      "description": "CoVault Polmadie, Glasgow: SBEM calculations and commercial EPC assessment. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/crossbasket-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/crossbasket-hotel",
+      "title": "Crossbasket Hotel | Scottish Energy Services",
+      "description": "Crossbasket Hotel, South Lanarkshire: SBEM assessment work for the hotel project. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/forum-shopping-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/forum-shopping-centre",
+      "title": "The Forum Shopping Centre | Scottish Energy Services",
+      "description": "The Forum Shopping Centre, Wallsend: Commercial EPC assessment for shopping centre premises. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/glasgow-airport",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/glasgow-airport",
+      "title": "Glasgow Airport | Scottish Energy Services",
+      "description": "Glasgow Airport: Commercial EPC assessments for airport buildings. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/glasgow-life",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/glasgow-life",
+      "title": "Glasgow Life | Scottish Energy Services",
+      "description": "Glasgow Life: EPC assessments across museums, cultural venues and leisure facilities. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/kelvingrove-art-gallery",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/kelvingrove-art-gallery",
+      "title": "Kelvingrove Art Gallery | Scottish Energy Services",
+      "description": "Kelvingrove Art Gallery, Glasgow: Commercial EPC work at Kelvingrove Art Gallery and Museum. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/love-loan-glasgow",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/love-loan-glasgow",
+      "title": "Love Loan commercial units | Scottish Energy Services",
+      "description": "Love Loan commercial units, Glasgow: SBEM calculations for Units 2 and 3 at Love Loan. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/moda-springside",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/moda-springside",
+      "title": "Moda Springside | Scottish Energy Services",
+      "description": "Moda Springside, Edinburgh: SAP calculations and EPC work for the residential development. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/motherwell-shopping-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/motherwell-shopping-centre",
+      "title": "Motherwell Shopping Centre | Scottish Energy Services",
+      "description": "Motherwell Shopping Centre: Commercial EPC assessment work for shopping centre premises. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/mowi-ardessie",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/mowi-ardessie",
+      "title": "MOWI Ardessie | Scottish Energy Services",
+      "description": "MOWI Ardessie: SBEM calculations for a broodstock facility. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/old-courthouse-campbeltown",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/old-courthouse-campbeltown",
+      "title": "The Old Courthouse | Scottish Energy Services",
+      "description": "The Old Courthouse, Campbeltown: SBEM calculation work for the Old Courthouse in Campbeltown. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/rusacks-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/rusacks-hotel",
+      "title": "Rusacks Hotel | Scottish Energy Services",
+      "description": "Rusacks Hotel, St Andrews: As built EPC assessment for the hotel. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/rutherglen-glencairn-fc",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/rutherglen-glencairn-fc",
+      "title": "Rutherglen Glencairn FC | Scottish Energy Services",
+      "description": "Rutherglen Glencairn FC: SBEM calculation work for the football club project. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/scarborough-college-boarding-house",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/scarborough-college-boarding-house",
+      "title": "Scarborough College boarding house | Scottish Energy Services",
+      "description": "Scarborough College boarding house: SBEM calculations for the college boarding house project. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/seaton-house-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/seaton-house-hotel",
+      "title": "Seaton House Hotel | Scottish Energy Services",
+      "description": "Seaton House Hotel, St Andrews: Commercial EPC assessment for the hotel. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/sec-armadillo",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/sec-armadillo",
+      "title": "SEC Armadillo | Scottish Energy Services",
+      "description": "SEC Armadillo, Glasgow: Commercial EPC assessment for the SEC Armadillo. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/spice-direct-warehouse",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/spice-direct-warehouse",
+      "title": "Spice Direct warehouse | Scottish Energy Services",
+      "description": "Spice Direct warehouse, Glasgow: SBEM calculation work for warehouse premises on London Road. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/st-bees-boarding-house",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/st-bees-boarding-house",
+      "title": "St Bees boarding house | Scottish Energy Services",
+      "description": "St Bees boarding house: SBEM energy calculation work for a boarding house project. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/st-enoch-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/st-enoch-centre",
+      "title": "St Enoch Centre | Scottish Energy Services",
+      "description": "St Enoch Centre, Glasgow: Commercial EPC, Section 63 and DEC assessment work. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/st-james-quarter",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/st-james-quarter",
+      "title": "St James Quarter | Scottish Energy Services",
+      "description": "St James Quarter, Edinburgh: EPC assessments for retail units at St James Quarter. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/station-house-glasgow",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/station-house-glasgow",
+      "title": "Station House | Scottish Energy Services",
+      "description": "Station House, Glasgow: SAP and U-value calculations for Station House at St Enoch Square. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/theatre-royal-glasgow",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/theatre-royal-glasgow",
+      "title": "Theatre Royal Glasgow | Scottish Energy Services",
+      "description": "Theatre Royal Glasgow: Commercial EPC work for the theatre. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/tytherington-high-school",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/tytherington-high-school",
+      "title": "Tytherington High School | Scottish Energy Services",
+      "description": "Tytherington High School: SBEM energy assessment work for the school project. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/university-of-edinburgh",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/university-of-edinburgh",
+      "title": "University of Edinburgh | Scottish Energy Services",
+      "description": "University of Edinburgh: EPC assessments for university buildings and accommodation. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/uws-ayr",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/uws-ayr",
+      "title": "UWS Ayr | Scottish Energy Services",
+      "description": "UWS Ayr: Commercial EPC work for the University of the West of Scotland. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/vita-edinburgh",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/vita-edinburgh",
+      "title": "Vita Edinburgh | Scottish Energy Services",
+      "description": "Vita Edinburgh: SBEM calculations for a student accommodation block. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
       "h1": 1,
       "canonicalIndexable": true
     },
     {
       "path": "/services/commercial-epcs",
       "canonical": "https://www.scottishenergyservices.co.uk/services/commercial-epcs",
-      "title": "Commercial EPC Assessments Glasgow & Scotland | Scottish Energy Services",
+      "title": "Commercial EPCs Glasgow & Scotland | Scottish Energy Services",
       "description": "Commercial and non-domestic EPC assessments in Glasgow, Edinburgh and across Scotland. Survey, energy rating, lodgement and recommendations for owners and agents.",
       "h1": 1,
       "canonicalIndexable": true
@@ -130,7 +408,7 @@
     {
       "path": "/services/decs",
       "canonical": "https://www.scottishenergyservices.co.uk/services/decs",
-      "title": "Display Energy Certificates Scotland | Scottish Energy Services",
+      "title": "Display Energy Certificate Scotland | Scottish Energy Services",
       "description": "Display Energy Certificates and operational ratings for Scotland\u2019s Section 63 reporting route. Energy-data review and annual reporting support for property teams.",
       "h1": 1,
       "canonicalIndexable": true
@@ -138,7 +416,7 @@
     {
       "path": "/services/domestic-epcs-and-legionellas",
       "canonical": "https://www.scottishenergyservices.co.uk/services/domestic-epcs-and-legionellas",
-      "title": "Domestic EPCs & Legionella Assessments Scotland | Scottish Energy Services",
+      "title": "Domestic EPCs & Legionella Scotland | Scottish Energy Services",
       "description": "Domestic EPC and Legionella risk assessment support for Scottish landlords, letting agents and homeowners. Separate evidence and reporting for each service.",
       "h1": 1,
       "canonicalIndexable": true
@@ -146,7 +424,7 @@
     {
       "path": "/services/dynamic-simulation-modelling-dsm",
       "canonical": "https://www.scottishenergyservices.co.uk/services/dynamic-simulation-modelling-dsm",
-      "title": "Dynamic Simulation Modelling Scotland | Scottish Energy Services",
+      "title": "Dynamic Simulation Modelling (DSM) | Scottish Energy Services",
       "description": "Dynamic simulation modelling for complex buildings in Scotland. Energy, HVAC, comfort and overheating studies with clear assumptions and design-stage reporting.",
       "h1": 1,
       "canonicalIndexable": true
@@ -154,7 +432,7 @@
     {
       "path": "/services/fras",
       "canonical": "https://www.scottishenergyservices.co.uk/services/fras",
-      "title": "Fire Risk Assessments Glasgow & Scotland | Scottish Energy Services",
+      "title": "Fire Risk Assessments Glasgow | Scottish Energy Services",
       "description": "Fire risk assessments in Glasgow and across Scotland for businesses, landlords and dutyholders. Premises inspection, clear findings and prioritised actions.",
       "h1": 1,
       "canonicalIndexable": true
@@ -162,7 +440,7 @@
     {
       "path": "/services/overheating-assessments-tm59",
       "canonical": "https://www.scottishenergyservices.co.uk/services/overheating-assessments-tm59",
-      "title": "TM59 Overheating Assessments Scotland | Scottish Energy Services",
+      "title": "TM59 Overheating Assessments | Scottish Energy Services",
       "description": "TM59 overheating assessments for Scottish residential designs. Review glazing, shading and ventilation through dynamic modelling before specifications are fixed.",
       "h1": 1,
       "canonicalIndexable": true

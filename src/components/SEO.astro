@@ -22,10 +22,13 @@ const graph: Record<string, unknown>[] = [
   { '@type': 'WebPage', '@id': `${url.href}#webpage`, url: url.href, name: fullTitle,
     description: seoDescription, inLanguage: 'en-GB', isPartOf: { '@id': siteId }, about: { '@id': orgId }, ...(dateModified ? { dateModified } : {}) }
 ];
-const normalisedPath = pathname.replace(/\/$/, '') || '/';
-if (['/', '/about', '/contact', '/quote', '/areas'].includes(normalisedPath)) {
+// The business and website entities go on every page: Service, CreativeWork and
+// WebPage nodes reference them by @id, and an @id only resolves within the same page.
+{
+  const logo = new URL('/images/ses-logo-icon.png', productionSite).href;
   graph.push({ '@type': 'ProfessionalService', '@id': orgId, name: siteConfig.name,
-    url: `${productionSite}/`, logo: new URL('/images/ses-logo-icon.png', productionSite).href,
+    url: `${productionSite}/`, logo, image: logo,
+    ...(siteConfig.sameAs.length ? { sameAs: siteConfig.sameAs } : {}),
     telephone: '+441412551360', email: siteConfig.email,
     address: { '@type': 'PostalAddress', streetAddress: '272 Bath St', addressLocality: 'Glasgow', postalCode: 'G2 4JR', addressCountry: 'GB' },
     areaServed: ['Scotland', 'North West England', 'North East England', 'Yorkshire and the Humber'].map(name => ({ '@type': 'AdministrativeArea', name })),

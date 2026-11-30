@@ -19,13 +19,18 @@ const groups = serviceCategories.map(category => ({
   })
 }));
 const lowest = Math.min(...services.map(service => getServicePrice(service.slug)?.amount ?? Infinity));
+
+// On /pricing this section leads the page, so its heading is the H1.
+interface Props { page?: boolean; }
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
 ---
-<section id="pricing" class="price" aria-labelledby="pricing-heading" data-price>
+<section id="pricing" class:list={['price', { 'price--page': page }]} aria-labelledby="pricing-heading" data-price>
   <div class="container">
     <header class="home-head">
       <div>
         <p class="home-eyebrow" data-animate="fade">Pricing</p>
-        <h2 id="pricing-heading" data-animate style="--d:80ms">Fixed fees, agreed before we start.</h2>
+        <Heading id="pricing-heading" data-animate style="--d:80ms">{page ? 'EPC, SAP, SBEM and fire risk assessment prices.' : 'Fixed fees, agreed before we start.'}</Heading>
       </div>
       <div data-animate style="--d:160ms">
         <p>Starting prices for standard assessments, from {gbp.format(lowest)} + VAT. We confirm your full fee once we know the property and scope.</p>

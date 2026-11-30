@@ -217,3 +217,19 @@ No new indexable guide or location route was created because current priority to
 - `src/pages/services/sbem-calculations.astro`
 - `src/pages/services/section-63-assessments.astro`
 - `vercel.json`
+
+## 14. November 2026 update (homepage redesign branch)
+
+The owner is now redesigning the homepage directly, so the September "protected homepage/projects" guard (before-snapshots and file hashes) is retired; `scripts/audit-seo.py` no longer checks it.
+
+- **Homepage H1:** the visible hero headline ("Energy assessments and building compliance.") is now the page's single H1; the logo above it is no longer a heading. No hidden text.
+- **Entity on every page:** the `/#organisation` ProfessionalService and `/#website` nodes are emitted on all pages, so Service, CreativeWork and WebPage references resolve. `siteConfig.sameAs` (empty) takes confirmed profile URLs when supplied.
+- **Service nodes:** descriptive `serviceType`; `areaServed` adds the three northern England regions only for commercial EPCs (the only service whose copy says so); `offers` carry the owner-supplied starting fee from `pricing.ts` as `minPrice`, ex VAT.
+- **FAQPage:** built word for word from the visible Q&As on each service page, `/faq` and `/pricing`. Google limits FAQ rich results to authoritative government/health sites; this is for parsing by Bing and AI assistants, not a rich-result claim.
+- **Sitemap lastmod:** only where a page records a review date (`review-dates.mjs`: services' `reviewed`, `/areas`).
+- **Titles/descriptions:** service titles shortened to ≤62 characters; project descriptions now name the project and place (130–158 characters); legal pages given real descriptions. The audit now enforces title ≤62 and description 70–165 on canonical pages, one non-empty H1 everywhere, and resolvable JSON-LD `@id` references.
+- **New:** `/pricing` (all starting prices, pricing FAQs, OfferCatalog); `/llms.txt` generated from site data; IndexNow key file and `npm run indexnow` (run after a deploy is live).
+- **Hero video:** poster image and a 720p phone encode (1.1 MB vs 6.6 MB); desktop keeps the 1080p original.
+- **Dependencies:** `npm audit fix` (non-breaking) cleared fast-uri and Vite advisories; 5 remain, all requiring the Astro 5 → 7 major upgrade, to be done as a separate tested change.
+
+Still needed from SES: Bing Webmaster Tools and Google Business Profile access, a fresh Search Console export, confirmed profile URLs for `sameAs`, named assessors and accreditation register links, project facts to enrich thin case studies, and review requests to clients.

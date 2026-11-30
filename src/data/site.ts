@@ -3,7 +3,12 @@ export const siteConfig = {
   phone: '0141 255 1360',
   email: 'info@scottishenergyservices.co.uk',
   address: '272 Bath St, Glasgow G2 4JR',
-  serviceArea: 'Based in Scotland, delivering energy and compliance services for residential and non-domestic projects across Scotland and the north of England.'
+  serviceArea: 'Based in Scotland, delivering energy and compliance services for residential and non-domestic projects across Scotland and the north of England.',
+  /**
+   * Official profiles for the business (Google Business Profile, LinkedIn, Companies House…).
+   * Emitted as schema.org sameAs on every page. Add only URLs SES has confirmed it owns.
+   */
+  sameAs: [] as string[]
 };
 
 export const navItems = [

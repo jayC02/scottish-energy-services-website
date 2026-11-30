@@ -1,9 +1,14 @@
 import { caseStudies } from './project-cases';
 import { regionAt, type RegionId } from './coverage-geo';
+import { coverageReviewedIso } from './review-dates.mjs';
 
 export type CoverageRegion = { id: RegionId; name: string; nation: 'Scotland' | 'North of England'; towns: string[] };
 
-export const coverageReviewed = { iso: '2026-11-07', label: 'November 2026' };
+// Also the sitemap lastmod for /areas: change the date in review-dates.mjs.
+export const coverageReviewed = {
+  iso: coverageReviewedIso,
+  label: new Date(coverageReviewedIso).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+};
 
 export const coverageRegions: CoverageRegion[] = [
   { id: 'central-belt', nation: 'Scotland', name: 'Central Belt', towns: ['Glasgow', 'Edinburgh', 'Stirling', 'Falkirk', 'Paisley', 'Livingston', 'Motherwell', 'Hamilton', 'Clydebank', 'Rutherglen'] },

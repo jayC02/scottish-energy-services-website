@@ -11,10 +11,14 @@ const smoothstep = (edge0, edge1, x) => {
 
 const ScrollExpand = ({
   src = '',
+  // Optional <source> list for videos, e.g. a smaller file for phones: [{ src, media }].
+  sources = [],
   mediaType = 'image',
   poster = '',
   alt = '',
   title = '',
+  // Element for the title. Use 'div' when the page's H1 lives in the overlay content.
+  titleAs: TitleTag = 'h1',
   scrollHint = '',
   startWidth = 42,
   startHeight = 58,
@@ -190,13 +194,16 @@ const ScrollExpand = ({
       <video
         ref={mediaRef}
         className="scroll-expand__media"
-        src={src}
-        poster={poster}
+        src={sources.length ? undefined : src}
+        poster={poster || undefined}
         autoPlay
         muted
         loop
         playsInline
-      />
+      >
+        {/* The first source whose media query matches plays, so list the smallest first. */}
+        {sources.map(source => <source key={source.src} src={source.src} media={source.media} type={source.type || 'video/mp4'} />)}
+      </video>
     ) : (
       <img ref={mediaRef} className="scroll-expand__media" src={src} alt={alt} draggable={false} />
     );
@@ -211,9 +218,9 @@ const ScrollExpand = ({
       <div ref={trackRef} className="scroll-expand__track">
         <div ref={stageRef} className="scroll-expand__stage">
           {title ? (
-            <h1 ref={titleRef} className="scroll-expand__title">
+            <TitleTag ref={titleRef} className="scroll-expand__title">
               {title}
-            </h1>
+            </TitleTag>
           ) : null}
           <div ref={frameRef} className="scroll-expand__frame">
             {media}

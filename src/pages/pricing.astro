@@ -1,0 +1,47 @@
+---
+// Starting prices for every service in one place, for people (and assistants)
+// asking "how much does a commercial EPC cost?". All figures come from data/pricing.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FAQGroup from '../components/FAQGroup.astro';
+import CTASection from '../components/CTASection.astro';
+import { pricingFaqs } from '../data/faq-page';
+import { services } from '../data/services';
+import { getServicePrice } from '../data/pricing';
+import { productionSite } from '../data/seo-routing.mjs';
+
+const pageUrl = `${productionSite}/pricing`;
+const offers = services.flatMap(service => {
+  const price = getServicePrice(service.slug);
+  return price ? [{
+    '@type': 'Offer', priceCurrency: 'GBP',
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: price.amount, priceCurrency: 'GBP', valueAddedTaxIncluded: false },
+    itemOffered: { '@type': 'Service', name: price.label, url: `${productionSite}/services/${service.slug}` }
+  }] : [];
+});
+const structuredData = [
+  { '@type': 'OfferCatalog', '@id': `${pageUrl}#prices`, name: 'Scottish Energy Services starting prices (excluding VAT)', itemListElement: offers },
+  { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, isPartOf: { '@id': `${pageUrl}#webpage` },
+    mainEntity: pricingFaqs.items.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
+];
+---
+<BaseLayout
+  title="EPC & Fire Risk Assessment Prices"
+  description="Starting prices for commercial and domestic EPCs, SAP, SBEM, Section 63, DECs, TM59 and fire risk assessments in Glasgow and across Scotland. Fees exclude VAT."
+  structuredData={structuredData}
+>
+  <PricingSection page />
+
+  <section class="section pricing-faq" aria-label="Pricing questions">
+    <div class="container pricing-faq__inner">
+      <FAQGroup group={pricingFaqs} />
+    </div>
+  </section>
+
+  <CTASection title="Get a fixed fee for your building" text="Send the address, the service you need and your deadline. We confirm the full fee before work begins." button="Request a quote" />
+</BaseLayout>
+
+<style>
+  .pricing-faq { padding-top: 0; background: #f5f8fb; padding-bottom: var(--section-space); }
+  .pricing-faq__inner { max-width: 820px; }
+</style>

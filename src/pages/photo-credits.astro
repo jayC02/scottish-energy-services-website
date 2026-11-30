@@ -7,7 +7,7 @@ import { serviceVisuals } from '../data/service-visuals';
 const credits = caseStudies.map(project => ({ project, image: projectImages[project.slug] })).filter(item => item.image?.credit);
 const serviceCredits = services.map(service => ({ service, image: serviceVisuals[service.slug] })).filter(item => item.image?.credit && !Object.values(projectImages).some(image => image.src === item.image.src));
 ---
-<BaseLayout title="Image credits" description="Sources and licences for images used by Scottish Energy Services.">
+<BaseLayout title="Image credits" description="Sources and licences for the project photographs and other images used on the Scottish Energy Services website.">
   <section class="section"><div class="container">
     <h1 class="section-title">Image credits</h1>
     <p class="lead">Image sources. Images are resized and cropped for display.</p>
