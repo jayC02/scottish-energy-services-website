@@ -5,6 +5,7 @@ import { services, turnaroundOf } from '../../data/services';
 import { serviceVisuals } from '../../data/service-visuals';
 import { getServicePrice, startingPrice } from '../../data/pricing';
 import { turnaroundPromise } from '../../data/site';
+import { coverageRegions } from '../../data/coverage';
 
 const hasClients = Astro.slots.has('clients');
 ---
@@ -22,6 +23,26 @@ const hasClients = Astro.slots.has('clients');
         <a class="home-link" href="/services">View all services <span aria-hidden="true">→</span></a>
       </div>
     </header>
+
+    <!-- The 48-hour promise wins work: keep it directly under the services heading. -->
+    <div class="hs-promise" style="--d:240ms" data-animate="scale">
+      <div class="hs-promise__figure">
+        <svg class="hs-promise__ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" class="hs-promise__track" />
+          <circle cx="60" cy="60" r="54" class="hs-promise__arc" />
+        </svg>
+        <span class="hs-promise__num"><span data-countup={turnaroundPromise.hours}>{turnaroundPromise.hours}</span><small>hrs</small></span>
+      </div>
+      <div class="hs-promise__copy">
+        <strong>From site visit to finished report in {turnaroundPromise.hours} hours.</strong>
+        <p>It’s our standard on every service, and Domestic EPCs and Legionella assessments are completed the same day. We agree the scope and fixed fee before we start.</p>
+      </div>
+      <ul class="hs-promise__points">
+        <li><span>{services.length}</span> specialist services</li>
+        <li><span>£</span> Fixed fee agreed upfront</li>
+        <li><span>{coverageRegions.length}</span> regions across Scotland and the north of England</li>
+      </ul>
+    </div>
 
     <ul class="hs-grid">
       {services.map((service, index) => {
@@ -65,6 +86,32 @@ const hasClients = Astro.slots.has('clients');
   .hs-clients { margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); padding-bottom: clamp(1.5rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
   .hs-clients :global(.clients) { margin: 0; }
 
+  /* 48-hour promise */
+  .hs-promise { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1.4rem, 3.5vw, 3rem); margin-bottom: clamp(2rem, 4vw, 3rem); padding: clamp(1.4rem, 3vw, 2rem) clamp(1.4rem, 3.5vw, 2.6rem); border-radius: var(--radius-card); background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(10, 34, 56, .55); }
+  .hs-promise::after { content: ''; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; background: var(--mint); opacity: .09; transform: rotate(18deg); pointer-events: none; }
+  .hs-promise__figure { position: relative; display: grid; place-items: center; width: 118px; height: 118px; flex: none; }
+  .hs-promise__ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .hs-promise__track, .hs-promise__arc { fill: none; stroke-width: 4; }
+  .hs-promise__track { stroke: rgba(255, 255, 255, .12); }
+  .hs-promise__arc { stroke: var(--mint); stroke-linecap: round; stroke-dasharray: 340; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease-out) .2s; }
+  :global(.motion-ready) .hs-promise[data-animate]:not(.is-in) .hs-promise__arc { stroke-dashoffset: 340; }
+  .hs-promise__num { display: flex; align-items: baseline; gap: .15rem; color: var(--mint); font-size: 2.9rem; font-weight: var(--fw-display); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hs-promise__num small { font-size: .85rem; font-weight: 700; letter-spacing: .02em; color: #fff; }
+  .hs-promise__copy strong { display: block; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: var(--fw-display); line-height: 1.25; letter-spacing: -.02em; }
+  .hs-promise__copy p { margin: .5rem 0 0; color: #b9cad8; font-size: .95rem; line-height: 1.6; max-width: 56ch; }
+  .hs-promise__points { position: relative; z-index: 1; display: grid; gap: .65rem; margin: 0; padding: 0 0 0 clamp(1.2rem, 3vw, 2.4rem); list-style: none; border-left: 1px solid rgba(255, 255, 255, .14); font-size: .9rem; font-weight: 650; white-space: nowrap; }
+  .hs-promise__points span { display: inline-grid; place-items: center; min-width: 2.1rem; height: 1.6rem; margin-right: .55rem; padding: 0 .35rem; border-radius: 4px; background: rgba(76, 175, 148, .14); color: var(--mint); font-size: .74rem; font-weight: 750; }
+  @media (max-width: 1050px) {
+    .hs-promise { grid-template-columns: auto minmax(0, 1fr); }
+    .hs-promise__points { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; padding: 1.1rem 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+  }
+  @media (max-width: 660px) {
+    .hs-promise { grid-template-columns: 1fr; }
+    .hs-promise__figure { width: 96px; height: 96px; }
+    .hs-promise__num { font-size: 2.3rem; }
+    .hs-promise__points { white-space: normal; }
+  }
+
   /* Cards */
   .hs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
   .hs-card { min-width: 0; }
@@ -94,7 +141,7 @@ const hasClients = Astro.slots.has('clients');
   @media (max-width: 1050px) { .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 660px) { .hs-grid { grid-template-columns: 1fr; gap: 1rem; } }
   @media (prefers-reduced-motion: reduce) {
-    .hs-card__link, .hs-card__media img, .hs-card__arrow { transition: none; }
+    .hs-card__link, .hs-card__media img, .hs-card__arrow, .hs-promise__arc { transition: none; }
     .hs-card__link:hover { transform: none; }
   }
 </style>
