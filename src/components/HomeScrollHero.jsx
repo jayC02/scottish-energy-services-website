@@ -19,8 +19,8 @@ export default function HomeScrollHero() {
         startRadius={22}
         endRadius={0}
         mediaZoom={1.08}
-        scrollDistance={0.377}
-        holdDistance={0.08}
+        scrollDistance={0.36}
+        holdDistance={0.04}
         smoothing={0.08}
         overlayScrim={0.38}
         useWindowScroll

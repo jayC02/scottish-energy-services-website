@@ -1,13 +1,27 @@
+/* Height = one screen + scrollDistance (0.36) + holdDistance (0.04) from
+   HomeScrollHero.jsx. Keep these in step: any extra here is dead scroll. */
 .home-scroll-hero {
   position: relative;
-  min-height: 166svh;
+  min-height: 140svh;
   background: #ffffff;
 }
 
 /* Reserve the ScrollExpand layout before React hydrates so the services
    section never flashes into the first viewport on initial load. */
 .home-scroll-hero .scroll-expand__track {
-  min-height: 166svh;
+  min-height: 140svh;
+}
+
+:root { --svc-sheet-overlap: 16svh; }
+
+@media (max-width: 720px) {
+  :root { --svc-sheet-overlap: 9svh; }
+}
+
+/* The services sheet rises over the bottom of the video (see .svc--sheet),
+   so centre the overlay copy in the part of the frame that stays visible. */
+.home-scroll-hero .scroll-expand__overlay {
+  padding-bottom: calc(6% + var(--svc-sheet-overlap, 16svh));
 }
 
 .home-scroll-hero .scroll-expand__stage {
