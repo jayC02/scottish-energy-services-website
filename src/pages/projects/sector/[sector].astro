@@ -1,0 +1,109 @@
+---
+// Indexed sector hub: what buildings in this sector need, featured case studies and
+// every archive project in the sector.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LogCard from '../../../components/LogCard.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { sectors, type Sector } from '../../../data/project-sectors';
+import { codeLabel, type Code } from '../../../data/project-log';
+import { projectsIn, caseStudiesIn } from '../../../data/project-archive';
+import { services } from '../../../data/services';
+
+export function getStaticPaths() { return sectors.map(sector => ({ params: { sector: sector.id }, props: { sector } })); }
+const { sector } = Astro.props as { sector: Sector };
+const projects = projectsIn(sector.id).sort((a, b) => b.toYear - a.toYear || a.title.localeCompare(b.title));
+const featured = caseStudiesIn(sector.id);
+const places = new Set(projects.map(project => project.place).filter(Boolean));
+const assessments = projects.reduce((sum, project) => sum + (project.count ?? 1), 0) + featured.length;
+const byCode = Object.entries(projects.reduce<Record<string, number>>((acc, project) => {
+  project.codes.forEach(code => { acc[code] = (acc[code] ?? 0) + 1; }); return acc;
+}, {})).sort((a, b) => b[1] - a[1]).slice(0, 4) as [Code, number][];
+const others = sectors.filter(item => item.id !== sector.id);
+---
+<BaseLayout title={sector.title} description={sector.description}>
+  <section class="sector-intro"><div class="container">
+    <nav class="sector-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/projects">Projects</a></nav>
+    <h1>{sector.title}</h1>
+    <p class="lead">{sector.intro}</p>
+    <ul class="sector-stats">
+      <li><strong>{projects.length + featured.length}</strong><span>projects listed</span></li>
+      <li><strong>{assessments}+</strong><span>assessments across them</span></li>
+      <li><strong>{places.size}</strong><span>towns and areas</span></li>
+      {byCode[0] && <li><strong>{byCode[0][1]}</strong><span>{codeLabel[byCode[0][0]]} projects</span></li>}
+    </ul>
+  </div></section>
+
+  <section class="sector-needs"><div class="container">
+    <h2>What {sector.label.toLowerCase()} buildings usually need</h2>
+    <div class="sector-needs__grid">
+      {sector.needs.map(need => {
+        const info = services.find(item => item.slug === need.service);
+        return <a class="sector-need" href={`/services/${need.service}`}>
+          <strong>{info?.title ?? need.service}</strong>
+          <span>{need.text}</span>
+          <em>About this service <span aria-hidden="true">→</span></em>
+        </a>;
+      })}
+    </div>
+  </div></section>
+
+  {featured.length > 0 && <section class="sector-featured"><div class="container">
+    <h2>Featured case studies</h2>
+    <div class="sector-grid sector-grid--cases">{featured.map(item => <ProjectCard project={item} compact />)}</div>
+  </div></section>}
+
+  <section class="sector-all" aria-labelledby="sector-all-heading"><div class="container">
+    <div class="sector-all__head">
+      <h2 id="sector-all-heading">All {projects.length} {sector.label.toLowerCase()} projects</h2>
+      <p>From our records since 2022, newest first. Select a project for the work involved.</p>
+    </div>
+    <div class="sector-grid">{projects.map(project => <LogCard project={project} />)}</div>
+  </div></section>
+
+  <section class="sector-others"><div class="container">
+    <h2>Other sectors</h2>
+    <ul>{others.map(item => <li><a href={`/projects/sector/${item.id}`}>{item.label} <span>{projectsIn(item.id).length + caseStudiesIn(item.id).length}</span></a></li>)}</ul>
+  </div></section>
+
+  <CTASection title={`Get a fixed quote for your ${sector.label.toLowerCase()} building`} text="Send the address, the service you need and your deadline. We confirm the full fee before work begins." button="Request a quote" />
+</BaseLayout>
+
+<style>
+  .sector-intro { padding: 2rem 0 2.6rem; border-bottom: 1px solid var(--border); background: var(--surface-soft); }
+  .sector-crumbs { display: flex; gap: .6rem; margin-bottom: 1.6rem; color: var(--muted); font-size: .8rem; }
+  .sector-crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  h1 { max-width: 22ch; margin: 0; color: var(--text-strong); font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: var(--fw-display); letter-spacing: -.035em; line-height: 1.08; }
+  .sector-intro .lead { max-width: 66ch; margin: 1rem 0 0; }
+  .sector-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 1.2rem 0 0; list-style: none; border-top: 1px solid var(--line); }
+  .sector-stats li { display: grid; gap: .2rem; }
+  .sector-stats strong { color: var(--navy); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: var(--fw-display); letter-spacing: -.04em; line-height: 1; }
+  .sector-stats li:first-child strong { color: var(--mint-strong); }
+  .sector-stats span { color: var(--muted); font-size: .86rem; }
+
+  section h2 { margin: 0 0 1.1rem; color: var(--navy); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: var(--fw-display); letter-spacing: -.025em; }
+  .sector-needs { padding: 2.8rem 0 1rem; }
+  .sector-needs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .sector-need { display: flex; flex-direction: column; gap: .45rem; padding: 1.2rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; color: var(--navy); transition: border-color .25s ease, box-shadow .35s var(--ease-out); }
+  .sector-need:hover { border-color: transparent; box-shadow: 0 18px 34px -22px rgba(10, 34, 56, .35); }
+  .sector-need strong { font-size: 1.02rem; font-weight: var(--fw-title); }
+  .sector-need span { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  .sector-need em { margin-top: auto; padding-top: .3rem; color: var(--brand-strong); font-size: .84rem; font-style: normal; font-weight: 650; }
+  .sector-featured { padding: 2rem 0 1rem; }
+  .sector-all { padding: 2rem 0 3rem; }
+  .sector-all__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; margin-bottom: 1.1rem; }
+  .sector-all__head h2 { margin: 0; }
+  .sector-all__head p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .sector-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .sector-others { padding: 0 0 2.5rem; }
+  .sector-others ul { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+  .sector-others a { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font-size: .9rem; font-weight: 650; }
+  .sector-others a:hover { border-color: var(--navy); }
+  .sector-others a span { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .35rem; border-radius: 999px; background: #eef3f7; color: var(--muted); font-size: .72rem; }
+
+  @media (max-width: 900px) {
+    .sector-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) { .sector-grid { grid-template-columns: 1fr; } }
+</style>

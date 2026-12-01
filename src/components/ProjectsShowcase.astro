@@ -1,6 +1,5 @@
 ---
 import AccordionGallery from './AccordionGallery/AccordionGallery.jsx';
-import TrackRecord from './TrackRecord.astro';
 import { projects } from '../data/projects';
 import { assessmentsAllTime, invoiced, floorTo } from '../data/track-record';
 
@@ -18,7 +17,6 @@ const n = new Intl.NumberFormat('en-GB');
       </p>
     </div>
 
-    <div class="projects-record"><TrackRecord tone="dark" /></div>
 
     <div class="projects-gallery-shell">
       <AccordionGallery
@@ -65,8 +63,6 @@ const n = new Intl.NumberFormat('en-GB');
   }
 
   .projects-view-all { display:inline-flex;gap:1.5rem;color:white;margin-top:1.5rem;padding:.4rem 0;border-bottom:1px solid #6f8599;font-size:.9rem; }
-
-  .projects-record { margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
 
   .projects-gallery-shell {
     border-top: 1px solid rgba(255, 255, 255, .14);

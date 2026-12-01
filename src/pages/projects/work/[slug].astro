@@ -1,0 +1,141 @@
+---
+// One page per archive project. Kept out of search indexes (noindex, not in the
+// sitemap): the shared template would read as mass-produced to Google, so the
+// indexed value lives on /projects and the sector pages, which link here.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LogCard from '../../../components/LogCard.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { projectLog, codeLabel, yearsLabel, type LoggedProject } from '../../../data/project-log';
+import { sectorById } from '../../../data/project-sectors';
+import { whatWeDid, summaryOf, relatedTo, caseStudiesIn, projectsIn } from '../../../data/project-archive';
+import { services, turnaroundOf } from '../../../data/services';
+import { quoteLink } from '../../../data/pricing';
+
+export function getStaticPaths() { return projectLog.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+const { project } = Astro.props as { project: LoggedProject };
+const sector = sectorById(project.sector);
+const serviceInfo = project.services.map(slug => services.find(item => item.slug === slug)!).filter(Boolean);
+const primary = serviceInfo[0];
+const { sameSector, samePlace } = relatedTo(project);
+const featured = caseStudiesIn(project.sector).slice(0, 3);
+const sectorCount = projectsIn(project.sector).length;
+const summary = summaryOf(project);
+---
+<BaseLayout title={project.title} description={summary.length > 158 ? summary.slice(0, 155) + '…' : summary} noindex>
+  <section class="work-intro"><div class="container">
+    <nav class="work-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/projects">Projects</a><span aria-hidden="true">/</span><a href={`/projects/sector/${sector.id}`}>{sector.label}</a></nav>
+    <p class="work-meta">{[project.place, sector.label, yearsLabel(project)].filter(Boolean).join(' · ')}</p>
+    <h1>{project.title}</h1>
+    <p class="lead">{summary}</p>
+  </div></section>
+
+  <section class="work-body"><div class="container work-layout">
+    <div class="work-main">
+      <h2>What we did</h2>
+      {project.codes.map(code => (
+        <div class="work-service">
+          <h3>{codeLabel[code]}</h3>
+          <p>{whatWeDid[code]}</p>
+        </div>
+      ))}
+      {/* The domestic service bundles EPCs and Legionella; its list would imply both were done. */}
+      {primary && primary.slug !== 'domestic-epcs-and-legionellas' && <div class="work-included">
+        <h3>Included with {primary.title}</h3>
+        <ul>{primary.whatIncluded.map(item => <li>{item}</li>)}</ul>
+        <p>{primary.intro}</p>
+      </div>}
+
+      <h2>About {sector.label.toLowerCase()} buildings</h2>
+      <p>{sector.intro}</p>
+      <ul class="work-needs">
+        {sector.needs.map(need => {
+          const info = services.find(item => item.slug === need.service);
+          return <li><a href={`/services/${need.service}`}>{info?.title ?? need.service}</a> {need.text}</li>;
+        })}
+      </ul>
+      <p><a class="work-link" href={`/projects/sector/${sector.id}`}>See all {sectorCount} {sector.label.toLowerCase()} projects <span aria-hidden="true">→</span></a></p>
+
+      <h2>How a job runs</h2>
+      <ol class="work-steps">
+        <li><strong>Tell us about the property.</strong> Send the address, the building type and your deadline.</li>
+        <li><strong>Fixed quote, agreed upfront.</strong> We confirm the scope and fee before any work starts.</li>
+        <li><strong>We visit the site or review the drawings.</strong> Surveys for existing buildings; drawings and specifications for new builds.</li>
+        <li><strong>Report within 48 hours.</strong> From the site visit, or from receiving complete drawings for design-stage work.</li>
+      </ol>
+    </div>
+
+    <aside class="work-facts" aria-label="Project facts">
+      <dl>
+        {project.place && <div><dt>Location</dt><dd>{project.place}</dd></div>}
+        <div><dt>Sector</dt><dd><a href={`/projects/sector/${sector.id}`}>{sector.label}</a></dd></div>
+        <div><dt>{project.services.length > 1 ? 'Services' : 'Service'}</dt><dd>{serviceInfo.map((info, i) => <>{i > 0 && ', '}<a href={`/services/${info.slug}`}>{info.title}</a></>)}</dd></div>
+        <div><dt>{project.fromYear === project.toYear ? 'Year' : 'Years'}</dt><dd>{yearsLabel(project)}</dd></div>
+        {project.count && project.count > 1 && <div><dt>Assessments</dt><dd>{project.count}</dd></div>}
+        {primary && <div><dt>Turnaround</dt><dd>{turnaroundOf(primary).label}</dd></div>}
+      </dl>
+      {primary && <a class="btn btn-primary work-cta" href={quoteLink(primary.slug)}>Quote for a similar project <span aria-hidden="true">→</span></a>}
+    </aside>
+  </div></section>
+
+  <section class="work-related"><div class="container">
+    {sameSector.length > 0 && <>
+      <div class="work-related__head"><h2>More {sector.label.toLowerCase()} projects</h2><a href={`/projects/sector/${sector.id}`}>View all <span aria-hidden="true">→</span></a></div>
+      <div class="work-grid">{sameSector.map(item => <LogCard project={item} />)}</div>
+    </>}
+    {samePlace.length > 0 && <>
+      <div class="work-related__head"><h2>Also in {project.place}</h2></div>
+      <div class="work-grid">{samePlace.map(item => <LogCard project={item} />)}</div>
+    </>}
+    {featured.length > 0 && <>
+      <div class="work-related__head"><h2>Featured {sector.label.toLowerCase()} case studies</h2><a href="/projects">All projects <span aria-hidden="true">→</span></a></div>
+      <div class="work-grid work-grid--cases">{featured.map(item => <ProjectCard project={item} compact />)}</div>
+    </>}
+  </div></section>
+</BaseLayout>
+
+<style>
+  .work-intro { padding: 2rem 0 2.4rem; border-bottom: 1px solid var(--border); background: var(--surface-soft); }
+  .work-crumbs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; color: var(--muted); font-size: .8rem; }
+  .work-crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  .work-meta { margin: 0 0 .6rem; color: var(--brand-strong); font-size: .85rem; font-weight: 600; }
+  h1 { max-width: 26ch; margin: 0; color: var(--text-strong); font-size: clamp(2rem, 4.4vw, 3.3rem); font-weight: var(--fw-display); letter-spacing: -.035em; line-height: 1.1; }
+  .work-intro .lead { max-width: 64ch; margin: .9rem 0 0; }
+
+  .work-body { padding: 2.6rem 0 3rem; }
+  .work-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .work-main h2 { margin: 2.2rem 0 .8rem; color: var(--navy); font-size: 1.35rem; font-weight: var(--fw-title); letter-spacing: -.02em; }
+  .work-main h2:first-child { margin-top: 0; }
+  .work-main h3 { margin: 0 0 .35rem; color: var(--navy); font-size: 1rem; font-weight: var(--fw-title); }
+  .work-main p, .work-main li { color: var(--muted); line-height: 1.65; }
+  .work-main p { margin: 0 0 .9rem; }
+  .work-service { padding: 1rem 1.1rem; margin-bottom: .7rem; border-left: 3px solid var(--mint); border-radius: 0 10px 10px 0; background: #f6faf9; }
+  .work-service p { margin: 0; }
+  .work-included { margin-top: 1.2rem; }
+  .work-included ul, .work-needs { margin: .4rem 0 1rem; padding-left: 1.1rem; }
+  .work-included li + li, .work-needs li + li { margin-top: .35rem; }
+  .work-needs a, .work-link, .work-facts dd a { color: var(--brand-strong); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .work-steps { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .work-steps li { position: relative; padding-left: 2.4rem; counter-increment: step; }
+  .work-steps li::before { content: counter(step); position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--navy); color: #fff; font-size: .78rem; font-weight: 700; }
+  .work-steps strong { color: var(--navy); }
+
+  .work-facts { position: sticky; top: 110px; padding: 1.3rem 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; box-shadow: 0 24px 44px -32px rgba(10, 34, 56, .4); }
+  .work-facts dl { display: grid; gap: .85rem; margin: 0; }
+  .work-facts dt { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .work-facts dd { margin: .15rem 0 0; color: var(--navy); font-weight: 650; }
+  .work-cta { width: 100%; margin-top: 1.3rem; }
+
+  .work-related { padding: 2.4rem 0 3.2rem; border-top: 1px solid var(--border); background: var(--surface-soft); }
+  .work-related__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1.8rem 0 1rem; }
+  .work-related__head:first-child { margin-top: 0; }
+  .work-related__head h2 { margin: 0; color: var(--navy); font-size: 1.2rem; font-weight: var(--fw-title); }
+  .work-related__head a { color: var(--brand-strong); font-size: .86rem; font-weight: 650; }
+  .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+
+  @media (max-width: 900px) {
+    .work-layout { grid-template-columns: 1fr; }
+    .work-facts { position: static; }
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) { .work-grid { grid-template-columns: 1fr; } }
+</style>

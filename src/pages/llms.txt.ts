@@ -6,7 +6,8 @@ import { getServicePrice, startingPrice, vatNote } from '../data/pricing';
 import { siteConfig, turnaroundPromise } from '../data/site';
 import { coverageRegions } from '../data/coverage';
 import { productionSite } from '../data/seo-routing.mjs';
-import { assessmentsAllTime, invoiced, floorTo } from '../data/track-record';
+import { sectors } from '../data/project-sectors';
+import { assessmentsAllTime, invoiced, recentAssessments, floorTo } from '../data/track-record';
 
 export const GET: APIRoute = () => {
   const url = (path: string) => `${productionSite}${path}`;
@@ -21,7 +22,7 @@ export const GET: APIRoute = () => {
     `- Office: ${siteConfig.address}`,
     `- Phone: ${siteConfig.phone}`,
     `- Email: ${siteConfig.email}`,
-    `- Track record: over ${floorTo(assessmentsAllTime, 1000).toLocaleString('en-GB')} assessments completed, including ${floorTo(invoiced.jobs, 1000).toLocaleString('en-GB')}+ jobs for ${floorTo(invoiced.clients, 100)}+ clients since ${invoiced.fromYear}`,
+    `- Track record: over ${floorTo(assessmentsAllTime, 1000).toLocaleString('en-GB')} assessments completed; ${floorTo(recentAssessments.total, 100).toLocaleString('en-GB')}+ since ${recentAssessments.since} (${floorTo(recentAssessments.byService.saps, 10)}+ SAP, ${floorTo(recentAssessments.byService['commercial-epcs'], 10)}+ commercial EPC, ${floorTo(recentAssessments.byService['domestic-epcs'], 10)}+ domestic EPC, ${floorTo(recentAssessments.byService['sbem-calculations'], 10)}+ SBEM) for ${floorTo(invoiced.clients, 100)}+ clients`,
     `- Coverage in Scotland: ${scotland.join('; ')}`,
     `- Coverage in England: ${england.join('; ')}`,
     `- Fees: fixed and agreed before work begins. ${vatNote}`,
@@ -37,7 +38,8 @@ export const GET: APIRoute = () => {
     '',
     `- [Pricing](${url('/pricing')}): starting prices for every service, excluding VAT`,
     `- [Areas we cover](${url('/areas')}): regions and towns covered from the Glasgow office`,
-    `- [Projects](${url('/projects')}): completed project portfolio`,
+    `- [Projects](${url('/projects')}): featured case studies and an archive of 290+ projects`,
+    ...sectors.map(sector => `- [${sector.title}](${url(`/projects/sector/${sector.id}`)}): ${sector.description}`),
     `- [FAQs](${url('/faq')}): EPCs, Section 63, SAP, SBEM, timescales and prices`,
     `- [About](${url('/about')})`,
     `- [Request a quote](${url('/quote')})`,

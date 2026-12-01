@@ -1,0 +1,94 @@
+---
+// The full archive on /projects: sector filter, search and "show more". Without JS
+// every card is visible; with it, 24 show at a time.
+import LogCard from './LogCard.astro';
+import { projectLog } from '../data/project-log';
+import { sectors } from '../data/project-sectors';
+
+const projects = [...projectLog].sort((a, b) => b.toYear - a.toYear || a.title.localeCompare(b.title));
+const counts = Object.fromEntries(sectors.map(sector => [sector.id, projectLog.filter(project => project.sector === sector.id).length]));
+---
+<section class="archive" aria-labelledby="archive-heading" data-archive>
+  <div class="container">
+    <div class="archive-head">
+      <div>
+        <p class="home-eyebrow">Project archive</p>
+        <h2 id="archive-heading">{projects.length} more projects from our records.</h2>
+      </div>
+      <p>Shops, supermarkets, hotels, industrial estates, offices, schools, churches and housing developments since 2022. Choose a sector for the guidance that goes with it.</p>
+    </div>
+
+    <div class="archive-tools" data-archive-tools hidden>
+      <div class="archive-chips" role="group" aria-label="Filter by sector">
+        <button type="button" data-sector="all" aria-pressed="true">All <span>{projects.length}</span></button>
+        {sectors.map(sector => <button type="button" data-sector={sector.id} aria-pressed="false">{sector.label} <span>{counts[sector.id]}</span></button>)}
+      </div>
+      <label class="archive-search"><span class="sr-only">Search projects</span><input type="search" placeholder="Search by building, town or service" data-archive-search /></label>
+    </div>
+    <p class="archive-status" data-archive-status role="status" aria-live="polite"></p>
+
+    <div class="archive-grid">{projects.map(project => <LogCard project={project} />)}</div>
+    <button class="btn archive-more" type="button" data-archive-more hidden>Show more projects</button>
+
+    <ul class="archive-sectors">
+      {sectors.map(sector => <li><a href={`/projects/sector/${sector.id}`}>{sector.label} projects <span aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-archive]').forEach(root => {
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-log-card]')];
+    const tools = root.querySelector<HTMLElement>('[data-archive-tools]')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-sector]')];
+    const search = root.querySelector<HTMLInputElement>('[data-archive-search]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-archive-more]')!;
+    const status = root.querySelector<HTMLElement>('[data-archive-status]')!;
+    const PAGE = 24;
+    let sector = 'all'; let limit = PAGE;
+    tools.hidden = false;
+
+    const render = () => {
+      const query = search.value.trim().toLowerCase();
+      const matches = cards.filter(card => (sector === 'all' || card.dataset.sector === sector) && (!query || card.dataset.search!.includes(query)));
+      cards.forEach(card => { card.hidden = true; });
+      matches.slice(0, limit).forEach(card => { card.hidden = false; });
+      more.hidden = matches.length <= limit;
+      more.textContent = `Show more projects (${matches.length - Math.min(limit, matches.length)} left)`;
+      status.textContent = query || sector !== 'all' ? `${matches.length} project${matches.length === 1 ? '' : 's'} found` : '';
+    };
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      sector = chip.dataset.sector!; limit = PAGE;
+      chips.forEach(item => item.setAttribute('aria-pressed', String(item === chip)));
+      render();
+    }));
+    search.addEventListener('input', () => { limit = PAGE; render(); });
+    more.addEventListener('click', () => { limit += PAGE * 2; render(); });
+    render();
+  });
+</script>
+
+<style>
+  .archive { padding: var(--section-space) 0; border-top: 1px solid var(--border); background: var(--surface-soft); }
+  .archive-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: 1.6rem; }
+  .archive-head h2 { margin: 0; max-width: 18ch; color: var(--navy); font-size: var(--heading-size); font-weight: var(--fw-display); letter-spacing: -.035em; line-height: 1.06; }
+  .archive-head > p { margin: 0; color: var(--muted); line-height: 1.65; }
+  .archive-tools { display: grid; gap: .9rem; margin-bottom: .6rem; }
+  .archive-tools[hidden] { display: none; }
+  .archive-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .archive-chips button { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; color: var(--navy); font: inherit; font-size: .86rem; font-weight: 650; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .archive-chips button span { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding: 0 .3rem; border-radius: 999px; background: #eaf0f5; color: var(--muted); font-size: .7rem; }
+  .archive-chips button:hover { border-color: var(--navy); }
+  .archive-chips button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .archive-chips button[aria-pressed='true'] span { background: rgba(255, 255, 255, .18); color: #fff; }
+  .archive-search input { width: min(100%, 420px); padding: .7rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; font: inherit; font-size: .92rem; }
+  .archive-status { min-height: 1.2em; margin: .2rem 0 .8rem; color: var(--muted); font-size: .84rem; }
+  .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+  .archive-more { margin: 1.4rem auto 0; display: flex; border: 1px solid var(--border-strong); background: #fff; color: var(--navy); }
+  .archive-more[hidden] { display: none; }
+  .archive-sectors { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 2rem 0 0; padding: 1.2rem 0 0; list-style: none; border-top: 1px solid var(--line); }
+  .archive-sectors a { color: var(--brand-strong); font-size: .9rem; font-weight: 650; }
+  @media (max-width: 1100px) { .archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 820px) { .archive-head { grid-template-columns: 1fr; } .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .archive-grid { grid-template-columns: 1fr; } .archive-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -4vw; padding: 2px 4vw 6px; scrollbar-width: none; } .archive-chips button { flex: none; } }
+</style>

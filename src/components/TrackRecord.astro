@@ -1,14 +1,14 @@
 ---
 // Volume at a glance: four rolling counters, then two drifting rows of the kinds
 // of property and the places SES has worked. Totals only (see data/track-record.ts).
-import { assessmentsAllTime, invoiced, floorTo, propertyTypes, placesWorked } from '../data/track-record';
+import { assessmentsAllTime, invoiced, recentAssessments, floorTo, propertyTypes, placesWorked } from '../data/track-record';
 
 interface Props { tone?: 'dark' | 'light'; }
 const { tone = 'dark' } = Astro.props;
 const n = new Intl.NumberFormat('en-GB');
 const stats = [
   { value: floorTo(assessmentsAllTime, 1000), label: 'assessments completed' },
-  { value: floorTo(invoiced.jobs, 1000), label: `jobs since ${invoiced.fromYear}` },
+  { value: floorTo(recentAssessments.total, 100), label: `assessments since ${recentAssessments.since}` },
   { value: floorTo(invoiced.clients, 100), label: `clients since ${invoiced.fromYear}` }
 ];
 ---
@@ -21,8 +21,8 @@ const stats = [
       </li>
     ))}
     <li>
-      <strong class="tr-stats__word">Shetland</strong>
-      <span>to the Borders and northern England</span>
+      <strong class="tr-stats__word">Glasgow-based</strong>
+      <span>working across Scotland and northern England</span>
     </li>
   </ul>
 

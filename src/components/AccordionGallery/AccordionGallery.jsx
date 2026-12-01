@@ -224,9 +224,8 @@ const AccordionGallery = ({
     <div className="ag-shell">
     <div className="ag-controls">
       <p>Explore a project. Tap once to expand, again to view.</p>
-      {items.some(item => item.type === 'video') && <button type="button" onClick={() => setVideosEnabled(enabled => !enabled)} aria-pressed={videosEnabled}>
-        {videosEnabled ? 'Pause project videos' : 'Play project videos'}
-      </button>}
+      {/* No inline pause button: videos stay off with reduced motion or data saver,
+          and the footer's "Pause videos" control still stops every video on the page. */}
     </div>
     <div
       ref={rootRef}

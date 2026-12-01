@@ -13,6 +13,20 @@ export const assessmentsAllTime = 12000;
  */
 export const invoiced = { jobs: 1035, clients: 520, fromYear: 2022, countedTo: '2026-09' };
 
+/**
+ * Assessments by service, from the line items of the Xero "Receivable Invoice Detail"
+ * report (1 Sep 2023 to 30 Sep 2026), matched to the summary by invoice number and
+ * excluding voided, deleted and draft invoices. Quantities, not invoices: one invoice
+ * can bill 27 EPCs. As-built EPCs, U-value calculations, lodgement fees and expenses
+ * are not counted. Recount with:
+ *   python -I scripts/track-record.py "<Summary.xlsx>" "<Invoice Detail.pdf>"
+ */
+export const recentAssessments = {
+  since: 'September 2023',
+  total: 1448,
+  byService: { saps: 639, 'commercial-epcs': 325, 'domestic-epcs': 297, 'sbem-calculations': 121 }
+};
+
 /** Rounded down for display, so the published figure is always a floor: 1035 -> "1,000+". */
 export const floorTo = (value: number, step: number) => Math.floor(value / step) * step;
 
