@@ -10,8 +10,10 @@ import { getServicePrice, startingPrice } from '../data/pricing';
 import { caseStudies, projectServices } from '../data/project-cases';
 import { projectImages } from '../data/project-images';
 import { coverageRegions } from '../data/coverage';
+import { assessmentsAllTime, floorTo } from '../data/track-record';
 
 const hours = turnaroundPromise.hours;
+const assessments = floorTo(assessmentsAllTime, 1000);
 const stops = ['Site visit', 'Survey checked', 'Report written', 'Report issued'];
 
 // Real starting fees and turnarounds, cycled by the quote card.
@@ -73,8 +75,8 @@ const slides = ['glasgow-airport', 'university-of-edinburgh', 'st-james-quarter'
         </span>
         <span class="why-card__shade" aria-hidden="true"></span>
         <span class="why-card__over">
-          <strong class="why-stat"><span data-countup={caseStudies.length}>{caseStudies.length}</span></strong>
-          <span class="why-card__text">completed projects across Scotland and the north of England</span>
+          <strong class="why-stat"><span data-count-to={assessments}>{assessments.toLocaleString('en-GB')}</span>+</strong>
+          <span class="why-card__text">assessments completed, from Shetland to the Borders and northern England</span>
           <span class="why-card__link">See our projects <span aria-hidden="true">→</span></span>
         </span>
       </a>
@@ -114,6 +116,7 @@ const slides = ['glasgow-airport', 'university-of-edinburgh', 'st-james-quarter'
 </section>
 
 <script>
+  import '../scripts/count-to.js';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

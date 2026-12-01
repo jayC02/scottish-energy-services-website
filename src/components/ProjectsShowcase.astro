@@ -1,19 +1,24 @@
 ---
 import AccordionGallery from './AccordionGallery/AccordionGallery.jsx';
-
+import TrackRecord from './TrackRecord.astro';
 import { projects } from '../data/projects';
+import { assessmentsAllTime, invoiced, floorTo } from '../data/track-record';
+
+const n = new Intl.NumberFormat('en-GB');
 ---
 
 <section id="projects" class="section projects-showcase">
   <div class="container">
     <div class="projects-heading">
       <div>
-        <h2 class="section-title">Selected projects</h2>
+        <h2 class="section-title">A few of our {n.format(floorTo(assessmentsAllTime, 1000))}+ assessments.</h2>
       </div>
       <p class="lead">
-        EPC work for airports, universities, retail premises and public venues.
+        From airports and universities to shopping centres, hotels and homes, for {floorTo(invoiced.clients, 100)}+ clients since {invoiced.fromYear} alone.
       </p>
     </div>
+
+    <div class="projects-record"><TrackRecord tone="dark" /></div>
 
     <div class="projects-gallery-shell">
       <AccordionGallery
@@ -60,6 +65,8 @@ import { projects } from '../data/projects';
   }
 
   .projects-view-all { display:inline-flex;gap:1.5rem;color:white;margin-top:1.5rem;padding:.4rem 0;border-bottom:1px solid #6f8599;font-size:.9rem; }
+
+  .projects-record { margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
 
   .projects-gallery-shell {
     border-top: 1px solid rgba(255, 255, 255, .14);

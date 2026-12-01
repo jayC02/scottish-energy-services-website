@@ -6,6 +6,7 @@ import { getServicePrice, startingPrice, vatNote } from '../data/pricing';
 import { siteConfig, turnaroundPromise } from '../data/site';
 import { coverageRegions } from '../data/coverage';
 import { productionSite } from '../data/seo-routing.mjs';
+import { assessmentsAllTime, invoiced, floorTo } from '../data/track-record';
 
 export const GET: APIRoute = () => {
   const url = (path: string) => `${productionSite}${path}`;
@@ -20,6 +21,7 @@ export const GET: APIRoute = () => {
     `- Office: ${siteConfig.address}`,
     `- Phone: ${siteConfig.phone}`,
     `- Email: ${siteConfig.email}`,
+    `- Track record: over ${floorTo(assessmentsAllTime, 1000).toLocaleString('en-GB')} assessments completed, including ${floorTo(invoiced.jobs, 1000).toLocaleString('en-GB')}+ jobs for ${floorTo(invoiced.clients, 100)}+ clients since ${invoiced.fromYear}`,
     `- Coverage in Scotland: ${scotland.join('; ')}`,
     `- Coverage in England: ${england.join('; ')}`,
     `- Fees: fixed and agreed before work begins. ${vatNote}`,

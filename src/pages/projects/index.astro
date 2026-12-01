@@ -4,6 +4,8 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectServiceFilter from '../../components/ProjectServiceFilter';
 import { caseStudies, projectServices } from '../../data/project-cases';
 import { productionSite } from '../../data/seo-routing.mjs';
+import TrackRecord from '../../components/TrackRecord.astro';
+import { invoiced, floorTo } from '../../data/track-record';
 const filters = Object.entries(projectServices).filter(([key]) => caseStudies.some(project => project.services.includes(key as keyof typeof projectServices)));
 const filterOptions = [
   { value: 'all', label: 'All services', tag: String(caseStudies.length) },
@@ -15,14 +17,18 @@ const filterOptions = [
 ];
 const schema = { '@type': 'ItemList', name: 'Scottish Energy Services projects', itemListElement: caseStudies.map((project,index) => ({ '@type': 'ListItem', position: index + 1, name: project.label, url: `${productionSite}/projects/${project.slug}` })) };
 ---
-<BaseLayout title="Projects" description="EPC, SAP, SBEM and compliance work for universities, venues, shopping centres, hotels and developments." structuredData={schema}>
-  <section class="portfolio-intro"><div class="container"><h1>Projects</h1><p class="lead">We’ve completed over 12,000 assessments. Explore a selection of our EPC, SAP and SBEM work.</p></div></section>
+<BaseLayout title="12,000+ Assessments: Our Projects" description="Over 12,000 assessments completed: EPC, SAP, SBEM and compliance work for universities, venues, shopping centres, hotels, homes and developments." structuredData={schema}>
+  <section class="portfolio-intro"><div class="container">
+    <h1>Projects</h1>
+    <p class="lead">We’ve completed over 12,000 assessments, including {floorTo(invoiced.jobs, 1000).toLocaleString('en-GB')}+ jobs for {floorTo(invoiced.clients, 100)}+ clients since {invoiced.fromYear} alone. Below is a selection of our EPC, SAP and SBEM work.</p>
+    <div class="portfolio-record"><TrackRecord tone="light" /></div>
+  </div></section>
   <section class="portfolio-work" aria-label="Project portfolio"><div class="container">
     <div class="portfolio-tools">
       <div class="portfolio-filter" data-project-filter-control hidden>
         <span>Show</span><ProjectServiceFilter options={filterOptions} client:load />
       </div>
-      <p class="project-count" data-project-count role="status" aria-live="polite">{caseStudies.length} projects</p>
+      <p class="project-count" data-project-count role="status" aria-live="polite">{caseStudies.length} featured projects</p>
     </div>
     <div class="portfolio-grid">{caseStudies.map((project, index) => <ProjectCard project={project} headingLevel={2} priority={index < 3} />)}</div>
   </div></section>
@@ -33,7 +39,7 @@ const schema = { '@type': 'ItemList', name: 'Scottish Energy Services projects',
 </BaseLayout>
 <script>import '../../scripts/project-page.js';</script>
 <style>
-  .portfolio-intro{padding:2.5rem 0 1rem;background:white}
+  .portfolio-intro{padding:2.5rem 0 1rem;background:white}.portfolio-record{margin-top:1.8rem}
   h1{margin:0;color:var(--text-strong);font-size:clamp(2rem,4vw,2.85rem);line-height:1.1;letter-spacing:-.03em}.portfolio-intro .lead{margin:.75rem 0 0}
   .portfolio-work{padding:1.5rem 0 3rem}.portfolio-tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
   .portfolio-filter{display:flex;align-items:center;gap:.75rem;min-width:0;max-width:100%}.portfolio-filter[hidden]{display:none}.portfolio-filter>span,.project-count{font-size:.84rem;color:var(--muted)}.portfolio-filter>span{flex:none}

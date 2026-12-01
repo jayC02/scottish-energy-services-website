@@ -1,0 +1,75 @@
+---
+// Volume at a glance: four rolling counters, then two drifting rows of the kinds
+// of property and the places SES has worked. Totals only (see data/track-record.ts).
+import { assessmentsAllTime, invoiced, floorTo, propertyTypes, placesWorked } from '../data/track-record';
+
+interface Props { tone?: 'dark' | 'light'; }
+const { tone = 'dark' } = Astro.props;
+const n = new Intl.NumberFormat('en-GB');
+const stats = [
+  { value: floorTo(assessmentsAllTime, 1000), label: 'assessments completed' },
+  { value: floorTo(invoiced.jobs, 1000), label: `jobs since ${invoiced.fromYear}` },
+  { value: floorTo(invoiced.clients, 100), label: `clients since ${invoiced.fromYear}` }
+];
+---
+<div class:list={['tr', `tr--${tone}`]}>
+  <ul class="tr-stats">
+    {stats.map(stat => (
+      <li>
+        <strong><span data-count-to={stat.value}>{n.format(stat.value)}</span>+</strong>
+        <span>{stat.label}</span>
+      </li>
+    ))}
+    <li>
+      <strong class="tr-stats__word">Shetland</strong>
+      <span>to the Borders and northern England</span>
+    </li>
+  </ul>
+
+  <div class="tr-rows">
+    <p class="sr-only">Properties we assess include {propertyTypes.join(', ').toLowerCase()}. Places we have worked include {placesWorked.join(', ')}.</p>
+    {[propertyTypes, placesWorked].map((row, i) => (
+      <div class:list={['tr-row', { 'tr-row--reverse': i === 1 }]} aria-hidden="true">
+        <ul class="tr-row__track" style={`--dur:${row.length * (i === 1 ? 3.2 : 3.6)}s`}>
+          {[...row.map(item => <li>{item}</li>), ...row.map(item => <li class="is-copy">{item}</li>)]}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>import '../scripts/count-to.js';</script>
+
+<style>
+  .tr { --tr-ink: #fff; --tr-muted: #b9cad8; --tr-line: rgba(255, 255, 255, .12); --tr-accent: var(--mint); --tr-chip: rgba(255, 255, 255, .06); --tr-fade: #0d1d2d; }
+  .tr--light { --tr-ink: var(--navy); --tr-muted: var(--muted); --tr-line: var(--line); --tr-accent: var(--mint-strong); --tr-chip: #f1f5f9; --tr-fade: #fff; }
+
+  .tr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--tr-line); }
+  .tr-stats li { display: flex; flex-direction: column; gap: .35rem; padding: 1.4rem 1.2rem 1.4rem 0; }
+  .tr-stats li + li { padding-left: 1.4rem; border-left: 1px solid var(--tr-line); }
+  .tr-stats strong { color: var(--tr-ink); font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: var(--fw-display); letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tr-stats li:first-child strong { color: var(--tr-accent); }
+  .tr-stats .tr-stats__word { font-size: clamp(1.7rem, 3.2vw, 2.4rem); letter-spacing: -.03em; line-height: 1.15; }
+  .tr-stats li > span { color: var(--tr-muted); font-size: .9rem; line-height: 1.4; }
+
+  /* Two rows drifting in opposite directions; the list is doubled so the loop is seamless. */
+  .tr-rows { display: grid; gap: .6rem; margin-top: 1.4rem; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .tr-row { overflow: hidden; }
+  .tr-row__track { display: flex; gap: .6rem; width: max-content; margin: 0; padding: 0; list-style: none; animation: tr-drift var(--dur) linear infinite; }
+  .tr-row--reverse .tr-row__track { animation-direction: reverse; }
+  .tr-rows:hover .tr-row__track { animation-play-state: paused; }
+  .tr-row__track li { flex: none; padding: .5rem .95rem; border: 1px solid var(--tr-line); border-radius: 999px; background: var(--tr-chip); color: var(--tr-ink); font-size: .86rem; font-weight: 600; white-space: nowrap; }
+  .tr-row--reverse .tr-row__track li { color: var(--tr-muted); font-weight: 550; }
+  @keyframes tr-drift { to { transform: translateX(calc(-50% - .3rem)); } }
+
+  @media (max-width: 860px) {
+    .tr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tr-stats li + li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .tr-stats li:nth-child(n + 3) { border-top: 1px solid var(--tr-line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tr-row__track { animation: none; flex-wrap: wrap; width: auto; }
+    .tr-row__track .is-copy { display: none; }
+    .tr-rows { mask-image: none; }
+  }
+</style>

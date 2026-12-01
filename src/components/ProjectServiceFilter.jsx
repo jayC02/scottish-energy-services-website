@@ -13,7 +13,7 @@ export default function ProjectServiceFilter({ options }) {
       if (matches) visible += 1;
     });
     const count = document.querySelector('[data-project-count]');
-    if (count) count.textContent = visible + (visible === 1 ? ' project' : ' projects');
+    if (count) count.textContent = visible + (visible === 1 ? ' featured project' : ' featured projects');
   };
 
   useEffect(() => {

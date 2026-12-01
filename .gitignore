@@ -7,3 +7,8 @@ dist
 
 .env.*
 !.env.example
+
+# Business exports (client and payment data): never commit
+*.xlsx
+*.xls
+*.csv
