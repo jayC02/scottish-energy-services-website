@@ -5,8 +5,10 @@ import { projectPins } from '../data/coverage';
 interface Props {
   pinBase?: string; // Page holding the region anchors that pins link to.
   showKey?: boolean;
+  /** Small decorative version (homepage card): dots, pins and pulse only, no town names. */
+  compact?: boolean;
 }
-const { pinBase = '', showKey = true } = Astro.props;
+const { pinBase = '', showKey = true, compact = false } = Astro.props;
 
 const { outside, groups } = buildDotMap();
 const glasgow = project(55.86, -4.25);
@@ -28,7 +30,7 @@ const labels: Label[] = [
   { name: 'Manchester', lat: 53.48, lon: -2.24, dx: 8, dy: 5 }
 ];
 ---
-<figure class="dot-map" data-dot-map>
+<figure class:list={['dot-map', { 'dot-map--compact': compact }]} data-dot-map>
   <svg viewBox={`0 0 ${mapSize.width} ${mapSize.height}`} role="img" aria-labelledby="dot-map-title dot-map-desc" data-dot-map-svg>
     <title id="dot-map-title">Map of Scottish Energy Services coverage</title>
     <desc id="dot-map-desc">Coverage spreads out from our Glasgow office across all of Scotland, including the Highlands and islands, and across the north of England down to Cheshire and South Yorkshire. Marked pins show towns where we have completed projects.</desc>
@@ -49,6 +51,8 @@ const labels: Label[] = [
       const point = project(pin.lat, pin.lon);
       const text = `${pin.location}: ${pin.count} ${pin.count === 1 ? 'project' : 'projects'}`;
       const flip = point.x > mapSize.width * 0.62;
+      // Compact maps are decorative: pins are plain marks, not links to tab through.
+      if (compact) return <g class="dot-map__pin" data-region={pin.region} style={`--r:${ringOf(pin.lat, pin.lon)}`}><circle class="dot-map__pin-dot" cx={point.x} cy={point.y} r="5" /></g>;
       return (
         <a class="dot-map__pin" href={`${pinBase}#${pin.region}`} aria-label={text} data-region={pin.region} style={`--r:${ringOf(pin.lat, pin.lon)}`}>
           <circle class="dot-map__pin-hit" cx={point.x} cy={point.y} r="13" />
@@ -156,6 +160,10 @@ const labels: Label[] = [
   svg[data-active="yorkshire-humber"] [data-region="yorkshire-humber"] { opacity: 1 !important; }
 
   .is-paused :is(.dot-map__dots, .dot-map__pulse) { animation-play-state: paused; }
+
+  /* Compact: no names at card size; the fill-in plays when the map first scrolls into view. */
+  .dot-map--compact :is(.dot-map__labels, .dot-map__base text, .dot-map__pin text) { display: none; }
+  .dot-map--compact .dot-map__dots { stroke-width: 5; }
 
   .dot-map__key { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .9rem; font-size: .84rem; }
   .dot-map__key span { display: inline-flex; align-items: center; gap: .5rem; }

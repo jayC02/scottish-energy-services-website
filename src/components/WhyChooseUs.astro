@@ -1,14 +1,31 @@
 ---
-// "Why SES" as a proof grid: every figure is read from the site's own data,
-// so the claims stay true as projects, regions and promises change.
+// "Why SES": four cards, each with a small live demo that plays while it is on
+// screen (the 48-hour clock, a quote filling itself in, project photos, the
+// coverage map). Every figure comes from site data, and the HTML already shows
+// each demo's finished state, so nothing is lost without JavaScript or motion.
+import CoverageMap from './CoverageMap.astro';
 import { turnaroundPromise } from '../data/site';
-import { caseStudies } from '../data/project-cases';
+import { services, turnaroundOf } from '../data/services';
+import { getServicePrice, startingPrice } from '../data/pricing';
+import { caseStudies, projectServices } from '../data/project-cases';
 import { projectImages } from '../data/project-images';
 import { coverageRegions } from '../data/coverage';
 
-const featured = caseStudies.find(project => project.slug === 'university-of-edinburgh') ?? caseStudies[0];
-const featuredImage = projectImages[featured.slug];
-const regionCount = coverageRegions.length;
+const hours = turnaroundPromise.hours;
+const stops = ['Site visit', 'Survey checked', 'Report written', 'Report issued'];
+
+// Real starting fees and turnarounds, cycled by the quote card.
+const quotes = ['commercial-epcs', 'fras', 'saps', 'domestic-epcs-and-legionellas'].flatMap(slug => {
+  const service = services.find(item => item.slug === slug);
+  const price = getServicePrice(slug);
+  return service && price ? [{ service: price.label, fee: startingPrice(price), speed: turnaroundOf(service).label }] : [];
+});
+
+const slides = ['glasgow-airport', 'university-of-edinburgh', 'st-james-quarter', 'sec-armadillo', 'kelvingrove-art-gallery'].flatMap(slug => {
+  const project = caseStudies.find(item => item.slug === slug);
+  const image = projectImages[slug];
+  return project && image ? [{ label: project.label, place: project.location, service: projectServices[project.services[0]].label, image }] : [];
+});
 ---
 <section class="why" aria-labelledby="why-heading">
   <div class="container">
@@ -24,98 +41,279 @@ const regionCount = coverageRegions.length;
     </header>
 
     <div class="why-grid">
-      <article class="why-card why-card--speed" data-animate>
-        <div class="why-ring" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="why-ring__track" /><circle cx="60" cy="60" r="54" class="why-ring__arc" /></svg>
-          <span class="why-ring__num"><span data-countup={turnaroundPromise.hours}>{turnaroundPromise.hours}</span><small>hrs</small></span>
+      <!-- 1. The 48-hour clock: the counter runs as the report moves along the track. -->
+      <article class="why-card why-card--clock is-done" data-spot data-clock={hours}>
+        <div class="clock" aria-hidden="true">
+          <div class="clock__label">From our site visit</div>
+          <div class="clock__num"><span data-clock-hours>{hours}</span><small>hrs</small></div>
+          <ol class="clock__track" style="--p:1">
+            {stops.map((stop, i) => (
+              <li class:list={['clock__stop', 'is-lit', { 'clock__stop--end': i === stops.length - 1 }]} data-stop={i / (stops.length - 1)}>
+                <span class="clock__dot">{i === stops.length - 1 && <svg viewBox="0 0 24 24" width="12" height="12"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>}</span>
+                <span class="clock__name">{stop}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div>
-          <h3>Reports within {turnaroundPromise.hours} hours of our site visit</h3>
+        <div class="why-card__copy">
+          <h3>Reports within {hours} hours of our site visit</h3>
           <p>On every service, so your sale, letting or build keeps moving. Domestic EPCs and Legionella assessments are completed the same day.</p>
         </div>
       </article>
 
-      {featuredImage && <a class="why-card why-card--project" href="/projects" data-animate style="--d:90ms">
-        <img src={featuredImage.src} srcset={featuredImage.small ? `${featuredImage.small} ${featuredImage.smallWidth || 640}w, ${featuredImage.src} ${featuredImage.width || 1280}w` : undefined} sizes="(min-width: 900px) 580px, 92vw" alt="" width={featuredImage.width || 1280} height={featuredImage.height || 720} loading="lazy" decoding="async" style={`object-position: ${featuredImage.position || '50% 45%'}`} />
+      <!-- 2. Project photos crossfade, with the count rolling up on view. -->
+      <a class="why-card why-card--projects" href="/projects" data-spot data-slides>
+        <span class="slides" aria-hidden="true">
+          {slides.map((slide, i) => (
+            <span class:list={['slide', { 'is-on': i === 0 }]} data-slide>
+              <img src={slide.image.src} srcset={slide.image.small ? `${slide.image.small} ${slide.image.smallWidth || 640}w, ${slide.image.src} ${slide.image.width || 1280}w` : undefined} sizes="(min-width: 900px) 520px, 92vw" alt="" width={slide.image.width || 1280} height={slide.image.height || 720} loading="lazy" decoding="async" style={`object-position: ${slide.image.position || '50% 45%'}`} />
+              <span class="slide__tag"><strong>{slide.label}</strong>{slide.place} · {slide.service}</span>
+            </span>
+          ))}
+        </span>
         <span class="why-card__shade" aria-hidden="true"></span>
         <span class="why-card__over">
-          <strong class="why-stat">{caseStudies.length}</strong>
-          <span>completed projects, including {featured.label}</span>
+          <strong class="why-stat"><span data-countup={caseStudies.length}>{caseStudies.length}</span></strong>
+          <span class="why-card__text">completed projects across Scotland and the north of England</span>
           <span class="why-card__link">See our projects <span aria-hidden="true">→</span></span>
         </span>
-      </a>}
+      </a>
 
-      <article class="why-card" data-animate style="--d:180ms">
-        <span class="why-icon" aria-hidden="true">£</span>
-        <h3>Fixed fee, agreed upfront</h3>
-        <p>You know the scope, the fee and the information we need before work starts.</p>
+      <!-- 3. A quote that fills itself in, cycling through real starting fees. -->
+      <article class="why-card why-card--quote" data-spot data-quotes={JSON.stringify(quotes)}>
+        <div class="quote" aria-hidden="true">
+          <div class="quote__top"><span>Example quote</span><span class="quote__dots"><i></i><i></i><i></i></span></div>
+          <dl class="quote__rows">
+            <div><dt>Service</dt><dd data-q="service">{quotes[0].service}</dd></div>
+            <div><dt>Fee</dt><dd data-q="fee">{quotes[0].fee}</dd></div>
+            <div><dt>Turnaround</dt><dd data-q="speed">{quotes[0].speed}</dd></div>
+          </dl>
+          <span class="quote__stamp is-on" data-q-stamp>
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            Agreed before work starts
+          </span>
+        </div>
+        <div class="why-card__copy">
+          <h3>Fixed fee, agreed upfront</h3>
+          <p>You know the scope, the fee and the information we need before work starts.</p>
+        </div>
       </article>
 
-      <a class="why-card why-card--areas" href="/areas" data-animate style="--d:270ms">
-        <strong class="why-stat">{regionCount}</strong>
-        <h3>regions covered</h3>
-        <p>Based in Glasgow, covering all of Scotland and the north of England.</p>
-        <span class="why-card__link">Areas we cover <span aria-hidden="true">→</span></span>
-      </a>
+      <!-- 4. Coverage: the dot map fills in from Glasgow when it scrolls into view. -->
+      <article class="why-card why-card--map" data-spot>
+        <div class="why-card__copy">
+          <strong class="why-stat"><span data-countup={coverageRegions.length}>{coverageRegions.length}</span></strong>
+          <h3>regions covered</h3>
+          <p>Based in Glasgow, covering all of Scotland and the north of England.</p>
+          <a class="why-card__link" href="/areas">Areas we cover <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="why-map" aria-hidden="true"><CoverageMap compact showKey={false} pinBase="/areas" /></div>
+      </article>
     </div>
   </div>
 </section>
 
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+  // Runs `play` while the element is on screen; play gets a token it checks to stop.
+  const whileVisible = (el: Element, play: (token: { live: boolean }) => void) => {
+    let token = { live: false };
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !token.live) { token = { live: true }; play(token); }
+      else if (!entry.isIntersecting) token.live = false;
+    }, { threshold: 0.35 }).observe(el);
+  };
+
+  // Soft glow that follows the pointer across each card.
+  document.querySelectorAll<HTMLElement>('.why [data-spot]').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+      card.style.setProperty('--my', `${event.clientY - box.top}px`);
+    });
+  });
+
+  if (!reduced) {
+    // 1. Clock: count 0 → 48 while the fill runs along the track, then hold and repeat.
+    document.querySelectorAll<HTMLElement>('[data-clock]').forEach(card => {
+      const total = Number(card.dataset.clock);
+      const num = card.querySelector<HTMLElement>('[data-clock-hours]')!;
+      const track = card.querySelector<HTMLElement>('.clock__track')!;
+      const stops = [...card.querySelectorAll<HTMLElement>('[data-stop]')];
+      const set = (p: number) => {
+        track.style.setProperty('--p', String(p));
+        num.textContent = String(Math.round(total * p)).padStart(2, '0');
+        stops.forEach(stop => stop.classList.toggle('is-lit', p >= Number(stop.dataset.stop) - 0.001));
+        card.classList.toggle('is-done', p >= 1);
+      };
+      set(0);
+      whileVisible(card, async token => {
+        while (token.live) {
+          const start = performance.now(); const run = 3800;
+          await new Promise<void>(done => {
+            const frame = (now: number) => {
+              if (!token.live) return done();
+              const t = Math.min(1, (now - start) / run);
+              set(1 - Math.pow(1 - t, 2.2));
+              t < 1 ? requestAnimationFrame(frame) : done();
+            };
+            requestAnimationFrame(frame);
+          });
+          await wait(2600);
+          if (token.live) { card.classList.add('is-resetting'); await wait(450); set(0); card.classList.remove('is-resetting'); await wait(500); }
+        }
+      });
+    });
+
+    // 3. Quote: type each field in turn, stamp it, then move to the next example.
+    document.querySelectorAll<HTMLElement>('[data-quotes]').forEach(card => {
+      const quotes = JSON.parse(card.dataset.quotes!) as Record<string, string>[];
+      const fields = [...card.querySelectorAll<HTMLElement>('[data-q]')];
+      const stamp = card.querySelector<HTMLElement>('[data-q-stamp]')!;
+      let index = 0;
+      const clear = () => { fields.forEach(field => { field.textContent = ''; field.classList.remove('is-typing'); }); stamp.classList.remove('is-on'); };
+      clear();
+      whileVisible(card, async token => {
+        while (token.live) {
+          clear();
+          const quote = quotes[index % quotes.length];
+          for (const field of fields) {
+            field.classList.add('is-typing');
+            for (const char of quote[field.dataset.q!]) {
+              if (!token.live) return;
+              field.textContent += char;
+              await wait(34);
+            }
+            field.classList.remove('is-typing');
+            await wait(160);
+          }
+          stamp.classList.add('is-on');
+          await wait(2600);
+          if (!token.live) return;
+          card.classList.add('is-resetting'); await wait(350); clear(); card.classList.remove('is-resetting');
+          index += 1;
+          await wait(300);
+        }
+      });
+    });
+
+    // 2. Projects: crossfade a new photo every few seconds.
+    document.querySelectorAll<HTMLElement>('[data-slides]').forEach(card => {
+      const slides = [...card.querySelectorAll<HTMLElement>('[data-slide]')];
+      if (slides.length < 2) return;
+      let current = 0;
+      whileVisible(card, async token => {
+        while (token.live) {
+          await wait(3400);
+          if (!token.live) return;
+          slides[current].classList.remove('is-on');
+          current = (current + 1) % slides.length;
+          slides[current].classList.add('is-on');
+        }
+      });
+    });
+  }
+</script>
+
 <style>
   .why { position: relative; overflow: hidden; padding: var(--section-space) 0; background: radial-gradient(circle at 85% 0%, rgba(76, 175, 148, .12), transparent 34%), linear-gradient(160deg, #0b1f32 0%, #0f2d47 100%); color: #fff; }
-
   .why-head :global(h2) { color: #fff; }
   .why-head :global(p) { color: #b9cad8; }
   .why-head :global(.home-eyebrow) { color: var(--mint); }
   .why-cta { margin-top: 1.2rem; background: #fff; color: var(--navy); }
   .why-cta:hover { transform: translateY(-2px); }
 
-  /* Bento: the 48-hour card spans two rows; the project photo spans two columns. */
-  .why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(190px, auto); gap: 1rem; }
-  .why-card { position: relative; display: flex; flex-direction: column; gap: .55rem; overflow: hidden; padding: clamp(1.3rem, 2.4vw, 1.75rem); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--radius-card); background: rgba(255, 255, 255, .045); color: #fff; transition: border-color .35s ease, background-color .35s ease, transform .5s var(--ease-out); }
-  .why-card h3 { margin: 0; font-size: 1.12rem; font-weight: var(--fw-title); letter-spacing: -.02em; line-height: 1.3; }
-  .why-card p { margin: 0; color: #b9cad8; font-size: .92rem; line-height: 1.6; }
-  .why-card__link { display: inline-flex; gap: .45rem; margin-top: auto; padding-top: .6rem; color: var(--mint); font-size: .88rem; font-weight: 700; transition: gap .25s var(--ease-out); }
-  a.why-card:hover { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .07); transform: translateY(-3px); }
-  a.why-card:hover .why-card__link { gap: .75rem; }
-  a.why-card:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  /* Checkerboard: wide clock + photos, then quote + wide map. */
+  .why-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+  .why-card--clock { grid-column: span 7; }
+  .why-card--projects { grid-column: span 5; }
+  .why-card--quote { grid-column: span 5; }
+  .why-card--map { grid-column: span 7; }
 
+  .why-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 1.5rem; min-height: 320px; overflow: hidden; padding: clamp(1.4rem, 2.6vw, 2rem); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--radius-card); background: rgba(255, 255, 255, .04); color: #fff; transition: border-color .35s ease, transform .5s var(--ease-out); }
+  .why-card::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(76, 175, 148, .16), transparent 70%); transition: opacity .4s ease; pointer-events: none; }
+  .why-card:hover { border-color: rgba(255, 255, 255, .2); }
+  .why-card:hover::before { opacity: 1; }
+  .why-card h3 { margin: 0; font-size: 1.15rem; font-weight: var(--fw-title); letter-spacing: -.02em; line-height: 1.3; }
+  .why-card p { margin: .45rem 0 0; color: #b9cad8; font-size: .92rem; line-height: 1.6; }
+  .why-card__copy { margin-top: auto; }
+  .why-card__link { display: inline-flex; gap: .45rem; margin-top: .9rem; color: var(--mint); font-size: .88rem; font-weight: 700; transition: gap .25s var(--ease-out); }
+  .why-card__link:hover, a.why-card:hover .why-card__link { gap: .75rem; }
+  .why-card :is(a):focus-visible, a.why-card:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
   .why-stat { display: block; color: var(--mint); font-size: clamp(2.6rem, 4.5vw, 3.4rem); font-weight: var(--fw-display); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .why-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: .4rem; border-radius: 10px; background: rgba(76, 175, 148, .16); color: var(--mint); font-weight: 750; }
 
-  /* 48 hours */
-  .why-card--speed { grid-column: span 2; grid-row: span 2; justify-content: space-between; gap: 2rem; background: linear-gradient(150deg, rgba(76, 175, 148, .16), rgba(255, 255, 255, .03) 60%); }
-  .why-card--speed h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; letter-spacing: -.03em; }
-  .why-card--speed p { margin-top: .7rem; max-width: 46ch; }
-  .why-ring { position: relative; display: grid; place-items: center; width: clamp(120px, 14vw, 156px); aspect-ratio: 1; }
-  .why-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-  .why-ring__track, .why-ring__arc { fill: none; stroke-width: 4; }
-  .why-ring__track { stroke: rgba(255, 255, 255, .12); }
-  .why-ring__arc { stroke: var(--mint); stroke-linecap: round; stroke-dasharray: 340; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease-out) .25s; }
-  :global(.motion-ready) .why-card--speed:not(.is-in) .why-ring__arc { stroke-dashoffset: 340; }
-  .why-ring__num { display: flex; align-items: baseline; gap: .15rem; color: var(--mint); font-size: clamp(2.6rem, 4vw, 3.4rem); font-weight: var(--fw-display); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .why-ring__num small { color: #fff; font-size: .85rem; letter-spacing: .02em; }
+  /* 1. Clock */
+  .clock__label { color: var(--mint); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+  .clock__num { display: flex; align-items: baseline; gap: .35rem; margin-top: .3rem; color: #fff; font-size: clamp(3.6rem, 7vw, 5.4rem); font-weight: var(--fw-display); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock__num small { color: var(--mint); font-size: 1.1rem; letter-spacing: 0; }
+  .clock__track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.8rem 0 0; padding: 0; list-style: none; }
+  .clock__track::before, .clock__track::after { content: ''; position: absolute; left: 7px; right: calc(25% - 11px); top: 6px; height: 2px; border-radius: 2px; }
+  .clock__track::before { background: rgba(255, 255, 255, .12); }
+  .clock__track::after { background: linear-gradient(90deg, var(--mint), #8ff0d2); transform: scaleX(var(--p)); transform-origin: left; }
+  .clock__stop { position: relative; display: grid; gap: .6rem; color: rgba(255, 255, 255, .45); font-size: .8rem; font-weight: 650; transition: color .3s ease; }
+  .clock__dot { position: relative; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 999px; background: #20384f; box-shadow: 0 0 0 3px #0e2a42; color: var(--navy); transition: background-color .3s ease, transform .4s var(--ease-out); }
+  .clock__dot svg { opacity: 0; transition: opacity .3s ease; }
+  .clock__stop.is-lit { color: #fff; }
+  .clock__stop.is-lit .clock__dot { background: var(--mint); }
+  .clock__stop.is-lit .clock__dot::after { content: ''; position: absolute; inset: -6px; border-radius: inherit; border: 2px solid var(--mint); opacity: 0; animation: stop-ping 1.2s var(--ease-out); }
+  @keyframes stop-ping { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
+  .clock__stop--end .clock__dot { width: 22px; height: 22px; margin: -4px 0 -4px -4px; }
+  .why-card--clock.is-done .clock__stop--end { color: var(--mint); }
+  .why-card--clock.is-done .clock__stop--end .clock__dot { transform: scale(1.1); }
+  .why-card--clock.is-done .clock__stop--end .clock__dot svg { opacity: 1; }
+  .why-card--clock .clock, .why-card--quote .quote { transition: opacity .35s ease; }
+  .why-card.is-resetting :is(.clock, .quote) { opacity: .25; }
 
-  /* Project photo */
-  .why-card--project { grid-column: span 2; min-height: 220px; padding: 0; justify-content: flex-end; }
-  .why-card--project img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
-  .why-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 24, 38, .1) 20%, rgba(8, 24, 38, .88) 100%); }
-  .why-card__over { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: clamp(1.3rem, 2.4vw, 1.75rem); }
-  .why-card__over > span:not(.why-card__link) { max-width: 34ch; color: #e2ecf3; font-size: .98rem; font-weight: 550; }
-  .why-card--project:hover img { transform: scale(1.05); }
+  /* 2. Projects */
+  .why-card--projects { padding: 0; justify-content: flex-end; }
+  .slides, .slide { position: absolute; inset: 0; }
+  .slide { opacity: 0; transition: opacity 1.1s ease; }
+  .slide.is-on { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+  .slide.is-on img { animation: slow-zoom 7s ease-out both; }
+  @keyframes slow-zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+  .slide__tag { position: absolute; top: 1rem; right: 1rem; display: grid; max-width: 70%; padding: .5rem .75rem; border-radius: 10px; background: rgba(8, 24, 38, .66); backdrop-filter: blur(8px); color: #cfe0ec; font-size: .74rem; text-align: right; transform: translateY(-6px); opacity: 0; transition: opacity .6s ease .35s, transform .6s var(--ease-out) .35s; }
+  .slide__tag strong { color: #fff; font-size: .82rem; }
+  .slide.is-on .slide__tag { opacity: 1; transform: none; }
+  .why-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 24, 38, 0) 30%, rgba(8, 24, 38, .9) 100%); }
+  .why-card__over { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: clamp(1.4rem, 2.6vw, 2rem); }
+  .why-card__text { max-width: 30ch; color: #e2ecf3; font-size: .98rem; font-weight: 550; }
+
+  /* 3. Quote: a white document on the dark card, filling in like a form. */
+  .quote { position: relative; padding: 1rem 1.1rem 1.15rem; border-radius: 12px; background: #fff; color: var(--navy); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .6); transform: rotate(-1.2deg); }
+  .quote__top { display: flex; justify-content: space-between; align-items: center; padding-bottom: .65rem; border-bottom: 1px solid #e4ebf1; color: #6b7b8c; font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+  .quote__dots { display: flex; gap: 4px; }
+  .quote__dots i { width: 7px; height: 7px; border-radius: 99px; background: #dbe4ec; }
+  .quote__rows { display: grid; gap: .55rem; margin: .8rem 0 0; }
+  .quote__rows div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); align-items: baseline; gap: .5rem; }
+  .quote__rows dt { color: #7a8a9b; font-size: .76rem; font-weight: 600; }
+  .quote__rows dd { min-height: 1.35em; margin: 0; font-size: .92rem; font-weight: 700; letter-spacing: -.01em; }
+  .quote__rows dd.is-typing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--brand); animation: caret .8s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .quote__stamp { position: absolute; right: .9rem; bottom: -.85rem; display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .75rem; border-radius: 999px; background: var(--mint); color: #062b22; font-size: .74rem; font-weight: 750; box-shadow: 0 10px 20px -10px rgba(76, 175, 148, .8); transform: scale(.6) rotate(-6deg); opacity: 0; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
+  .quote__stamp.is-on { transform: scale(1) rotate(-3deg); opacity: 1; }
+  .why-card--quote .why-card__copy { margin-top: 1.4rem; }
+
+  /* 4. Map */
+  .why-card--map { flex-direction: row; align-items: stretch; gap: 1rem; }
+  .why-card--map .why-card__copy { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; margin-top: 0; }
+  .why-card--map h3 { margin-top: .4rem; }
+  .why-map { flex: 0 0 auto; width: clamp(160px, 30%, 240px); align-self: center; margin: -1rem 0; }
 
   @media (max-width: 980px) {
-    .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .why-card--speed { grid-row: auto; }
+    .why-grid > * { grid-column: span 12; }
+    .why-card { min-height: 0; }
+    .why-card--projects { min-height: 300px; }
   }
-  @media (max-width: 640px) {
-    .why-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
-    .why-card--speed, .why-card--project { grid-column: auto; }
-    .why-card--speed { flex-direction: row; align-items: center; gap: 1.2rem; }
-    .why-ring { width: 104px; flex: none; }
-    .why-ring__num { font-size: 2.2rem; }
+  @media (max-width: 560px) {
+    .clock__stop { font-size: .7rem; }
+    .why-map { width: 130px; margin: 0; }
+    .quote { transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .why-card, .why-ring__arc, .why-card--project img { transition: none; }
+    .why-card, .slide, .slide__tag, .quote__stamp, .clock__stop, .clock__dot { transition: none; }
+    .slide.is-on img, .clock__stop.is-lit .clock__dot::after { animation: none; }
   }
 </style>
