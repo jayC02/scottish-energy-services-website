@@ -37,6 +37,7 @@ const caseSector: Record<string, SectorId> = {
   'Residential development': 'housing'
 };
 export const caseStudiesIn = (sector: SectorId): CaseStudy[] => caseStudies.filter(item => caseSector[item.sector] === sector);
+export const sectorIdOf = (item: CaseStudy): SectorId | undefined => caseSector[item.sector];
 
 export const projectsIn = (sector: SectorId) => projectLog.filter(project => project.sector === sector);
 

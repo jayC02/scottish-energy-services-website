@@ -6,10 +6,27 @@ import { caseStudies, projectServices, type CaseStudy } from '../../data/project
 import { projects } from '../../data/projects';
 import { projectImages } from '../../data/project-images';
 import { productionSite } from '../../data/seo-routing.mjs';
+import { serviceDetail, nationOf, yearsText } from '../../data/project-details';
+import { sectorIdOf } from '../../data/project-archive';
+import { sectorById } from '../../data/project-sectors';
 export function getStaticPaths() { return caseStudies.map(project => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props as { project: CaseStudy };
 const media = projects.find(item => item.slug === project.slug);
 const image = projectImages[project.slug];
+const nation = nationOf(project);
+const details = project.services.map(key => ({ key, ...serviceDetail[key] }));
+const deliverables = [...new Set(details.flatMap(item => item.deliverables))];
+const reasons = [...new Set(details.map(item => item.why[nation]).filter(text => !text.includes('Scottish buildings only')))];
+const sectorId = sectorIdOf(project);
+const sector = sectorId ? sectorById(sectorId) : undefined;
+const when = yearsText(project.years);
+const facts = [
+  { label: 'Location', value: project.location },
+  { label: 'Sector', value: project.sector },
+  when && { label: project.years && Array.isArray(project.years) && project.years[0] !== project.years[1] ? 'Years' : 'Year', value: when },
+  project.count && project.count > 1 && { label: 'Assessments', value: String(project.count) },
+  { label: project.services.length > 1 ? 'Services' : 'Service', value: project.services.map(key => projectServices[key].label).join(', ') }
+].filter(Boolean) as { label: string; value: string }[];
 const related = caseStudies.filter(item => item.slug !== project.slug && item.services.some(service => project.services.includes(service))).sort((a,b) => Number(b.sector === project.sector) - Number(a.sector === project.sector)).slice(0,3);
 const quoteHref = `/quote?service=${encodeURIComponent(projectServices[project.services[0]].href.split('/').pop()!)}`;
 const schema = { '@type': 'CreativeWork', name: project.label, description: project.summary, url: `${productionSite}/projects/${project.slug}`, creator: { '@id': `${productionSite}/#organisation` }, about: project.services.map(key => ({ '@type': 'Service', name: projectServices[key].label, url: `${productionSite}${projectServices[key].href}` })) };
@@ -26,6 +43,7 @@ const metaDescription = lead + ([' Project by Scottish Energy Services, Glasgow-
     <nav class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/projects">Projects</a></nav>
     <p class="case-place">{project.location} <span aria-hidden="true">·</span> {project.sector}</p>
     <h1>{project.label}</h1><p class="lead">{project.summary}</p>
+    <dl class="case-facts">{facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
   </div></section>
   <section class="case-work"><div class:list={['container','case-layout',{'case-layout--media':Boolean(media || image)}]}>
     {media && <ProjectMedia project={media} priority />}
@@ -40,6 +58,30 @@ const metaDescription = lead + ([' Project by Scottish Energy Services, Glasgow-
       <a class="btn btn-primary" href={quoteHref}>Discuss a similar project <span aria-hidden="true">↗</span></a>
     </div>
   </div></section>
+  <section class="case-detail"><div class="container case-detail__grid">
+    <div class="case-detail__main">
+      {project.about && <div class="case-block"><h2>About the project</h2><p class="case-about">{project.about}</p></div>}
+      {details.map(item => <div class="case-block">
+        <h2>How we carried out the {item.name}</h2>
+        <ol class="case-steps">{item.how.map(step => <li>{step}</li>)}</ol>
+      </div>)}
+      {reasons.length > 0 && <div class="case-block"><h2>Why it was needed</h2>{reasons.map(text => <p>{text}</p>)}</div>}
+    </div>
+    <aside class="case-detail__aside">
+      <div class="case-card">
+        <h2>What the client received</h2>
+        <ul class="case-ticks">{deliverables.map(item => <li>{item}</li>)}</ul>
+      </div>
+      <div class="case-card case-card--links">
+        <h2>Read more</h2>
+        <ul>
+          {project.services.map(key => <li><a href={projectServices[key].href}>About {projectServices[key].label}<span aria-hidden="true"> →</span></a></li>)}
+          {sector && <li><a href={`/projects/sector/${sector.id}`}>More {sector.label.toLowerCase()} projects<span aria-hidden="true"> →</span></a></li>}
+          <li><a href="/pricing">Prices and turnaround<span aria-hidden="true"> →</span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </div></section>
   <section class="case-related"><div class="container">
     <div class="case-related-heading"><h2>More projects</h2><a href="/projects">View all <span aria-hidden="true">↗</span></a></div>
     <div class="related-grid">{related.map(item => <ProjectCard project={item} compact />)}</div>
@@ -51,13 +93,20 @@ const metaDescription = lead + ([' Project by Scottish Energy Services, Glasgow-
   .case-breadcrumb{display:flex;gap:.6rem;font-size:.8rem;color:var(--muted);margin-bottom:1.8rem}.case-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
   .case-place{color:var(--brand-strong);font-size:.85rem;margin:0 0 .7rem}.case-place span{margin:0 .3rem}
   h1{color:var(--text-strong);font-size:clamp(2rem,4.5vw,3.6rem);letter-spacing:-.035em;line-height:1.12;max-width:25ch;margin:0}.case-intro .lead{margin:.9rem 0 0;max-width:62ch}
-  .case-work{padding:2.5rem 0}.case-layout{max-width:850px}.case-layout--media{max-width:var(--max);display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:start}
+  .case-work{padding:2.5rem 0}.case-layout:not(.case-layout--media)>.case-scope{max-width:760px}.case-layout--media{max-width:var(--max);display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:start}
   .case-photo{margin:0;min-width:0}.case-photo img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px}.case-photo figcaption{margin-top:.5rem;font-size:.72rem;color:var(--muted)}.case-photo figcaption a{text-decoration:underline;text-underline-offset:3px}
   h2{color:var(--text-strong);font-size:1.15rem;line-height:1.3;margin:0 0 .85rem}.scope-list{padding-left:1.1rem;color:var(--muted);margin:0 0 1.5rem}.scope-list li+li{margin-top:.5rem}
   .case-services{border-top:1px solid var(--border);padding-top:1.25rem;margin-bottom:1.5rem}.case-services ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;padding:0;margin:0}.case-services a{color:var(--brand-strong);font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
   .case-sites{border-top:1px solid var(--border);padding-top:1.25rem;margin-bottom:1.5rem}.case-sites ul{margin:0;padding-left:1.1rem;columns:2;column-gap:2rem;color:var(--muted);font-size:.92rem}.case-sites li{break-inside:avoid;margin-bottom:.4rem}
+  .case-facts{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin:1.6rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--line,#dfe6ec)}.case-facts div{min-width:0}.case-facts dt{color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase}.case-facts dd{margin:.25rem 0 0;color:var(--text-strong);font-size:1rem;font-weight:650}
+  .case-detail{padding:1rem 0 3rem}.case-detail__grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+  .case-block{padding:1.75rem 0;border-top:1px solid var(--border)}.case-block:first-child{border-top:0;padding-top:.5rem}.case-block p{margin:0;color:var(--muted);line-height:1.65;max-width:66ch}.case-block p+p{margin-top:.8rem}.case-about{color:var(--text)!important;font-size:1.05rem}
+  .case-steps{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:.85rem}.case-steps li{counter-increment:step;position:relative;padding-left:2.6rem;color:var(--muted);line-height:1.55}.case-steps li::before{content:counter(step);position:absolute;left:0;top:-.1rem;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:1px solid #73998e;border-radius:50%;color:#173d35;font-size:.8rem;font-weight:700}
+  .case-detail__aside{position:sticky;top:110px;display:grid;gap:1rem;padding-top:.5rem}.case-card{padding:1.35rem 1.4rem;border:1px solid #e0e6ec;border-radius:12px;background:#fbfcfd}.case-card h2{font-size:1rem;margin-bottom:.75rem}
+  .case-ticks{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}.case-ticks li{position:relative;padding-left:1.6rem;color:var(--text);font-size:.92rem;line-height:1.45}.case-ticks li::before{content:'';position:absolute;left:.15rem;top:.35rem;width:.45rem;height:.8rem;border:solid #2f8a6f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .case-card--links ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}.case-card--links a{color:var(--brand-strong);font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
   .case-related{padding:2rem 0 3rem;background:var(--surface-soft);border-top:1px solid var(--border)}.case-related-heading{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}.case-related-heading h2{margin:0}.case-related-heading>a{font-size:.85rem;color:var(--brand-strong)}
   .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  @media(max-width:800px){.case-layout--media{grid-template-columns:1fr;gap:1.8rem}.related-grid{grid-template-columns:1fr}}
+  @media(max-width:800px){.case-layout--media{grid-template-columns:1fr;gap:1.8rem}.related-grid{grid-template-columns:1fr}.case-detail__grid{grid-template-columns:1fr;gap:1rem}.case-detail__aside{position:static}}
   @media(max-width:480px){.case-sites ul{columns:1}}
 </style>

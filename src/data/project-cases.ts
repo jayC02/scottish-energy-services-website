@@ -24,6 +24,12 @@ export type CaseStudy = {
   scope: string[];
   sites?: string[];
   logo?: string;
+  /** A short write-up of the building and the work, shown under "About the project". */
+  about?: string;
+  /** Year, or first and last year, of the work. */
+  years?: number | [number, number];
+  /** Number of assessments, when more than one. */
+  count?: number;
 };
 
 // Public project facts only. The supporting workbook rows and owner confirmations
@@ -102,6 +108,8 @@ const catalogue: CaseStudy[] = [
   {
     slug: 'aldi-stores', label: 'ALDI stores', sector: 'Retail', location: 'Across Scotland',
     summary: 'Commercial EPCs and SBEM calculations for 26 ALDI stores since 2022.', services: ['commercial-epcs', 'sbem-calculations'],
+    years: [2022, 2026], count: 27,
+    about: 'Since 2022 we have worked on 26 ALDI stores, from Aberdeen and Macduff in the north to Galashiels and Berwick-upon-Tweed in the south. For existing stores we produce commercial EPCs; for new and extended stores we run the SBEM calculations for the building warrant and lodge the as-built EPC when the store opens.',
     scope: ['Commercial EPC assessments for existing stores, 2022 to 2025.', 'SBEM calculations and as-built EPCs for new and extended stores, 2024 to 2026.'],
     sites: ['Aberdeen, Countesswells Road', 'Aberdeen, Altens', 'Airdrie', 'Alexandria', 'Arbroath', 'Berwick-upon-Tweed', 'Bishopbriggs, Strathkelvin Retail Park', 'Boulevard Retail Park', 'Broughty Ferry', 'Broxburn', 'Carluke', 'Castle Douglas', 'Coatbridge', 'Cumbernauld', 'Dunfermline', 'East Kilbride', 'Edinburgh, Gilmerton', 'Falkirk', 'Galashiels', 'Glasgow, Knightscliffe Avenue', 'Glenrothes', 'Kirkintilloch', 'Loanhead', 'Macduff', 'Saltcoats', 'Uddingston'],
     logo: '/images/client-logos/aldi.svg'
