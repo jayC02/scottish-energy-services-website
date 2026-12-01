@@ -33,7 +33,7 @@ const caseSector: Record<string, SectorId> = {
   Retail: 'retail', Hotels: 'hospitality', Industrial: 'industrial', Aviation: 'industrial',
   'Commercial property': 'offices', 'Building energy assessment': 'offices',
   Education: 'education', 'Boarding accommodation': 'education', 'Student accommodation': 'education',
-  Venues: 'community', 'Public buildings': 'community', 'Arts and culture': 'community', 'Sport and leisure': 'community', Leisure: 'community',
+  Venues: 'community', 'Public buildings': 'community', 'Arts and culture': 'community', 'Sport and leisure': 'community', Leisure: 'community', 'Places of worship': 'community',
   'Residential development': 'housing'
 };
 export const caseStudiesIn = (sector: SectorId): CaseStudy[] => caseStudies.filter(item => caseSector[item.sector] === sector);

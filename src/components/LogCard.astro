@@ -1,32 +1,42 @@
 ---
-// Compact card for one archive project: name, place, years and service tags.
+// Text card for one smaller project from the records. Matches the text-only
+// ProjectCard (same surface, type and "View project" row) so both sit in one grid.
 import { codeLabel, yearsLabel, type LoggedProject } from '../data/project-log';
-import { sectorById } from '../data/project-sectors';
 interface Props { project: LoggedProject; headingLevel?: 2 | 3 | 4; }
 const { project, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
-const search = [project.title, project.place, sectorById(project.sector).label, ...project.codes.map(code => codeLabel[code])].join(' ').toLowerCase();
+const titleId = `${project.slug}-log-title`;
+const services = project.codes.map(code => codeLabel[code]).join(' and ');
+const scale = project.count && project.count > 1 ? ` · ${project.count} assessments` : '';
 ---
-<article class="log-card" data-log-card data-sector={project.sector} data-search={search}>
-  <a href={`/projects/work/${project.slug}`}>
-    <span class="log-card__meta">{[project.place, yearsLabel(project)].filter(Boolean).join(' · ')}</span>
-    <Heading class="log-card__title">{project.title}</Heading>
-    <span class="log-card__tags">
-      {project.codes.map(code => <span>{codeLabel[code]}</span>)}
-      {project.count && project.count > 1 && <span class="log-card__count">{project.count} assessments</span>}
+<article class="log-card" data-log-card data-sector={project.sector}>
+  <a class="log-card__link" href={`/projects/work/${project.slug}`} aria-labelledby={titleId}>
+    <div class="log-card__copy">
+      <span class="log-card__meta">{[project.place, yearsLabel(project)].filter(Boolean).join(' · ')}</span>
+      <Heading id={titleId}>{project.title}</Heading>
+      <p>{services}{scale}</p>
+    </div>
+    <span class="log-card__action">
+      <span class="log-card__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      <span>View project</span><span class="log-card__rule" aria-hidden="true"></span>
     </span>
   </a>
 </article>
 
 <style>
-  .log-card { min-width: 0; }
+  .log-card { min-width: 0; border: 1px solid #e0e6ec; border-radius: 12px; background: #fbfcfd; }
   .log-card[hidden] { display: none; }
-  .log-card a { display: flex; flex-direction: column; gap: .45rem; height: 100%; padding: 1rem 1.1rem 1.05rem; border: 1px solid var(--line, #e4ebf1); border-radius: var(--radius-card, 14px); background: #fff; color: var(--navy); transition: border-color .25s ease, box-shadow .35s var(--ease-out), transform .35s var(--ease-out); }
-  .log-card a:hover { border-color: transparent; box-shadow: 0 18px 34px -22px rgba(10, 34, 56, .35); transform: translateY(-2px); }
-  .log-card a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-  .log-card__meta { color: var(--muted); font-size: .76rem; font-weight: 600; }
-  .log-card__title { margin: 0; font-size: 1rem; font-weight: var(--fw-title, 650); letter-spacing: -.015em; line-height: 1.3; }
-  .log-card__tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .35rem; }
-  .log-card__tags span { padding: .2rem .55rem; border-radius: 999px; background: var(--mint-soft, #e4f3ee); color: var(--mint-strong); font-size: .72rem; font-weight: 650; }
-  .log-card__tags .log-card__count { background: #eef3f7; color: var(--muted); }
+  .log-card__link { display: flex; flex-direction: column; height: 100%; border-radius: inherit; color: var(--text-strong); text-decoration: none; }
+  .log-card__copy { padding: 20px 22px 0; min-height: 112px; }
+  .log-card__meta { display: block; margin-bottom: 6px; color: #6a7a8b; font-size: .72rem; font-weight: 600; }
+  :is(h2, h3, h4) { margin: 0; color: var(--text-strong); font-size: 1.08rem; line-height: 1.25; font-weight: 750; letter-spacing: -.025em; }
+  .log-card__copy p { margin: 8px 0 0; color: #58687a; font-size: .79rem; line-height: 1.45; }
+  .log-card__action { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-top: auto; padding: 8px 22px 12px; color: #172c3e; font-size: .7rem; font-weight: 650; }
+  .log-card__arrow { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 1px solid #73998e; border-radius: 50%; color: #173d35; transition: background-color .2s, color .2s, transform .2s; }
+  .log-card__rule { height: 1px; flex: 1; background: #d9e1e8; }
+  .log-card__link:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+  .log-card__link:focus-visible .log-card__arrow { background: #173d35; color: white; }
+  @media (hover: hover) { .log-card__link:hover .log-card__arrow { background: #173d35; color: white; transform: translateX(2px); } }
+  @media (prefers-reduced-motion: reduce) { .log-card__arrow { transition: none; } .log-card__link:hover .log-card__arrow { transform: none; } }
+  @media (max-width: 370px) { .log-card__copy, .log-card__action { padding-inline: 18px; } :is(h2, h3, h4) { font-size: 1.02rem; } }
 </style>

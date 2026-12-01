@@ -1,4 +1,6 @@
 import { workbookProjects } from './project-workbook';
+import { moreCaseStudies } from './project-cases-more';
+import { projectImages } from './project-images';
 
 export const projectServices = {
   'commercial-epcs': { label: 'Commercial EPCs', href: '/services/commercial-epcs' },
@@ -6,7 +8,9 @@ export const projectServices = {
   'sbem-calculations': { label: 'SBEM calculations', href: '/services/sbem-calculations' },
   'section-63-assessments': { label: 'Section 63', href: '/services/section-63-assessments' },
   decs: { label: 'Display Energy Certificates', href: '/services/decs' },
-  'residential-epcs': { label: 'Residential EPCs', href: '/services/domestic-epcs-and-legionellas' }
+  'residential-epcs': { label: 'Residential EPCs', href: '/services/domestic-epcs-and-legionellas' },
+  'overheating-assessments-tm59': { label: 'TM59 overheating', href: '/services/overheating-assessments-tm59' },
+  'dynamic-simulation-modelling-dsm': { label: 'Dynamic simulation modelling', href: '/services/dynamic-simulation-modelling-dsm' }
 } as const;
 
 export type ProjectService = keyof typeof projectServices;
@@ -97,9 +101,9 @@ const catalogue: CaseStudy[] = [
   },
   {
     slug: 'aldi-stores', label: 'ALDI stores', sector: 'Retail', location: 'Across Scotland',
-    summary: 'Commercial and as built EPC work for store projects.', services: ['commercial-epcs'],
-    scope: ['Commercial EPC assessments for existing stores.', 'As built EPC assessments for store projects across Scotland.'],
-    sites: ['East Kilbride', 'Cumbernauld', 'Alexandria', 'Gilmerton', 'Glenrothes', 'Kirkintilloch'],
+    summary: 'Commercial EPCs and SBEM calculations for 26 ALDI stores since 2022.', services: ['commercial-epcs', 'sbem-calculations'],
+    scope: ['Commercial EPC assessments for existing stores, 2022 to 2025.', 'SBEM calculations and as-built EPCs for new and extended stores, 2024 to 2026.'],
+    sites: ['Aberdeen, Countesswells Road', 'Aberdeen, Altens', 'Airdrie', 'Alexandria', 'Arbroath', 'Berwick-upon-Tweed', 'Bishopbriggs, Strathkelvin Retail Park', 'Boulevard Retail Park', 'Broughty Ferry', 'Broxburn', 'Carluke', 'Castle Douglas', 'Coatbridge', 'Cumbernauld', 'Dunfermline', 'East Kilbride', 'Edinburgh, Gilmerton', 'Falkirk', 'Galashiels', 'Glasgow, Knightscliffe Avenue', 'Glenrothes', 'Kirkintilloch', 'Loanhead', 'Macduff', 'Saltcoats', 'Uddingston'],
     logo: '/images/client-logos/aldi.svg'
   },
   {
@@ -132,7 +136,8 @@ const catalogue: CaseStudy[] = [
     summary: 'Commercial EPC assessment for shopping centre premises.', services: ['commercial-epcs'],
     scope: ['Commercial EPC assessment work at the shopping centre.']
   },
-  ...workbookProjects
+  ...workbookProjects,
+  ...moreCaseStudies
 ];
 
 // Show SAP and SBEM alongside the established commercial work in the opening rows.
@@ -148,8 +153,23 @@ export const caseStudies: CaseStudy[] = [
     if (!project) throw new Error(`Missing featured project: ${slug}`);
     return project;
   }),
-  ...catalogue.filter(project => !featuredSlugs.includes(project.slug))
+  ...restOfCatalogue()
 ];
+
+// After the featured row: projects with a photo or logo first, then text-only cards. Within
+// each group the original case studies alternate with the invoice-record projects, so the
+// first page of cards shows both.
+function restOfCatalogue() {
+  const rest = catalogue.filter(project => !featuredSlugs.includes(project.slug));
+  const fromRecords = new Set(moreCaseStudies.map(project => project.slug));
+  const hasMedia = (project: CaseStudy) => Boolean(projectImages[project.slug] || project.logo);
+  const alternate = (group: CaseStudy[]) => {
+    const older = group.filter(project => !fromRecords.has(project.slug));
+    const newer = group.filter(project => fromRecords.has(project.slug));
+    return Array.from({ length: Math.max(older.length, newer.length) }, (_, i) => [older[i], newer[i]]).flat().filter(Boolean) as CaseStudy[];
+  };
+  return [...alternate(rest.filter(hasMedia)), ...alternate(rest.filter(project => !hasMedia(project)))];
+}
 
 export function projectsForService(slug: string, limit = 3) {
   const href = `/services/${slug}`;

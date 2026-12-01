@@ -1,7 +1,7 @@
 {
-  "pages": 360,
-  "canonicalPages": 60,
-  "sitemapURLs": 60,
+  "pages": 331,
+  "canonicalPages": 110,
+  "sitemapURLs": 110,
   "errors": [],
   "notes": [],
   "routes": [
@@ -158,6 +158,22 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/abbey-mill-business-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/abbey-mill-business-centre",
+      "title": "Abbey Mill Business Centre | Scottish Energy Services",
+      "description": "Abbey Mill Business Centre, Paisley: Three commercial EPC assessments at Abbey Mill Business Centre. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/ac-marriott-hotel-inverness",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/ac-marriott-hotel-inverness",
+      "title": "AC Marriott Hotel | Scottish Energy Services",
+      "description": "AC Marriott Hotel, Inverness: SBEM energy calculations for the AC Marriott Hotel in Inverness. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/adventure-planet-paisley",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/adventure-planet-paisley",
       "title": "Adventure Planet | Scottish Energy Services",
@@ -169,7 +185,15 @@
       "path": "/projects/aldi-stores",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/aldi-stores",
       "title": "ALDI stores | Scottish Energy Services",
-      "description": "ALDI stores (across scotland): Commercial and as built EPC work for store projects. Project by Scottish Energy Services, building energy consultants.",
+      "description": "ALDI stores (across scotland): Commercial EPCs and SBEM calculations for 26 ALDI stores since 2022. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/argyle-street-glasgow",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/argyle-street-glasgow",
+      "title": "Argyle Street buildings | Scottish Energy Services",
+      "description": "Argyle Street buildings, Glasgow: EPCs, Section 63 and DEC work for retail and commercial buildings on Argyle Street. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -182,10 +206,42 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/bracken-hide-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/bracken-hide-hotel",
+      "title": "Bracken Hide Hotel | Scottish Energy Services",
+      "description": "Bracken Hide Hotel, Isle of Skye: SBEM energy calculations for Bracken Hide Hotel on the Isle of Skye. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/breedon-killoch-depot",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/breedon-killoch-depot",
+      "title": "Breedon depot, Killoch | Scottish Energy Services",
+      "description": "Breedon depot, Killoch, Cumnock: Six commercial EPC assessments at the Breedon depot at Killoch. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/clockface-sen-school",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/clockface-sen-school",
+      "title": "The Clockface SEN School | Scottish Energy Services",
+      "description": "The Clockface SEN School, St Helens: SBEM calculations and EPCs for The Clockface SEN School. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/clyde-shopping-centre",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/clyde-shopping-centre",
       "title": "Clyde Shopping Centre | Scottish Energy Services",
       "description": "Clyde Shopping Centre, Clydebank: EPC assessments for retail units across the centre. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/collegelands-glasgow",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/collegelands-glasgow",
+      "title": "Collegelands, Block B1A | Scottish Energy Services",
+      "description": "Collegelands, Block B1A, Glasgow: SAP calculations for Block B1A at the Collegelands development. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -206,10 +262,58 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/duisdale-house-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/duisdale-house-hotel",
+      "title": "Duisdale House Hotel | Scottish Energy Services",
+      "description": "Duisdale House Hotel, Isle of Skye: SBEM calculations for the new spa facility at Duisdale House Hotel. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/eden-mill-st-andrews",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/eden-mill-st-andrews",
+      "title": "Eden Mill, Building 68A | Scottish Energy Services",
+      "description": "Eden Mill, Building 68A, Guardbridge, St Andrews: SBEM calculations and an as-built EPC for Building 68A at Eden Mill. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/egham-library",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/egham-library",
+      "title": "Egham Library | Scottish Energy Services",
+      "description": "Egham Library: A Display Energy Certificate for Egham Library. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/fairways-drive-thrus",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/fairways-drive-thrus",
+      "title": "Starbucks and Greggs drive-thrus | Scottish Energy Services",
+      "description": "Starbucks and Greggs drive-thrus, Livingston: SBEM calculations for the Starbucks and Greggs drive-thru units at Fairways Business Park.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/forge-shopping-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/forge-shopping-centre",
+      "title": "The Forge Shopping Centre | Scottish Energy Services",
+      "description": "The Forge Shopping Centre, Glasgow: Commercial EPC work for The Forge Shopping Centre and Retail Park in Parkhead. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/forum-shopping-centre",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/forum-shopping-centre",
       "title": "The Forum Shopping Centre | Scottish Energy Services",
       "description": "The Forum Shopping Centre, Wallsend: Commercial EPC assessment for shopping centre premises. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/founders-house-alladale",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/founders-house-alladale",
+      "title": "Founders House, Alladale | Scottish Energy Services",
+      "description": "Founders House, Alladale, Ardgay: Overheating and dynamic simulation modelling for Founders House at Alladale. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -230,10 +334,82 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/harbour-inn-bowmore",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/harbour-inn-bowmore",
+      "title": "Harbour Inn, Bowmore | Scottish Energy Services",
+      "description": "Harbour Inn, Bowmore, Isle of Islay: Commercial and residential EPCs for the Harbour Inn and its rooms. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/haymarket-edinburgh",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/haymarket-edinburgh",
+      "title": "Haymarket offices | Scottish Energy Services",
+      "description": "Haymarket offices, Edinburgh: Commercial EPCs for office blocks A and C and West Park Place at Haymarket. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/hertford-theatre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/hertford-theatre",
+      "title": "Hertford Theatre | Scottish Energy Services",
+      "description": "Hertford Theatre: As-built energy assessment for the redeveloped Hertford Theatre. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/highland-lodges-coylumbridge",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/highland-lodges-coylumbridge",
+      "title": "Highland Lodges Club, Coylumbridge | Scottish Energy Services",
+      "description": "Highland Lodges Club, Coylumbridge, Aviemore: SBEM calculations for the Highland Lodges Club at Coylumbridge. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/hotel-indigo-york",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/hotel-indigo-york",
+      "title": "Hotel Indigo York | Scottish Energy Services",
+      "description": "Hotel Indigo York: Commercial EPC assessment for Hotel Indigo on Walmgate, York. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/isle-of-whithorn-boatshed",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/isle-of-whithorn-boatshed",
+      "title": "Isle of Whithorn Community Boatshed | Scottish Energy Services",
+      "description": "Isle of Whithorn Community Boatshed: SBEM and U-value calculations for the community boatshed. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/kelvingrove-art-gallery",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/kelvingrove-art-gallery",
       "title": "Kelvingrove Art Gallery | Scottish Energy Services",
       "description": "Kelvingrove Art Gallery, Glasgow: Commercial EPC work at Kelvingrove Art Gallery and Museum. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/kilmartin-museum",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/kilmartin-museum",
+      "title": "Kilmartin Museum | Scottish Energy Services",
+      "description": "Kilmartin Museum: SBEM energy calculations for Kilmartin Museum. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/kingston-industrial-estate",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/kingston-industrial-estate",
+      "title": "Kingston Industrial Estate | Scottish Energy Services",
+      "description": "Kingston Industrial Estate, Port Glasgow: Sixteen commercial EPCs and a Section 63 assessment across the estate. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/landressy-place",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/landressy-place",
+      "title": "Landressy Place | Scottish Energy Services",
+      "description": "Landressy Place, Glasgow: 27 residential EPC assessments for homes at Landressy Place. Project by Scottish Energy Services, building energy consultants.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -246,10 +422,50 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/lower-gilmore-place",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/lower-gilmore-place",
+      "title": "Lower Gilmore Place | Scottish Energy Services",
+      "description": "Lower Gilmore Place, Edinburgh: SAP calculations and as-built EPCs for 80 homes at Lower Gilmore Place. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/marine-hotel-troon",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/marine-hotel-troon",
+      "title": "Marine Hotel, Troon | Scottish Energy Services",
+      "description": "Marine Hotel, Troon: Commercial EPC assessment for the Marine Hotel in Troon. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/meadowside-street-renfrew",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/meadowside-street-renfrew",
+      "title": "Meadowside Street units | Scottish Energy Services",
+      "description": "Meadowside Street units, Renfrew: Twelve commercial EPCs and Section 63 assessments for units on Meadowside Street. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/mercure-dumfries-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/mercure-dumfries-hotel",
+      "title": "Mercure Dumfries Hotel | Scottish Energy Services",
+      "description": "Mercure Dumfries Hotel: Commercial EPC assessment for the Mercure hotel in Dumfries. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/moda-springside",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/moda-springside",
       "title": "Moda Springside | Scottish Energy Services",
       "description": "Moda Springside, Edinburgh: SAP calculations and EPC work for the residential development. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/morrisons-partick",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/morrisons-partick",
+      "title": "Morrisons, Partick | Scottish Energy Services",
+      "description": "Morrisons, Partick, Glasgow: Commercial EPC assessment for the Morrisons supermarket in Partick. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -278,6 +494,62 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/pinners-hall-london",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/pinners-hall-london",
+      "title": "Pinners Hall | Scottish Energy Services",
+      "description": "Pinners Hall, London: Dynamic simulation modelling and an EPC for Pinners Hall on Old Broad Street. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/piries-hotel-edinburgh",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/piries-hotel-edinburgh",
+      "title": "Piries Hotel | Scottish Energy Services",
+      "description": "Piries Hotel, Edinburgh: Commercial EPC assessment for Piries Hotel in Coates Gardens. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/port-of-dundee-offices",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/port-of-dundee-offices",
+      "title": "Port of Dundee offices | Scottish Energy Services",
+      "description": "Port of Dundee offices: Commercial EPC assessment for the port offices on Stannergate Road. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/queen-margaret-university",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/queen-margaret-university",
+      "title": "Queen Margaret University | Scottish Energy Services",
+      "description": "Queen Margaret University, Musselburgh: 158 residential EPC assessments for Queen Margaret University residences. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/resolis-free-church",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/resolis-free-church",
+      "title": "Resolis Free Church | Scottish Energy Services",
+      "description": "Resolis Free Church, Black Isle: Commercial EPC assessment for Resolis Free Church on the Black Isle. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/royal-exchange-square",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/royal-exchange-square",
+      "title": "Royal Exchange Square | Scottish Energy Services",
+      "description": "Royal Exchange Square, Glasgow: Five commercial EPC assessments for buildings on Royal Exchange Square. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/royal-hotel-coupar-angus",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/royal-hotel-coupar-angus",
+      "title": "Former Royal Hotel | Scottish Energy Services",
+      "description": "Former Royal Hotel, Coupar Angus: Seven commercial EPC assessments for the former Royal Hotel building. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/rusacks-hotel",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/rusacks-hotel",
       "title": "Rusacks Hotel | Scottish Energy Services",
@@ -302,6 +574,14 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/scottish-casinos",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/scottish-casinos",
+      "title": "Casinos, three Scottish sites | Scottish Energy Services",
+      "description": "Casinos, three Scottish sites, Scotland: Commercial EPCs and Section 63 assessments for three casino buildings. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/seaton-house-hotel",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/seaton-house-hotel",
       "title": "Seaton House Hotel | Scottish Energy Services",
@@ -314,6 +594,14 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/sec-armadillo",
       "title": "SEC Armadillo | Scottish Energy Services",
       "description": "SEC Armadillo, Glasgow: Commercial EPC assessment for the SEC Armadillo. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/slieve-donard-hotel",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/slieve-donard-hotel",
+      "title": "Slieve Donard Hotel | Scottish Energy Services",
+      "description": "Slieve Donard Hotel, Newcastle, County Down: Commercial EPC assessment for the Slieve Donard Hotel. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -358,6 +646,54 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/stornoway-development",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/stornoway-development",
+      "title": "Stornoway Airport development | Scottish Energy Services",
+      "description": "Stornoway Airport development, Isle of Lewis: SAP calculations for a 94-home development near Stornoway Airport. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/straiton-retail-park",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/straiton-retail-park",
+      "title": "Straiton Retail Park | Scottish Energy Services",
+      "description": "Straiton Retail Park, Loanhead: Commercial EPC assessments for twelve retail units at Straiton. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/strathkelvin-retail-park",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/strathkelvin-retail-park",
+      "title": "Strathkelvin Retail Park | Scottish Energy Services",
+      "description": "Strathkelvin Retail Park, Bishopbriggs: SBEM calculations for Units D and E at Strathkelvin Retail Park. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/tain-community-campus",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/tain-community-campus",
+      "title": "Tain Community Campus | Scottish Energy Services",
+      "description": "Tain Community Campus: SBEM calculations and an as-built EPC for the new Tain Community Campus. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/the-marine-north-berwick",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/the-marine-north-berwick",
+      "title": "The Marine, North Berwick | Scottish Energy Services",
+      "description": "The Marine, North Berwick: Commercial EPC assessment for The Marine hotel in North Berwick. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/the-matrix-glasgow",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/the-matrix-glasgow",
+      "title": "The Matrix, Cowcaddens | Scottish Energy Services",
+      "description": "The Matrix, Cowcaddens, Glasgow: Three commercial EPC assessments at The Matrix office building. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/theatre-royal-glasgow",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/theatre-royal-glasgow",
       "title": "Theatre Royal Glasgow | Scottish Energy Services",
@@ -366,10 +702,42 @@
       "canonicalIndexable": true
     },
     {
+      "path": "/projects/travis-perkins-sighthill",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/travis-perkins-sighthill",
+      "title": "Travis Perkins, Sighthill | Scottish Energy Services",
+      "description": "Travis Perkins, Sighthill, Edinburgh: SBEM calculations and an as-built EPC for the Travis Perkins branch at Sighthill. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/trossachs-tryst",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/trossachs-tryst",
+      "title": "Trossachs Tryst | Scottish Energy Services",
+      "description": "Trossachs Tryst, Callander: Commercial EPC assessment for the Trossachs Tryst near Callander. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
       "path": "/projects/tytherington-high-school",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/tytherington-high-school",
       "title": "Tytherington High School | Scottish Energy Services",
       "description": "Tytherington High School: SBEM energy assessment work for the school project. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/uig-lodge",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/uig-lodge",
+      "title": "Uig Lodge | Scottish Energy Services",
+      "description": "Uig Lodge, Isle of Lewis: SAP and SBEM calculations for the Uig Lodge lettings. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/ullapool-harbour-trust",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/ullapool-harbour-trust",
+      "title": "Ullapool Harbour Trust | Scottish Energy Services",
+      "description": "Ullapool Harbour Trust: SBEM calculations and an as-built EPC for an Ullapool Harbour Trust building. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -394,6 +762,38 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/vita-edinburgh",
       "title": "Vita Edinburgh | Scottish Energy Services",
       "description": "Vita Edinburgh: SBEM calculations for a student accommodation block. Project by Scottish Energy Services, Glasgow-based building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/waverley-princes-street",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/waverley-princes-street",
+      "title": "Waverley, Princes Street | Scottish Energy Services",
+      "description": "Waverley, Princes Street, Edinburgh: Three commercial EPC assessments at Waverley on Princes Street. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/whitburn-partnership-centre",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/whitburn-partnership-centre",
+      "title": "Whitburn Partnership Centre | Scottish Energy Services",
+      "description": "Whitburn Partnership Centre: Energy calculations for the Whitburn Partnership Centre. Project by Scottish Energy Services, building energy consultants.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/whyte-mackay-invergordon",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/whyte-mackay-invergordon",
+      "title": "Whyte & Mackay, Invergordon | Scottish Energy Services",
+      "description": "Whyte & Mackay, Invergordon: Commercial EPCs for modular buildings at the Whyte & Mackay site in Invergordon. Project by Scottish Energy Services.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/projects/wood-wharf-canary-wharf",
+      "canonical": "https://www.scottishenergyservices.co.uk/projects/wood-wharf-canary-wharf",
+      "title": "Wood Wharf, Canary Wharf | Scottish Energy Services",
+      "description": "Wood Wharf, Canary Wharf, London: SAP calculations for 82 homes and SBEM for the commercial space at Wood Wharf. Project by Scottish Energy Services.",
       "h1": 1,
       "canonicalIndexable": true
     },
@@ -462,22 +862,6 @@
       "canonicalIndexable": true
     },
     {
-      "path": "/projects/work/abbey-mill-business-centre-paisley",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/abbey-mill-business-centre-paisley",
-      "title": "Abbey Mill Business Centre | Scottish Energy Services",
-      "description": "Commercial EPC for Abbey Mill Business Centre in Paisley, covering 3 assessments, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/ac-marriott-hotel-inverness",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/ac-marriott-hotel-inverness",
-      "title": "AC Marriott Hotel | Scottish Energy Services",
-      "description": "SBEM calculations for AC Marriott Hotel in Inverness, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/achnahaird-barn-achiltibuie",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/achnahaird-barn-achiltibuie",
       "title": "Achnahaird Barn | Scottish Energy Services",
@@ -494,234 +878,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/aldi-altens-farm-road-aberdeen",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-altens-farm-road-aberdeen",
-      "title": "Aldi, Altens Farm Road | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Altens Farm Road in Aberdeen, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-bank-street-alexandria",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-bank-street-alexandria",
-      "title": "Aldi, Bank Street | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Bank Street in Alexandria, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-berwick-upon-tweed",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-berwick-upon-tweed",
-      "title": "Aldi, Berwick-upon-Tweed | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Berwick-upon-Tweed, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-boghall-road-uddingston",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-boghall-road-uddingston",
-      "title": "Aldi, Boghall Road | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Boghall Road in Uddingston, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-boulevard-retail-park",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-boulevard-retail-park",
-      "title": "Aldi, Boulevard Retail Park | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Boulevard Retail Park, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-countesswells-road-aberdeen",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-countesswells-road-aberdeen",
-      "title": "Aldi, Countesswells Road | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Countesswells Road in Aberdeen, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-duff-street-macduff",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-duff-street-macduff",
-      "title": "Aldi, Duff Street | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Duff Street in Macduff, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-dundee-road-arbroath",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-dundee-road-arbroath",
-      "title": "Aldi, Dundee Road | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Dundee Road in Arbroath, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-dunfermline",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-dunfermline",
-      "title": "Aldi, Dunfermline | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Dunfermline, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-east-kilbride",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-east-kilbride",
-      "title": "Aldi, East Kilbride | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, East Kilbride, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-gilmerton-road-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-gilmerton-road-edinburgh",
-      "title": "Aldi, Gilmerton Road | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Gilmerton Road in Edinburgh, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-greendykes-road-broxburn",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-greendykes-road-broxburn",
-      "title": "Aldi, Greendykes Road | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Greendykes Road in Broxburn, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-herod-hill-brae-broughty-ferry-dundee",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-herod-hill-brae-broughty-ferry-dundee",
-      "title": "Aldi, Herod Hill Brae, Broughty Ferry | Scottish Energy Services",
-      "description": "SBEM calculations and Commercial EPC for Aldi, Herod Hill Brae, Broughty Ferry in Dundee, completed between 2024 and 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-king-street-galashiels",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-king-street-galashiels",
-      "title": "Aldi, King Street | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, King Street in Galashiels, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-kirkton-street-carluke",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-kirkton-street-carluke",
-      "title": "Aldi, Kirkton Street | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Kirkton Street in Carluke, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-knightscliffe-avenue-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-knightscliffe-avenue-glasgow",
-      "title": "Aldi, Knightscliffe Avenue | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Knightscliffe Avenue in Glasgow, covering 2 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-manse-place-airdrie",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-manse-place-airdrie",
-      "title": "Aldi, Manse Place | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Manse Place in Airdrie, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-oakwell-road-castle-douglas",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-oakwell-road-castle-douglas",
-      "title": "Aldi, Oakwell Road | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Oakwell Road in Castle Douglas, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-pentland-road-loanhead",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-pentland-road-loanhead",
-      "title": "Aldi, Pentland Road | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Pentland Road in Loanhead, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-queensway-retail-park-glenrothes",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-queensway-retail-park-glenrothes",
-      "title": "Aldi, Queensway Retail Park | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Queensway Retail Park in Glenrothes, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-redbrae-road-falkirk",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-redbrae-road-falkirk",
-      "title": "Aldi, Redbrae Road | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Redbrae Road in Falkirk, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-strathkelvin-retail-park-bishopbriggs",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-strathkelvin-retail-park-bishopbriggs",
-      "title": "Aldi, Strathkelvin Retail Park | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Strathkelvin Retail Park in Bishopbriggs, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-tennent-street-coatbridge",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-tennent-street-coatbridge",
-      "title": "Aldi, Tennent Street | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Tennent Street in Coatbridge, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-the-braes-saltcoats",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-the-braes-saltcoats",
-      "title": "Aldi, The Braes | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, The Braes in Saltcoats, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-westway-retail-park-cumbernauld",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-westway-retail-park-cumbernauld",
-      "title": "Aldi, Westway Retail Park | Scottish Energy Services",
-      "description": "Commercial EPC for Aldi, Westway Retail Park in Cumbernauld, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/aldi-woodilee-road-kirkintilloch",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/aldi-woodilee-road-kirkintilloch",
-      "title": "Aldi, Woodilee Road | Scottish Energy Services",
-      "description": "SBEM calculations for Aldi, Woodilee Road in Kirkintilloch, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/almeida-warehouse",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/almeida-warehouse",
       "title": "Almeida warehouse | Scottish Energy Services",
       "description": "SBEM calculations for Almeida warehouse, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/argyle-street-and-stockwell-street-units-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/argyle-street-and-stockwell-street-units-glasgow",
-      "title": "Argyle Street and Stockwell Street units | Scottish Energy Services",
-      "description": "Commercial EPC for Argyle Street and Stockwell Street units in Glasgow, covering 8 assessments, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/argyle-street-commercial-buildings-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/argyle-street-commercial-buildings-glasgow",
-      "title": "Argyle Street commercial buildings | Scottish Energy Services",
-      "description": "Commercial EPC and Section 63 and Display Energy Certificate for Argyle Street commercial buildings in Glasgow, covering 6 assessments, completed between 2\u2026",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -766,14 +926,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/bensons-for-beds-straiton-loanhead",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/bensons-for-beds-straiton-loanhead",
-      "title": "Bensons for Beds, Straiton | Scottish Energy Services",
-      "description": "Commercial EPC for Bensons for Beds, Straiton in Loanhead, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/birkwood-south-deeside-road-banchory",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/birkwood-south-deeside-road-banchory",
       "title": "Birkwood, South Deeside Road | Scottish Energy Services",
@@ -786,22 +938,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/bolts-car-hire-lerwick",
       "title": "Bolts Car Hire | Scottish Energy Services",
       "description": "SBEM calculations for Bolts Car Hire in Lerwick, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/bracken-hide-hotel-isle-of-skye",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/bracken-hide-hotel-isle-of-skye",
-      "title": "Bracken Hide Hotel | Scottish Energy Services",
-      "description": "SBEM calculations for Bracken Hide Hotel in Isle of Skye, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/breedon-depot-killoch-cumnock",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/breedon-depot-killoch-cumnock",
-      "title": "Breedon depot, Killoch | Scottish Energy Services",
-      "description": "Commercial EPC for Breedon depot, Killoch in Cumnock, covering 6 assessments, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -850,14 +986,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/car-showroom-launceston",
       "title": "Car showroom, Launceston | Scottish Energy Services",
       "description": "SBEM calculations for Car showroom, Launceston, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/casinos-at-three-scottish-sites-scotland",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/casinos-at-three-scottish-sites-scotland",
-      "title": "Casinos at three Scottish sites | Scottish Energy Services",
-      "description": "Commercial EPC and Section 63 for Casinos at three Scottish sites in Scotland, covering 3 assessments, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -922,14 +1050,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/coldstream-industrial-units",
       "title": "Coldstream industrial units | Scottish Energy Services",
       "description": "SBEM calculations for Coldstream industrial units, covering 3 assessments, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/collegelands-block-b1a-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/collegelands-block-b1a-glasgow",
-      "title": "Collegelands, Block B1A | Scottish Energy Services",
-      "description": "SAP calculations for Collegelands, Block B1A in Glasgow, completed in 2023.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1286,14 +1406,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/commercial-units-meadowside-street-renfrew",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/commercial-units-meadowside-street-renfrew",
-      "title": "Commercial units, Meadowside Street | Scottish Energy Services",
-      "description": "Commercial EPC and Section 63 for Commercial units, Meadowside Street in Renfrew, covering 12 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/community-boat-store-musselburgh",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/community-boat-store-musselburgh",
       "title": "Community boat store | Scottish Energy Services",
@@ -1358,14 +1470,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/development-near-stornoway-airport-isle-of-lewis",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/development-near-stornoway-airport-isle-of-lewis",
-      "title": "Development near Stornoway Airport | Scottish Energy Services",
-      "description": "SAP calculations for Development near Stornoway Airport in Isle of Lewis, covering 94 assessments, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/dominos-pizza-units-scotland",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/dominos-pizza-units-scotland",
       "title": "Domino's Pizza units | Scottish Energy Services",
@@ -1406,34 +1510,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/duisdale-house-hotel-spa-isle-of-skye",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/duisdale-house-hotel-spa-isle-of-skye",
-      "title": "Duisdale House Hotel spa | Scottish Energy Services",
-      "description": "SBEM calculations for Duisdale House Hotel spa in Isle of Skye, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/eden-mill-building-68a-st-andrews",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/eden-mill-building-68a-st-andrews",
-      "title": "Eden Mill, Building 68A | Scottish Energy Services",
-      "description": "SBEM calculations for Eden Mill, Building 68A in St Andrews, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/edinburgh-tower-blocks",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/edinburgh-tower-blocks",
       "title": "Edinburgh tower blocks | Scottish Energy Services",
       "description": "Domestic EPCs for Edinburgh tower blocks, covering 5 assessments, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/egham-library",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/egham-library",
-      "title": "Egham Library | Scottish Energy Services",
-      "description": "Display Energy Certificate for Egham Library, completed in 2026.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1518,26 +1598,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/former-royal-hotel-coupar-angus",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/former-royal-hotel-coupar-angus",
-      "title": "Former Royal Hotel | Scottish Energy Services",
-      "description": "Commercial EPC for Former Royal Hotel in Coupar Angus, covering 7 assessments, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/former-school-conversion-raigbeg-tomatin",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/former-school-conversion-raigbeg-tomatin",
       "title": "Former school conversion, Raigbeg | Scottish Energy Services",
       "description": "SAP calculations for Former school conversion, Raigbeg in Tomatin, covering 3 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/founders-house-alladale-wilderness-reserve-ardgay",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/founders-house-alladale-wilderness-reserve-ardgay",
-      "title": "Founders House, Alladale Wilderness Reserve | Scottish Energy Services",
-      "description": "TM59 overheating and Dynamic simulation modelling for Founders House, Alladale Wilderness Reserve in Ardgay, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1606,34 +1670,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/harbour-inn-bowmore-isle-of-islay",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/harbour-inn-bowmore-isle-of-islay",
-      "title": "Harbour Inn, Bowmore | Scottish Energy Services",
-      "description": "Commercial EPC and Domestic EPCs for Harbour Inn, Bowmore in Isle of Islay, covering 7 assessments, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/harbourfront-premises-anstruther",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/harbourfront-premises-anstruther",
       "title": "Harbourfront premises, Anstruther | Scottish Energy Services",
       "description": "Commercial EPC for Harbourfront premises, Anstruther, covering 2 assessments, completed between 2023 and 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/haymarket-office-blocks-a-and-c-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/haymarket-office-blocks-a-and-c-edinburgh",
-      "title": "Haymarket office blocks A and C | Scottish Energy Services",
-      "description": "Commercial EPC for Haymarket office blocks A and C in Edinburgh, covering 2 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/hertford-theatre",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/hertford-theatre",
-      "title": "Hertford Theatre | Scottish Energy Services",
-      "description": "SBEM calculations for Hertford Theatre, completed in 2024.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1650,14 +1690,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/high-street-premises-selkirk",
       "title": "High Street premises, Selkirk | Scottish Energy Services",
       "description": "SBEM calculations for High Street premises, Selkirk, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/highland-lodges-club-coylumbridge-aviemore",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/highland-lodges-club-coylumbridge-aviemore",
-      "title": "Highland Lodges Club, Coylumbridge | Scottish Energy Services",
-      "description": "SBEM calculations for Highland Lodges Club, Coylumbridge in Aviemore, covering 2 assessments, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1722,14 +1754,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/hotel-greenbank-road-darlington",
       "title": "Hotel, Greenbank Road | Scottish Energy Services",
       "description": "Dynamic simulation modelling and SAP calculations for Hotel, Greenbank Road in Darlington, covering 4 assessments, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/hotel-indigo-walmgate-york",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/hotel-indigo-walmgate-york",
-      "title": "Hotel Indigo, Walmgate | Scottish Energy Services",
-      "description": "Commercial EPC for Hotel Indigo, Walmgate in York, completed in 2023.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1838,14 +1862,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/isle-of-whithorn-community-boatshed",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/isle-of-whithorn-community-boatshed",
-      "title": "Isle of Whithorn Community Boatshed | Scottish Energy Services",
-      "description": "SBEM calculations for Isle of Whithorn Community Boatshed, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/jackton-distillery-leisure-suite-east-kilbride",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/jackton-distillery-leisure-suite-east-kilbride",
       "title": "Jackton Distillery leisure suite | Scottish Energy Services",
@@ -1902,22 +1918,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/kilmartin-museum",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/kilmartin-museum",
-      "title": "Kilmartin Museum | Scottish Energy Services",
-      "description": "SBEM calculations for Kilmartin Museum, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/kingston-industrial-estate-port-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/kingston-industrial-estate-port-glasgow",
-      "title": "Kingston Industrial Estate | Scottish Energy Services",
-      "description": "Commercial EPC and Section 63 for Kingston Industrial Estate in Port Glasgow, covering 16 assessments, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/kinlochshiel-shinty-and-community-sports-club-kintail",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/kinlochshiel-shinty-and-community-sports-club-kintail",
       "title": "Kinlochshiel Shinty and Community Sports Club | Scottish Energy Services",
@@ -1930,14 +1930,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/ladyton-shopping-centre-unit-bonhill",
       "title": "Ladyton Shopping Centre unit | Scottish Energy Services",
       "description": "Commercial EPC for Ladyton Shopping Centre unit in Bonhill, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/landressy-place-homes-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/landressy-place-homes-glasgow",
-      "title": "Landressy Place homes | Scottish Energy Services",
-      "description": "Domestic EPCs for Landressy Place homes in Glasgow, covering 27 assessments, completed in 2023.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -1966,14 +1958,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/lower-gilmore-place-development-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/lower-gilmore-place-development-edinburgh",
-      "title": "Lower Gilmore Place development | Scottish Energy Services",
-      "description": "SAP calculations and Commercial EPC for Lower Gilmore Place development in Edinburgh, covering 80 assessments, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/maple-avenue-development-newton-mearns",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/maple-avenue-development-newton-mearns",
       "title": "Maple Avenue development | Scottish Energy Services",
@@ -1990,26 +1974,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/marine-hotel-troon",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/marine-hotel-troon",
-      "title": "Marine Hotel, Troon | Scottish Energy Services",
-      "description": "Commercial EPC for Marine Hotel, Troon, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/matrix-building-east-mill-road-brechin",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/matrix-building-east-mill-road-brechin",
       "title": "Matrix building, East Mill Road | Scottish Energy Services",
       "description": "Commercial EPC for Matrix building, East Mill Road in Brechin, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/mercure-dumfries-hotel",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/mercure-dumfries-hotel",
-      "title": "Mercure Dumfries Hotel | Scottish Energy Services",
-      "description": "Commercial EPC for Mercure Dumfries Hotel, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2034,14 +2002,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/mill-street-homes-kirkcaldy",
       "title": "Mill Street homes | Scottish Energy Services",
       "description": "Domestic EPCs for Mill Street homes in Kirkcaldy, covering 9 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/morrisons-partick-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/morrisons-partick-glasgow",
-      "title": "Morrisons, Partick | Scottish Energy Services",
-      "description": "Commercial EPC for Morrisons, Partick in Glasgow, completed in 2024.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2150,34 +2110,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/office-west-park-place-haymarket-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/office-west-park-place-haymarket-edinburgh",
-      "title": "Office, West Park Place, Haymarket | Scottish Energy Services",
-      "description": "Commercial EPC for Office, West Park Place, Haymarket in Edinburgh, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/pier-restaurant-rousay-orkney",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/pier-restaurant-rousay-orkney",
       "title": "Pier Restaurant, Rousay | Scottish Energy Services",
       "description": "SBEM calculations for Pier Restaurant, Rousay in Orkney, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/pinners-hall-old-broad-street-london",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/pinners-hall-old-broad-street-london",
-      "title": "Pinners Hall, Old Broad Street | Scottish Energy Services",
-      "description": "Dynamic simulation modelling and Commercial EPC for Pinners Hall, Old Broad Street in London, covering 3 assessments, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/piries-hotel-coates-gardens-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/piries-hotel-coates-gardens-edinburgh",
-      "title": "Piries Hotel, Coates Gardens | Scottish Energy Services",
-      "description": "Commercial EPC for Piries Hotel, Coates Gardens in Edinburgh, completed in 2022.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2198,14 +2134,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/port-of-dundee-offices",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/port-of-dundee-offices",
-      "title": "Port of Dundee offices | Scottish Energy Services",
-      "description": "Commercial EPC for Port of Dundee offices, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/proposed-care-home-forbes-drive-ayr",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/proposed-care-home-forbes-drive-ayr",
       "title": "Proposed care home, Forbes Drive | Scottish Energy Services",
@@ -2218,14 +2146,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/public-building-munro-place-kilmarnock",
       "title": "Public building, Munro Place | Scottish Energy Services",
       "description": "Display Energy Certificate for Public building, Munro Place in Kilmarnock, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/queen-margaret-university-residences-musselburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/queen-margaret-university-residences-musselburgh",
-      "title": "Queen Margaret University residences | Scottish Energy Services",
-      "description": "Domestic EPCs for Queen Margaret University residences in Musselburgh, covering 158 assessments, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2246,14 +2166,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/resolis-free-church-black-isle",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/resolis-free-church-black-isle",
-      "title": "Resolis Free Church | Scottish Energy Services",
-      "description": "Commercial EPC for Resolis Free Church in Black Isle, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/ricoh-printing-facility",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/ricoh-printing-facility",
       "title": "Ricoh printing facility | Scottish Energy Services",
@@ -2266,14 +2178,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/rosslyn-street-units-kirkcaldy",
       "title": "Rosslyn Street units | Scottish Energy Services",
       "description": "SBEM calculations for Rosslyn Street units in Kirkcaldy, covering 5 assessments, completed in 2023.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/royal-exchange-square-buildings-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/royal-exchange-square-buildings-glasgow",
-      "title": "Royal Exchange Square buildings | Scottish Energy Services",
-      "description": "Commercial EPC for Royal Exchange Square buildings in Glasgow, covering 5 assessments, completed in 2026.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2406,14 +2310,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/slieve-donard-hotel-newcastle-county-down",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/slieve-donard-hotel-newcastle-county-down",
-      "title": "Slieve Donard Hotel | Scottish Energy Services",
-      "description": "Commercial EPC for Slieve Donard Hotel in Newcastle, County Down, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/smiddy-court-development-pencaitland",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/smiddy-court-development-pencaitland",
       "title": "Smiddy Court development | Scottish Energy Services",
@@ -2446,14 +2342,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/starbucks-and-greggs-drive-thrus-fairways-business-park-livingston",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/starbucks-and-greggs-drive-thrus-fairways-business-park-livingston",
-      "title": "Starbucks and Greggs drive-thrus, Fairways Business Park | Scottish Energy Services",
-      "description": "SBEM calculations for Starbucks and Greggs drive-thrus, Fairways Business Park in Livingston, covering 2 assessments, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/station-road-development",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/station-road-development",
       "title": "Station Road development | Scottish Energy Services",
@@ -2466,22 +2354,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/stockbridge-retail-park-unit-linlithgow",
       "title": "Stockbridge Retail Park unit | Scottish Energy Services",
       "description": "Commercial EPC for Stockbridge Retail Park unit in Linlithgow, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/straiton-retail-park-units-loanhead",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/straiton-retail-park-units-loanhead",
-      "title": "Straiton Retail Park units | Scottish Energy Services",
-      "description": "Commercial EPC for Straiton Retail Park units in Loanhead, covering 11 assessments, completed between 2023 and 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/strathkelvin-retail-park-units-d-and-e-bishopbriggs",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/strathkelvin-retail-park-units-d-and-e-bishopbriggs",
-      "title": "Strathkelvin Retail Park, Units D and E | Scottish Energy Services",
-      "description": "SBEM calculations for Strathkelvin Retail Park, Units D and E in Bishopbriggs, covering 2 assessments, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2534,14 +2406,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/tain-community-campus",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/tain-community-campus",
-      "title": "Tain Community Campus | Scottish Energy Services",
-      "description": "SBEM calculations for Tain Community Campus, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/tanera-cottages-summer-isles",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/tanera-cottages-summer-isles",
       "title": "Tanera cottages | Scottish Energy Services",
@@ -2582,14 +2446,6 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/the-clockface-sen-school-st-helens",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/the-clockface-sen-school-st-helens",
-      "title": "The Clockface SEN School | Scottish Energy Services",
-      "description": "SBEM calculations and Commercial EPC for The Clockface SEN School in St Helens, covering 3 assessments, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/the-depot-dunfermline",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/the-depot-dunfermline",
       "title": "The Depot | Scottish Energy Services",
@@ -2598,34 +2454,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/the-forge-shopping-centre-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/the-forge-shopping-centre-glasgow",
-      "title": "The Forge Shopping Centre | Scottish Energy Services",
-      "description": "Commercial EPC for The Forge Shopping Centre in Glasgow, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/the-heritage-bar-edinburgh",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/the-heritage-bar-edinburgh",
       "title": "The Heritage Bar | Scottish Energy Services",
       "description": "Commercial EPC and SBEM calculations for The Heritage Bar in Edinburgh, completed between 2023 and 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/the-marine-north-berwick",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/the-marine-north-berwick",
-      "title": "The Marine, North Berwick | Scottish Energy Services",
-      "description": "Commercial EPC for The Marine, North Berwick, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/the-matrix-cowcaddens-glasgow",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/the-matrix-cowcaddens-glasgow",
-      "title": "The Matrix, Cowcaddens | Scottish Energy Services",
-      "description": "Commercial EPC for The Matrix, Cowcaddens in Glasgow, covering 3 assessments, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2646,26 +2478,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/travis-perkins-sighthill-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/travis-perkins-sighthill-edinburgh",
-      "title": "Travis Perkins, Sighthill | Scottish Energy Services",
-      "description": "SBEM calculations for Travis Perkins, Sighthill in Edinburgh, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/trebb-north-ronaldsay-orkney",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/trebb-north-ronaldsay-orkney",
       "title": "Trebb, North Ronaldsay | Scottish Energy Services",
       "description": "SBEM calculations for Trebb, North Ronaldsay in Orkney, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/trossachs-tryst-callander",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/trossachs-tryst-callander",
-      "title": "Trossachs Tryst | Scottish Energy Services",
-      "description": "Commercial EPC for Trossachs Tryst in Callander, completed in 2025.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2682,22 +2498,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/tweedbank-service-station-galashiels",
       "title": "Tweedbank service station | Scottish Energy Services",
       "description": "Commercial EPC for Tweedbank service station in Galashiels, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/uig-lodge-lettings-isle-of-lewis",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/uig-lodge-lettings-isle-of-lewis",
-      "title": "Uig Lodge lettings | Scottish Energy Services",
-      "description": "SAP calculations and SBEM calculations for Uig Lodge lettings in Isle of Lewis, covering 4 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/ullapool-harbour-trust",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/ullapool-harbour-trust",
-      "title": "Ullapool Harbour Trust | Scottish Energy Services",
-      "description": "SBEM calculations for Ullapool Harbour Trust, completed in 2024.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2734,34 +2534,10 @@
       "canonicalIndexable": false
     },
     {
-      "path": "/projects/work/waverley-princes-street-edinburgh",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/waverley-princes-street-edinburgh",
-      "title": "Waverley, Princes Street | Scottish Energy Services",
-      "description": "Commercial EPC for Waverley, Princes Street in Edinburgh, covering 3 assessments, completed in 2025.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
       "path": "/projects/work/westfield-energy-centre",
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/westfield-energy-centre",
       "title": "Westfield Energy Centre | Scottish Energy Services",
       "description": "SBEM calculations for Westfield Energy Centre, completed in 2024.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/whitburn-partnership-centre",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/whitburn-partnership-centre",
-      "title": "Whitburn Partnership Centre | Scottish Energy Services",
-      "description": "SBEM calculations for Whitburn Partnership Centre, completed in 2022.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/whyte-and-mackay-modular-buildings-invergordon",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/whyte-and-mackay-modular-buildings-invergordon",
-      "title": "Whyte & Mackay modular buildings | Scottish Energy Services",
-      "description": "Commercial EPC for Whyte & Mackay modular buildings in Invergordon, covering 2 assessments, completed in 2023.",
       "h1": 1,
       "canonicalIndexable": false
     },
@@ -2786,14 +2562,6 @@
       "canonical": "https://www.scottishenergyservices.co.uk/projects/work/winfield-packing-station-berwick-upon-tweed",
       "title": "Winfield packing station | Scottish Energy Services",
       "description": "Commercial EPC for Winfield packing station in Berwick-upon-Tweed, completed in 2026.",
-      "h1": 1,
-      "canonicalIndexable": false
-    },
-    {
-      "path": "/projects/work/wood-wharf-canary-wharf-london",
-      "canonical": "https://www.scottishenergyservices.co.uk/projects/work/wood-wharf-canary-wharf-london",
-      "title": "Wood Wharf, Canary Wharf | Scottish Energy Services",
-      "description": "SAP calculations and SBEM calculations for Wood Wharf, Canary Wharf in London, covering 82 assessments, completed in 2024.",
       "h1": 1,
       "canonicalIndexable": false
     },

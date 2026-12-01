@@ -5,7 +5,7 @@ import ProjectServiceFilter from '../../components/ProjectServiceFilter';
 import { caseStudies, projectServices } from '../../data/project-cases';
 import { productionSite } from '../../data/seo-routing.mjs';
 import TrackRecord from '../../components/TrackRecord.astro';
-import ProjectArchive from '../../components/ProjectArchive.astro';
+import { sectors } from '../../data/project-sectors';
 import { projectLog } from '../../data/project-log';
 import { invoiced, recentAssessments, floorTo } from '../../data/track-record';
 const r = recentAssessments.byService;
@@ -23,7 +23,7 @@ const schema = { '@type': 'ItemList', name: 'Scottish Energy Services projects',
 <BaseLayout title="12,000+ Assessments: Our Projects" description="Over 12,000 assessments completed: EPC, SAP, SBEM and compliance work for universities, venues, shopping centres, hotels, homes and developments." structuredData={schema}>
   <section class="portfolio-intro"><div class="container">
     <h1>Projects</h1>
-    <p class="lead">We’ve completed over 12,000 assessments. Since {recentAssessments.since} alone that includes {floorTo(r.saps, 10)}+ SAP calculations, {floorTo(r['commercial-epcs'], 10)}+ commercial EPCs, {floorTo(r['domestic-epcs'], 10)}+ domestic EPCs and {floorTo(r['sbem-calculations'], 10)}+ SBEM calculations, for {floorTo(invoiced.clients, 100)}+ clients. Below are {caseStudies.length} featured case studies, then {projectLog.length} more projects from our records.</p>
+    <p class="lead">We’ve completed over 12,000 assessments. Since {recentAssessments.since} alone that includes {floorTo(r.saps, 10)}+ SAP calculations, {floorTo(r['commercial-epcs'], 10)}+ commercial EPCs, {floorTo(r['domestic-epcs'], 10)}+ domestic EPCs and {floorTo(r['sbem-calculations'], 10)}+ SBEM calculations, for {floorTo(invoiced.clients, 100)}+ clients. Below are {caseStudies.length} of those projects, from airports and universities to hotels, supermarkets and housing developments.</p>
     <div class="portfolio-record"><TrackRecord tone="light" /></div>
   </div></section>
   <section class="portfolio-work" aria-label="Project portfolio"><div class="container">
@@ -31,11 +31,20 @@ const schema = { '@type': 'ItemList', name: 'Scottish Energy Services projects',
       <div class="portfolio-filter" data-project-filter-control hidden>
         <span>Show</span><ProjectServiceFilter options={filterOptions} client:load />
       </div>
-      <p class="project-count" data-project-count role="status" aria-live="polite">{caseStudies.length} featured projects</p>
+      <p class="project-count" data-project-count role="status" aria-live="polite">{caseStudies.length} projects</p>
     </div>
     <div class="portfolio-grid">{caseStudies.map((project, index) => <ProjectCard project={project} headingLevel={2} priority={index < 3} />)}</div>
+    <button class="btn portfolio-more" type="button" data-project-more hidden>Show more projects</button>
   </div></section>
-  <ProjectArchive />
+  <section class="portfolio-sectors" aria-labelledby="sectors-heading"><div class="container">
+    <div class="portfolio-sectors__head">
+      <h2 id="sectors-heading">More work by sector</h2>
+      <p>Each sector page lists the smaller jobs too ({projectLog.length} more from our records), with the assessments those buildings usually need.</p>
+    </div>
+    <ul class="portfolio-sectors__list">
+      {sectors.map(sector => <li><a href={`/projects/sector/${sector.id}`}><span>{sector.label}</span><span class="portfolio-sectors__arrow" aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </div></section>
   <section class="portfolio-cta"><div class="container">
     <div><h2>Have a project in mind?</h2><p>Send us the details and we’ll confirm how we can help.</p></div>
     <a class="btn btn-primary" href="/quote">Request a quote <span aria-hidden="true">↗</span></a>
@@ -49,7 +58,15 @@ const schema = { '@type': 'ItemList', name: 'Scottish Energy Services projects',
   .portfolio-filter{display:flex;align-items:center;gap:.75rem;min-width:0;max-width:100%}.portfolio-filter[hidden]{display:none}.portfolio-filter>span,.project-count{font-size:.84rem;color:var(--muted)}.portfolio-filter>span{flex:none}
   .portfolio-filter :global(.project-service-filter){width:240px;max-width:100%;min-width:0}.portfolio-filter :global(.glide-select){width:100%}.portfolio-filter :global(.glide-select__trigger){width:100%;border:1px solid var(--border-strong)}.project-count{margin:0;white-space:nowrap}
   .portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}.portfolio-grid :global([hidden]){display:none}
+  .portfolio-more{display:flex;margin:2rem auto 0}.portfolio-more[hidden]{display:none}
+  .portfolio-sectors{padding:0 0 3.25rem}.portfolio-sectors .container{border-top:1px solid var(--border);padding-top:2.25rem}
+  .portfolio-sectors__head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1.25rem}.portfolio-sectors__head h2{margin:0;color:var(--text-strong);font-size:clamp(1.35rem,2.4vw,1.7rem);letter-spacing:-.02em}.portfolio-sectors__head p{margin:0;max-width:46ch;color:var(--muted);font-size:.9rem}
+  .portfolio-sectors__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .portfolio-sectors__list a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:52px;padding:.8rem 1rem;border:1px solid #e0e6ec;border-radius:12px;background:#fbfcfd;color:var(--text-strong);font-weight:650;font-size:.9rem;text-decoration:none;transition:border-color .2s,background-color .2s}
+  .portfolio-sectors__arrow{display:grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid #73998e;border-radius:50%;color:#173d35;font-size:.8rem;transition:background-color .2s,color .2s}
+  .portfolio-sectors__list a:hover{border-color:#b9c8d4;background:white}.portfolio-sectors__list a:hover .portfolio-sectors__arrow{background:#173d35;color:white}
+  .portfolio-sectors__list a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
   .portfolio-cta{padding:2.5rem 0;background:#0d1d2d;color:#c6d2dc}.portfolio-cta .container{display:flex;justify-content:space-between;align-items:center;gap:2rem}.portfolio-cta h2{color:white;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 .65rem}.portfolio-cta p{margin:0}.portfolio-cta .btn{flex:none}
-  @media(max-width:1050px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:1050px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-sectors__list{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-sectors__head{display:block}.portfolio-sectors__head p{margin-top:.5rem}}
   @media(max-width:660px){.portfolio-grid{grid-template-columns:1fr}.portfolio-cta .container{display:block}.portfolio-cta .btn{margin-top:1.4rem}.portfolio-tools{flex-wrap:wrap;row-gap:.65rem}.portfolio-filter{gap:.6rem}}
 </style>

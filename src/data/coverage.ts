@@ -26,9 +26,18 @@ export const coverageRegions: CoverageRegion[] = [
 const locationPoints: Record<string, [number, number]> = {
   Glasgow: [55.86, -4.25], Edinburgh: [55.95, -3.19], 'St Andrews': [56.34, -2.8], Wallsend: [54.99, -1.53], Tytherington: [53.27, -2.12],
   'St Bees': [54.49, -3.59], 'South Lanarkshire': [55.78, -4.1], Scarborough: [54.28, -0.42], Rutherglen: [55.83, -4.21], Paisley: [55.85, -4.42],
-  Motherwell: [55.79, -3.99], Clydebank: [55.9, -4.4], Campbeltown: [55.43, -5.61], Banchory: [57.05, -2.49], Ayr: [55.46, -4.62], Ardessie: [57.84, -5.21]
+  Motherwell: [55.79, -3.99], Clydebank: [55.9, -4.4], Campbeltown: [55.43, -5.61], Banchory: [57.05, -2.49], Ayr: [55.46, -4.62], Ardessie: [57.84, -5.21],
+  Inverness: [57.48, -4.22], 'Isle of Skye': [57.3, -6.1], 'North Berwick': [56.04, -2.72], Troon: [55.54, -4.66], Dumfries: [55.07, -3.61], York: [53.96, -1.08],
+  'Coupar Angus': [56.55, -3.27], 'Isle of Islay': [55.76, -6.27], Callander: [56.24, -4.21], Ardgay: [57.88, -4.36], 'Isle of Lewis': [58.2, -6.6],
+  Aviemore: [57.19, -3.83], Loanhead: [55.88, -3.15], Bishopbriggs: [55.91, -4.22], Livingston: [55.88, -3.52], Dundee: [56.46, -2.97],
+  'Port Glasgow': [55.93, -4.69], Renfrew: [55.87, -4.39], Invergordon: [57.69, -4.17], Cumnock: [55.45, -4.26], 'Guardbridge, St Andrews': [56.36, -2.89],
+  Musselburgh: [55.94, -3.05], Tain: [57.81, -4.06], 'St Helens': [53.45, -2.74], Kilmartin: [56.13, -5.49], Ullapool: [57.9, -5.16],
+  'Isle of Whithorn': [54.7, -4.37], Whitburn: [55.87, -3.69], 'Black Isle': [57.64, -4.23]
 };
-const notMapped = new Set(['Across Scotland']);
+// Spread across several towns, or occasional work outside the mapped coverage area.
+const notMapped = new Set(['Across Scotland', 'Scotland', 'London', 'Hertford', 'Egham', 'Newcastle, County Down']);
+// Coastal towns the simplified outline places in the wrong region.
+const regionOverride: Partial<Record<string, RegionId>> = { 'North Berwick': 'central-belt', 'Isle of Whithorn': 'south-scotland' };
 
 export type ProjectPin = { location: string; lat: number; lon: number; count: number; region: RegionId };
 
@@ -37,7 +46,7 @@ export const projectPins: ProjectPin[] = [...new Set(caseStudies.map(project => 
   .map(location => {
     const point = locationPoints[location];
     if (!point) throw new Error(`Add map coordinates for project location: ${location}`);
-    const region = regionAt(point[0], point[1]);
+    const region = regionOverride[location] ?? regionAt(point[0], point[1]);
     if (!region) throw new Error(`Project location is not inside a coverage region: ${location}`);
     return { location, lat: point[0], lon: point[1], region, count: caseStudies.filter(project => project.location === location).length };
   });

@@ -351,5 +351,320 @@ export const projectImages: Record<string, ProjectImage> = {
       "name": "Image via The Herald",
       "source": "https://www.heraldscotland.com/news/20119295.first-rate-commercial-facility-polmadie-nears-completion/"
     }
+  },
+  "ac-marriott-hotel-inverness": {
+    "src": "/images/projects/ac-marriott-hotel-inverness-photo.webp",
+    "alt": "The AC Hotel by Marriott on Glebe Street, Inverness",
+    "width": 1280,
+    "height": 844,
+    "small": "/images/projects/ac-marriott-hotel-inverness-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Craig Wallace",
+      "source": "https://commons.wikimedia.org/wiki/File:AC_Hotel,_Glebe_Street_-_geograph.org.uk_-_7629068.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "bracken-hide-hotel": {
+    "src": "/images/projects/bracken-hide-hotel-photo.webp",
+    "alt": "Steel frames of the Bracken Hide Hotel lodges under construction near Portree",
+    "width": 1024,
+    "height": 783,
+    "small": "/images/projects/bracken-hide-hotel-photo-small.webp",
+    "smallWidth": 640,
+    "caption": "Photographed during construction.",
+    "credit": {
+      "name": "John Allan",
+      "source": "https://commons.wikimedia.org/wiki/File:Structural_steelwork_for_the_Bracken_Hide_Hotel_-_geograph.org.uk_-_6691611.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "duisdale-house-hotel": {
+    "src": "/images/projects/duisdale-house-hotel-photo.webp",
+    "alt": "Duisdale House Hotel in its gardens on the Isle of Skye",
+    "width": 1024,
+    "height": 768,
+    "small": "/images/projects/duisdale-house-hotel-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Richard Dorrell",
+      "source": "https://commons.wikimedia.org/wiki/File:Duisdale_House_Hotel_-_geograph.org.uk_-_2732320.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "the-marine-north-berwick": {
+    "src": "/images/projects/the-marine-north-berwick-photo.webp",
+    "alt": "The Marine hotel in North Berwick, seen across the golf links",
+    "width": 1280,
+    "height": 743,
+    "small": "/images/projects/the-marine-north-berwick-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Richard Sutcliffe",
+      "source": "https://commons.wikimedia.org/wiki/File:MacDonald_Marine_Hotel,_North_Berwick_-_geograph.org.uk_-_4495535.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "marine-hotel-troon": {
+    "src": "/images/projects/marine-hotel-troon-photo.webp",
+    "alt": "The red sandstone Marine Hotel on Crosbie Road, Troon",
+    "width": 1280,
+    "height": 853,
+    "small": "/images/projects/marine-hotel-troon-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Leslie Barrie",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Marine_Hotel,_Crosbie_Road,_Troon_-_geograph.org.uk_-_4079046.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "slieve-donard-hotel": {
+    "src": "/images/projects/slieve-donard-hotel-photo.webp",
+    "alt": "The Slieve Donard Hotel and its clock tower in Newcastle, County Down",
+    "width": 1280,
+    "height": 853,
+    "small": "/images/projects/slieve-donard-hotel-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Ardfern",
+      "source": "https://commons.wikimedia.org/wiki/File:Slieve_Donard_Hotel_(02),_August_2009.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "uig-lodge": {
+    "src": "/images/projects/uig-lodge-photo.webp",
+    "alt": "Uig Lodge on the Isle of Lewis",
+    "width": 1280,
+    "height": 960,
+    "small": "/images/projects/uig-lodge-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Rob Farrow",
+      "source": "https://commons.wikimedia.org/wiki/File:Loidse_Uig_(Uig_Lodge)_-_geograph.org.uk_-_2651218.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "kilmartin-museum": {
+    "src": "/images/projects/kilmartin-museum-photo.webp",
+    "alt": "Kilmartin Museum building in Kilmartin Glen",
+    "width": 1280,
+    "height": 833,
+    "small": "/images/projects/kilmartin-museum-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Richard Sutcliffe",
+      "source": "https://commons.wikimedia.org/wiki/File:Kilmartin_Museum_-_geograph.org.uk_-_5965715.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "egham-library": {
+    "src": "/images/projects/egham-library-photo.webp",
+    "alt": "The entrance to Egham Library",
+    "width": 1280,
+    "height": 960,
+    "small": "/images/projects/egham-library-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Mertbiol",
+      "source": "https://commons.wikimedia.org/wiki/File:Egham_Library,_Fairhaven,_Egham,_Surrey_-_June_2025_-_02.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "ullapool-harbour-trust": {
+    "src": "/images/projects/ullapool-harbour-trust-photo.webp",
+    "alt": "Ullapool pier and harbour",
+    "width": 1280,
+    "height": 853,
+    "small": "/images/projects/ullapool-harbour-trust-photo-small.webp",
+    "smallWidth": 640,
+    "caption": "Ullapool harbour shown.",
+    "credit": {
+      "name": "Peter Jeffery",
+      "source": "https://commons.wikimedia.org/wiki/File:Ullapool_Pier_-_geograph.org.uk_-_5012427.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "isle-of-whithorn-boatshed": {
+    "src": "/images/projects/isle-of-whithorn-boatshed-photo.webp",
+    "alt": "The harbour at Isle of Whithorn",
+    "width": 1280,
+    "height": 853,
+    "small": "/images/projects/isle-of-whithorn-boatshed-photo-small.webp",
+    "smallWidth": 640,
+    "caption": "Isle of Whithorn harbour shown.",
+    "credit": {
+      "name": "Billy McCrorie",
+      "source": "https://commons.wikimedia.org/wiki/File:Isle_of_Whithorn_Harbour_-_geograph.org.uk_-_6988282.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "whitburn-partnership-centre": {
+    "src": "/images/projects/whitburn-partnership-centre-photo.webp",
+    "alt": "Whitburn Partnership Centre in scaffolding during construction",
+    "width": 1207,
+    "height": 1280,
+    "small": "/images/projects/whitburn-partnership-centre-photo-small.webp",
+    "smallWidth": 604,
+    "caption": "Photographed during construction.",
+    "credit": {
+      "name": "Jim Smillie",
+      "source": "https://commons.wikimedia.org/wiki/File:New_Partnership_Centre_Whitburn_-_geograph.org.uk_-_6847063.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "resolis-free-church": {
+    "src": "/images/projects/resolis-free-church-photo.webp",
+    "alt": "Resolis Free Church on the Black Isle",
+    "width": 1280,
+    "height": 961,
+    "small": "/images/projects/resolis-free-church-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Julian Paren",
+      "source": "https://commons.wikimedia.org/wiki/File:Resolis_Free_Church_-_geograph.org.uk_-_5162727.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "queen-margaret-university": {
+    "src": "/images/projects/queen-margaret-university-photo.webp",
+    "alt": "Student accommodation buildings at Queen Margaret University, Musselburgh",
+    "width": 1024,
+    "height": 768,
+    "small": "/images/projects/queen-margaret-university-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Richard Webb",
+      "source": "https://commons.wikimedia.org/wiki/File:Accommodation_buildings,_Queen_Margaret_University_-_geograph.org.uk_-_7103445.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "morrisons-partick": {
+    "src": "/images/projects/morrisons-partick-photo.webp",
+    "alt": "The Morrisons supermarket in Partick, Glasgow",
+    "width": 1024,
+    "height": 768,
+    "small": "/images/projects/morrisons-partick-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Alec MacKinnon",
+      "source": "https://commons.wikimedia.org/wiki/File:Partick_branch_of_Morrisons_supermarkets_-_geograph.org.uk_-_3797830.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "straiton-retail-park": {
+    "src": "/images/projects/straiton-retail-park-photo.webp",
+    "alt": "Retail units and car park at Straiton Retail Park",
+    "width": 1024,
+    "height": 769,
+    "small": "/images/projects/straiton-retail-park-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Richard Webb",
+      "source": "https://commons.wikimedia.org/wiki/File:Straiton_Retail_Park_-_geograph.org.uk_-_4789064.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "forge-shopping-centre": {
+    "src": "/images/projects/forge-shopping-centre-photo.webp",
+    "alt": "The glass pyramid entrance of The Forge Shopping Centre, Glasgow",
+    "width": 1280,
+    "height": 869,
+    "small": "/images/projects/forge-shopping-centre-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Richard Sutcliffe",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Forge_Shopping_Centre_-_geograph.org.uk_-_7273931.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "waverley-princes-street": {
+    "src": "/images/projects/waverley-princes-street-photo.webp",
+    "alt": "The Waverley entrance on Princes Street, Edinburgh",
+    "width": 1280,
+    "height": 853,
+    "small": "/images/projects/waverley-princes-street-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Lewis Clarke",
+      "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_,_Waverley_Mall_-_geograph.org.uk_-_4960070.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "haymarket-edinburgh": {
+    "src": "/images/projects/haymarket-edinburgh-photo.webp",
+    "alt": "Haymarket junction and clock in Edinburgh",
+    "width": 1280,
+    "height": 853,
+    "small": "/images/projects/haymarket-edinburgh-photo-small.webp",
+    "smallWidth": 640,
+    "caption": "Wider Haymarket area shown.",
+    "credit": {
+      "name": "Jim Barton",
+      "source": "https://commons.wikimedia.org/wiki/File:Haymarket,_Edinburgh_(geograph_6388051).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "whyte-mackay-invergordon": {
+    "src": "/images/projects/whyte-mackay-invergordon-photo.webp",
+    "alt": "Warehouse sheds at the Invergordon distillery site",
+    "width": 1280,
+    "height": 960,
+    "small": "/images/projects/whyte-mackay-invergordon-photo-small.webp",
+    "smallWidth": 640,
+    "credit": {
+      "name": "Eirian Evans",
+      "source": "https://commons.wikimedia.org/wiki/File:Invergordon_Distillery_-_geograph.org.uk_-_7437311.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "eden-mill-st-andrews": {
+    "src": "/images/projects/eden-mill-st-andrews-photo.webp",
+    "alt": "The former paper mill boiler house and chimney at Guardbridge",
+    "width": 1280,
+    "height": 960,
+    "small": "/images/projects/eden-mill-st-andrews-photo-small.webp",
+    "smallWidth": 640,
+    "caption": "The Guardbridge mill site shown.",
+    "credit": {
+      "name": "Drkirstyross",
+      "source": "https://commons.wikimedia.org/wiki/File:Guardbridge,_Paper_Mill_(former),_Boiler_House_(mill_Building_49)_And_Stalk.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "collegelands-glasgow": {
+    "src": "/images/projects/collegelands-glasgow-photo.webp",
+    "alt": "Buildings at the Collegelands development off High Street, Glasgow",
+    "width": 1280,
+    "height": 855,
+    "small": "/images/projects/collegelands-glasgow-photo-small.webp",
+    "smallWidth": 640,
+    "caption": "Wider Collegelands development shown.",
+    "credit": {
+      "name": "John Lord",
+      "source": "https://commons.wikimedia.org/wiki/File:Collegelands.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 };
