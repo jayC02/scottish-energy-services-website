@@ -43,6 +43,11 @@ export const GET: APIRoute = () => {
     `- [FAQs](${url('/faq')}): EPCs, Section 63, SAP, SBEM, timescales and prices`,
     `- [About](${url('/about')})`,
     `- [Request a quote](${url('/quote')})`,
+    '',
+    '## Group companies',
+    '',
+    '- [Fire Risk Scotland](https://fireriskscotland.com/): sister company for fire risk assessments across Scotland (HMOs, short-term lets, workplaces, hotels, care homes, blocks of flats)',
+    '- [Scotland EPC](https://www.scotlandepc.com/): sister service for domestic EPCs and legionella risk assessments for landlords, sellers and homeowners across Scotland',
     ''
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

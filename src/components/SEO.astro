@@ -32,6 +32,10 @@ const graph: Record<string, unknown>[] = [
     telephone: '+441412551360', email: siteConfig.email,
     address: { '@type': 'PostalAddress', streetAddress: '272 Bath St', addressLocality: 'Glasgow', postalCode: 'G2 4JR', addressCountry: 'GB' },
     areaServed: ['Scotland', 'North West England', 'North East England', 'Yorkshire and the Humber'].map(name => ({ '@type': 'AdministrativeArea', name })),
+    subOrganization: [
+      { '@type': 'ProfessionalService', name: 'Fire Risk Scotland', url: 'https://fireriskscotland.com/', description: 'Fire risk assessments across Scotland.' },
+      { '@type': 'ProfessionalService', name: 'Scotland EPC', url: 'https://www.scotlandepc.com/', description: 'Domestic EPCs and legionella risk assessments across Scotland.' },
+    ],
     knowsAbout: ['Energy Performance Certificates', 'Section 63 assessments', 'SAP calculations', 'SBEM calculations', 'Display Energy Certificates', 'TM59 overheating assessments', 'Dynamic simulation modelling', 'Fire risk assessments', 'Legionella risk assessments'] });
   graph.push({ '@type': 'WebSite', '@id': siteId, url: `${productionSite}/`, name: siteConfig.name,
     inLanguage: 'en-GB', publisher: { '@id': orgId } });
