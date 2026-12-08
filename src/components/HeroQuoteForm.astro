@@ -1,0 +1,127 @@
+---
+// Short quote form for the hero of an ad landing page. It posts to the same endpoint
+// as the full quote form (main.js handles it through data-ajax-form), so validation,
+// the captcha and the Google Ads lead conversion all work the same way. The captcha
+// loads on first use rather than with the page.
+interface Props {
+  /** One of the service names the form API accepts. */
+  service: string;
+  /** Lead used in the message when the visitor leaves the details box empty. */
+  subject: string;
+  typeLabel: string;
+  typeOptions: string[];
+}
+const { service, subject, typeLabel, typeOptions } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const id = 'hq';
+---
+<div class="hq" id="quote">
+  <div class="hq__head">
+    <h2 id="hq-title">Get a fixed fee</h2>
+    <p>Tell us about the premises. We confirm the fee before we book the visit.</p>
+  </div>
+
+  <form class="hq__form" data-ajax-form data-turnstile-lazy data-hero-quote data-subject={subject} name="quote" method="post" action="/api/forms" novalidate aria-labelledby="hq-title">
+    <input type="hidden" name="formType" value="quote" />
+    <input type="hidden" name="sourcePage" value={Astro.url.pathname} />
+    <input type="hidden" name="service" value={service} />
+    <input type="hidden" name="message" value="" />
+
+    <div class="hq__grid">
+      <label>
+        <span>Name <b aria-hidden="true">*</b></span>
+        <input required type="text" name="name" maxlength="120" autocomplete="name" aria-describedby={`${id}-name-error`} />
+        <span class="field-error" id={`${id}-name-error`} data-error-for="name" aria-live="polite"></span>
+      </label>
+      <label>
+        <span>Phone</span>
+        <input type="tel" name="phone" maxlength="20" autocomplete="tel" aria-describedby={`${id}-phone-error`} />
+        <span class="field-error" id={`${id}-phone-error`} data-error-for="phone" aria-live="polite"></span>
+      </label>
+      <label>
+        <span>Email <b aria-hidden="true">*</b></span>
+        <input required type="email" name="email" maxlength="254" autocomplete="email" aria-describedby={`${id}-email-error`} />
+        <span class="field-error" id={`${id}-email-error`} data-error-for="email" aria-live="polite"></span>
+      </label>
+      <label>
+        <span>Postcode or town</span>
+        <input type="text" name="propertyAddress" maxlength="300" autocomplete="off" aria-describedby={`${id}-propertyAddress-error`} />
+        <span class="field-error" id={`${id}-propertyAddress-error`} data-error-for="propertyAddress" aria-live="polite"></span>
+      </label>
+      <label class="hq__full">
+        <span>{typeLabel}</span>
+        <select name="propertyType" aria-describedby={`${id}-propertyType-error`}>
+          <option value="">Choose one</option>
+          {typeOptions.map(option => <option value={option}>{option}</option>)}
+        </select>
+        <span class="field-error" id={`${id}-propertyType-error`} data-error-for="propertyType" aria-live="polite"></span>
+      </label>
+      <label class="hq__full">
+        <span>Anything else we should know? <small>Optional</small></span>
+        <textarea name="details" rows="2" maxlength="2000" placeholder="Floors, rough size, deadline, a previous assessment…"></textarea>
+        <span class="field-error" data-error-for="message" aria-live="polite"></span>
+      </label>
+    </div>
+
+    <label class="sr-only" aria-hidden="true">
+      Leave this field blank
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+
+    <div class="hq__captcha">
+      <div class="cf-turnstile" data-turnstile-widget data-sitekey={turnstileSiteKey} data-theme="light" aria-describedby={`${id}-turnstileToken-error`}></div>
+      <input type="hidden" name="cf-turnstile-response" value="" />
+      <span class="field-error" id={`${id}-turnstileToken-error`} data-error-for="turnstileToken" aria-live="polite"></span>
+    </div>
+
+    <button class="hq__submit" type="submit" data-submit-text="Get my fixed fee">Get my fixed fee</button>
+    <div class="hq__status" data-form-status aria-live="polite"></div>
+    <p class="hq__privacy">We only use your details to reply. <a href="/privacy">Privacy Policy</a></p>
+    <noscript><p>Please enable JavaScript to send the form, or call us on 0141 255 1360.</p></noscript>
+  </form>
+</div>
+
+<script>
+  // The API needs a message. The short form builds one from the premises type and the
+  // optional details box, at the moment main.js reads the form (new FormData fires this).
+  document.querySelectorAll<HTMLFormElement>('[data-hero-quote]').forEach(form => {
+    form.addEventListener('formdata', event => {
+      const data = event.formData;
+      const details = String(data.get('details') || '').trim();
+      const premises = String(data.get('propertyType') || '').trim();
+      const lead = `${form.dataset.subject || 'Quote request'}${premises ? ` for: ${premises}` : ''}.`;
+      data.set('message', details ? `${lead}\n\n${details}` : lead);
+      data.delete('details');
+    });
+  });
+</script>
+
+<style>
+  .hq { position: relative; scroll-margin-top: 110px; padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 10px; background: #fff; color: var(--text); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
+  .hq::before { content: ''; position: absolute; left: clamp(1.4rem, 2.6vw, 2rem); right: clamp(1.4rem, 2.6vw, 2rem); top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--mint); }
+  .hq__head h2 { margin: 0; color: var(--navy); font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; }
+  .hq__head p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .hq__form { display: grid; gap: .9rem; margin-top: 1.2rem; }
+  .hq__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem .8rem; }
+  .hq__grid label { display: grid; gap: .3rem; align-content: start; color: var(--text-strong); font-size: .82rem; font-weight: 650; }
+  .hq__grid label b { color: #c23b3b; }
+  .hq__grid label small { color: var(--muted); font-weight: 500; }
+  .hq__full { grid-column: 1 / -1; }
+  .hq input, .hq select, .hq textarea { width: 100%; min-height: 44px; padding: .6rem .75rem; border: 1px solid #d3dce6; border-radius: 8px; background: #fff; color: var(--text-strong); font: inherit; font-size: .95rem; font-weight: 400; transition: border-color .2s ease, box-shadow .2s ease, background-color .6s ease; }
+  .hq textarea { min-height: 64px; resize: vertical; }
+  .hq textarea::placeholder { color: #8a97a6; }
+  .hq :is(input, select, textarea):hover { border-color: #a9b7c6; }
+  .hq :is(input, select, textarea):focus-visible { outline: 0; border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+  .hq select.is-picked { border-color: var(--mint-strong); background-color: var(--mint-soft); }
+  .hq :global(.field-error:empty) { display: none; }
+  .hq__captcha:has(.cf-turnstile:empty) { display: none; }
+  .hq__submit { min-height: 52px; border: 0; border-radius: 999px; background: linear-gradient(120deg, var(--brand-bright), var(--brand)); color: #fff; font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(26, 127, 191, .8); transition: filter .2s ease, transform .3s var(--ease-out); }
+  .hq__submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .hq__submit:disabled { opacity: .7; cursor: progress; transform: none; }
+  .hq__status:empty { display: none; }
+  .hq__status { color: var(--navy); font-size: .88rem; font-weight: 600; }
+  .hq__privacy { margin: 0; color: var(--muted); font-size: .78rem; text-align: center; }
+  .hq__privacy a { color: var(--navy); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 420px) { .hq__grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .hq :is(input, select, textarea), .hq__submit { transition: none; } .hq__submit:hover { transform: none; } }
+</style>

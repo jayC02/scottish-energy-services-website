@@ -337,7 +337,12 @@ document.querySelectorAll('[data-ajax-form]').forEach((form) => {
   const requestedOption = serviceSelect && Array.from(serviceSelect.options).find(option => option.dataset.serviceSlug === requestedService);
   if (requestedOption) serviceSelect.value = requestedOption.value;
 
-  initializeTurnstile(form);
+  // Forms near the top of landing pages load the captcha on first use, not with the page.
+  if (form.hasAttribute('data-turnstile-lazy')) {
+    let started = false;
+    const start = () => { if (!started) { started = true; initializeTurnstile(form); } };
+    ['focusin', 'pointerdown'].forEach(type => form.addEventListener(type, start, { once: true }));
+  } else initializeTurnstile(form);
   form.addEventListener('focusin', () => window.sesTrackEvent?.(`${form.getAttribute('name')}_form_started`), { once: true });
   const resetCaptcha = () => {
     const widget = form.querySelector('[data-turnstile-widget]');

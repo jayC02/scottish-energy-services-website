@@ -1,0 +1,126 @@
+---
+// "A report you can act on": what the report contains, beside an example action plan
+// that fills itself in once on screen. The example is labelled as one, and its actions
+// match the problems shown in the drawing above it.
+const contents = [
+  'A description of the premises, how they are used and who is at risk',
+  'Findings for every area we inspected',
+  'An overall risk rating for the premises',
+  'An action plan, ranked by priority, with suggested timescales',
+  'Advice on when to review the assessment'
+];
+const actions = [
+  { action: 'Clear the stored boxes from the ground-floor escape corridor', priority: 'High', by: 'Immediately' },
+  { action: 'Repair the self-closing device on the first-floor stair door', priority: 'High', by: 'Within 1 week' },
+  { action: 'Start a monthly emergency lighting test record', priority: 'Medium', by: 'Within 1 month' },
+  { action: 'Fire safety training for all staff, including night-time procedures', priority: 'Medium', by: 'Within 3 months' },
+  { action: 'Add fire action notices beside each call point', priority: 'Low', by: 'Within 3 months' }
+];
+---
+<section class="fr" aria-labelledby="fr-heading">
+  <div class="container fr__grid">
+    <div class="fr__copy">
+      <h2 id="fr-heading">A report you can act on</h2>
+      <p class="fr__lead">Every finding comes with a clear action and a priority, so you know what to deal with now and what can be planned in.</p>
+      <ul class="fr__list">
+        {contents.map(item => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="fr__note">Issued as a PDF within 48 hours of the visit, ready to share with staff, landlords and insurers.</p>
+    </div>
+
+    <figure class="fr-doc" data-fire-report>
+      <div class="fr-doc__head">
+        <span class="fr-doc__tag">Example</span>
+        <p class="fr-doc__kicker">Fire risk assessment</p>
+        <h3>Action plan</h3>
+        <dl>
+          <div><dt>Premises</dt><dd>Three-storey guest house</dd></div>
+          <div><dt>Overall risk</dt><dd><span class="fr-risk">Moderate</span></dd></div>
+        </dl>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">Priority</th><th scope="col">By</th></tr></thead>
+        <tbody>
+          {actions.map((row, index) => (
+            <tr style={`--i:${index}`}>
+              <td>{row.action}</td>
+              <td><span class:list={['fr-chip', `fr-chip--${row.priority.toLowerCase()}`]}>{row.priority}</span></td>
+              <td class="fr-by">{row.by}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption>An example to show the layout. Your action plan is written for your own premises.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const doc = document.querySelector<HTMLElement>('[data-fire-report]');
+  if (doc && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    doc.classList.add('is-armed');
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      doc.classList.add('is-filled');
+      observer.disconnect();
+    }, { threshold: 0.45 }).observe(doc);
+  }
+</script>
+
+<style>
+  .fr { padding: clamp(4rem, 8vw, 6.5rem) 0; background: #fff; }
+  .fr__grid { isolation: isolate; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+  .fr h2 { margin: 0; color: var(--navy); font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; }
+  .fr__lead { margin: 1rem 0 0; max-width: 46ch; color: var(--text); font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.65; }
+  .fr__list { display: grid; margin: 1.8rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+  .fr__list li { display: flex; gap: .8rem; padding: .85rem 0; border-bottom: 1px solid var(--border); color: var(--navy); font-weight: 650; line-height: 1.45; }
+  .fr__list svg { flex: none; margin-top: .15rem; color: var(--mint-strong); }
+  .fr__note { margin: 1.4rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+  /* The document: a sheet of paper resting on a navy desk block. */
+  .fr-doc { position: relative; margin: 0; padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 6px; background: #fff; box-shadow: 0 1px 0 #e3e9ef, 0 30px 70px -30px rgba(10, 34, 56, .45), 0 0 0 1px #e0e7ee; }
+  .fr-doc::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; z-index: -1; border-radius: 6px; background: var(--navy); }
+  .fr-doc__head { position: relative; padding-bottom: 1.1rem; border-bottom: 2px solid var(--navy); }
+  .fr-doc__tag { position: absolute; top: 0; right: 0; padding: .25rem .6rem; border: 1px dashed #9fb1c0; border-radius: 4px; color: #5f7386; font-size: .72rem; font-weight: 700; }
+  .fr-doc__kicker { margin: 0; color: var(--mint-strong); font-size: .82rem; font-weight: 700; }
+  .fr-doc h3 { margin: .15rem 0 0; color: var(--navy); font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; }
+  .fr-doc dl { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: .9rem 0 0; }
+  .fr-doc dt { color: #5f7386; font-size: .74rem; font-weight: 650; }
+  .fr-doc dd { margin: .1rem 0 0; color: var(--navy); font-size: .92rem; font-weight: 700; }
+  .fr-risk { padding: .1rem .5rem; border-radius: 4px; background: #fdf1d6; color: #7a5400; }
+
+  .fr-doc table { width: 100%; margin-top: .4rem; border-collapse: collapse; font-size: .88rem; }
+  .fr-doc th { padding: .7rem .5rem .5rem 0; color: #5f7386; font-size: .74rem; font-weight: 650; text-align: left; }
+  .fr-doc td { padding: .75rem .6rem .75rem 0; border-top: 1px solid #e6ecf1; color: var(--text-strong); line-height: 1.4; vertical-align: top; }
+  .fr-doc td:first-child { width: 62%; }
+  .fr-by { color: var(--muted); white-space: nowrap; }
+  .fr-chip { display: inline-block; min-width: 4.4rem; padding: .2rem .5rem; border-radius: 4px; font-size: .76rem; font-weight: 750; text-align: center; }
+  .fr-chip--high { background: #fbe4e2; color: #a3241d; }
+  .fr-chip--medium { background: #fdf1d6; color: #7a5400; }
+  .fr-chip--low { background: var(--mint-soft); color: #1d6b59; }
+  .fr-doc figcaption { margin-top: 1rem; color: #5f7386; font-size: .78rem; line-height: 1.5; }
+
+  /* Fill-in: each row is written in, then its priority is stamped. */
+  .fr-doc.is-armed tbody tr { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s var(--ease-out); transition-delay: calc(var(--i) * 260ms + 200ms); }
+  .fr-doc.is-armed .fr-chip { opacity: 0; transform: scale(1.5) rotate(-6deg); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.6, .4, 1); transition-delay: calc(var(--i) * 260ms + 520ms); }
+  .fr-doc.is-armed.is-filled tbody tr { opacity: 1; transform: none; }
+  .fr-doc.is-armed.is-filled .fr-chip { opacity: 1; transform: none; }
+
+  @media (max-width: 920px) {
+    .fr__grid { grid-template-columns: 1fr; }
+    .fr-doc { margin-right: 18px; }
+  }
+  @media (max-width: 520px) {
+    .fr-doc table, .fr-doc tbody, .fr-doc tr, .fr-doc td { display: block; }
+    .fr-doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .fr-doc tr { display: grid; grid-template-columns: auto 1fr; gap: .35rem .6rem; padding: .8rem 0; border-top: 1px solid #e6ecf1; }
+    .fr-doc td { padding: 0; border: 0; }
+    .fr-doc td:first-child { grid-column: 1 / -1; width: auto; }
+    .fr-by { align-self: center; font-size: .82rem; }
+  }
+</style>

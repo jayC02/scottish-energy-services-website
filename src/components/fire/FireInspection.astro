@@ -1,0 +1,303 @@
+---
+// "What we check on site": a section drawing of an example three-storey building with
+// the six things a fire risk assessment looks at. On screen the drawing draws itself,
+// then steps through the checks; choosing a check pins it. The drawing is decorative
+// (aria-hidden): the list carries the content, and without JavaScript or motion
+// everything is shown at once.
+const checks = [
+  { k: 'ignition', title: 'Sources of ignition', text: 'Cooking, heaters, electrical equipment and anywhere people smoke.',
+    glyph: 'M12 3c1 3.4 5 5.3 5 9.9a5 5 0 0 1-10 0c0-2.1 1.1-3.5 2.3-4.5.2 1.5 1 2.5 2.1 2.9.2-3.1-.5-5.3.6-8.3Z' },
+  { k: 'fuel', title: 'Fuel and storage', text: 'Waste, stock and flammable materials, and anything stored on an escape route.',
+    glyph: 'M4 12h7v8H4zM13 12h7v8h-7zM8.5 4h7v8h-7z' },
+  { k: 'escape', title: 'Escape routes', text: 'Stairs, corridors and final exits that are clear, protected and short enough to use.',
+    glyph: 'M4 12h11m-4.5-4.5L15 12l-4.5 4.5M19 4v16' },
+  { k: 'doors', title: 'Fire doors and separation', text: 'Fire doors that close and seal, and walls and ceilings that hold back fire and smoke.',
+    glyph: 'M6.5 3h11v18h-11zM14 12.5h1.5M6.5 6h5' },
+  { k: 'warning', title: 'Alarms and emergency lighting', text: 'Detectors, call points and emergency lights, and the records showing they are tested.',
+    glyph: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2ZM10 20.5a2 2 0 0 0 4 0' },
+  { k: 'people', title: 'People and procedures', text: 'Who uses the building, anyone asleep or needing help to get out, training and the evacuation plan.',
+    glyph: 'M12 10.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM5.5 20.5a6.5 6.5 0 0 1 13 0' }
+];
+const glyphOf = Object.fromEntries(checks.map(check => [check.k, check.glyph]));
+
+const markers: [string, number, number][] = [
+  ['ignition', 136, 384], ['ignition', 309, 336], ['fuel', 440, 364],
+  ['escape', 556, 216], ['escape', 694, 352], ['doors', 513, 150], ['doors', 513, 268],
+  ['warning', 385, 100], ['warning', 205, 338], ['people', 116, 134], ['people', 456, 238]
+];
+
+// Levels: ground 430, first 310, second 190, top ceiling 70.
+const floors = [430, 310, 190];
+const steps = (x: number, y: number, dir: 1 | -1) => `M${x} ${y}` + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir) + ' v-7.5 h' + (11.5 * dir);
+const flights = [430, 310].map(level => ({ front: steps(520, level, 1), back: steps(612, level - 60, -1), rail: `M520 ${level - 30} L612 ${level - 90}`, landing: level - 60 }));
+const hatch = Array.from({ length: 49 }, (_, i) => `M${20 + i * 14} 444 l12 -12`).join(' ');
+const detectors = [[175, 74], [385, 74], [175, 194], [385, 194], [175, 314], [385, 314], [560, 74]];
+---
+<section class="fi" aria-labelledby="fi-heading" data-fire-inspection>
+  <div class="container">
+    <div class="fi__head">
+      <h2 id="fi-heading">What we check on site</h2>
+      <p>We inspect every area in scope and look at how a fire could start, how it would spread, and how everyone would get out.</p>
+    </div>
+
+    <div class="fi__grid">
+      <figure class="fi-sheet">
+        <svg class="fi-svg" viewBox="0 0 720 470" aria-hidden="true" focusable="false">
+          <!-- Structure -->
+          <g class="fi-struct">
+            <path class="fi-s fi-s--ground" pathLength="1" d="M14 430H714" />
+            <path class="fi-hatch" d={hatch} />
+            <path class="fi-s" pathLength="1" d="M70 430V70" />
+            <path class="fi-s" pathLength="1" d="M650 70V378" />
+            <path class="fi-s" pathLength="1" d="M58 70 360 20 662 70" />
+            <path class="fi-s" pathLength="1" d="M520 46.5V24h26v26.8" />
+            <rect class="fi-slab" x="70" y="66" width="580" height="8" />
+            {floors.slice(0, 2).map(level => <>
+              <rect class="fi-slab" x="70" y={level - 124} width="450" height="8" />
+              <rect class="fi-slab" x="612" y={level - 124} width="38" height="8" />
+            </>)}
+            <path class="fi-s" pathLength="1" d="M490 74V136M490 194V256M490 314V376" />
+            <path class="fi-s fi-s--thin" pathLength="1" d="M280 74V136M280 194V256M280 314V376" />
+            {flights.map(flight => <>
+              <path class="fi-s" pathLength="1" d={flight.front} />
+              <path class="fi-back" d={flight.back} />
+              <path class="fi-d" d={flight.rail} />
+              <rect class="fi-slab" x="612" y={flight.landing} width="38" height="5" />
+            </>)}
+          </g>
+
+          <!-- Rooms: kitchen and corridor (ground), offices (first), bedrooms (second) -->
+          <g class="fi-details">
+            <rect class="fi-d" x="92" y="404" width="120" height="26" />
+            <rect class="fi-d" x="228" y="366" width="30" height="64" />
+            <path class="fi-d" d="M128 348V314M140 348V314M112 348h44l10 16h-64Z" />
+            <path class="fi-hl fi-hl--line" data-k="ignition" d="M108 401h18M136 401h18" />
+            <g class="fi-hl" data-k="ignition"><rect x="300" y="350" width="18" height="24" /><path d="M304 356h10M304 361h10M304 366h10" /></g>
+            <g class="fi-hl" data-k="ignition"><rect x="84" y="288" width="16" height="22" /><path d="M88 293v12M92 293v12M96 293v12" /></g>
+            <g class="fi-hl" data-k="fuel"><rect x="414" y="404" width="28" height="26" /><rect x="444" y="410" width="26" height="20" /><rect x="418" y="384" width="22" height="20" /></g>
+
+            <path class="fi-d" d="M108 282h100M116 282v28M200 282v28M140 262h26v16h-26ZM153 278v4" />
+            <path class="fi-d" d="M320 284h110M330 284v26M420 284v26" />
+            <g class="fi-hl fi-hl--person" data-k="people"><circle cx="222" cy="258" r="7" /><path d="M222 265l-2 25h-16v20M228 292v18M216 292h16" /></g>
+            <g class="fi-hl fi-hl--person" data-k="people"><circle cx="456" cy="264" r="7" /><path d="M456 271v21l-6 18M456 292l6 18M456 278l-8 10M456 278l8 10" /></g>
+
+            <path class="fi-d" d="M96 190v-30M96 178h130v12M326 190v-30M326 178h130v12" />
+            <rect class="fi-d" x="102" y="162" width="22" height="8" rx="3" />
+            <rect class="fi-d" x="332" y="162" width="22" height="8" rx="3" />
+            <g class="fi-hl fi-hl--person" data-k="people"><circle cx="118" cy="159" r="6" /><path d="M126 176q44-18 98 0" /></g>
+            <g class="fi-hl fi-hl--person" data-k="people"><circle cx="348" cy="159" r="6" /><path d="M356 176q44-18 98 0" /></g>
+
+            <!-- Fire doors to the stair, with "keep shut" signs -->
+            {floors.map(level => <>
+              <rect class="fi-hl fi-hl--door" data-k="doors" x="487" y={level - 52} width="6" height="50" />
+              <circle class="fi-hl fi-hl--sign" data-k="doors" cx="478" cy={level - 38} r="4" />
+            </>)}
+
+            <!-- Detection, call points and emergency lighting -->
+            {detectors.map(([x, y]) => <path class="fi-hl fi-hl--alarm" data-k="warning" d={`M${x - 6} ${y}a6 6 0 0 0 12 0Z`} />)}
+            {floors.map(level => <>
+              <rect class="fi-hl fi-hl--alarm" data-k="warning" x="465" y={level - 30} width="9" height="9" />
+              <rect class="fi-hl fi-hl--alarm" data-k="warning" x="440" y={level - 116} width="18" height="5" />
+              <path class="fi-cone" data-k="warning" d={`M442 ${level - 111}l-10 20h34l-10-20Z`} />
+            </>)}
+
+            <!-- Escape route, exit sign and assembly point -->
+            <path class="fi-route" data-k="escape" d="M150 182H520L612 242 520 302 612 362 520 422H690" />
+            <path class="fi-route-head" data-k="escape" d="M684 416l8 6-8 6" />
+            <g class="fi-hl fi-hl--exit" data-k="escape"><rect x="604" y="350" width="36" height="14" rx="2" /><path class="fi-on-sign" d="M611 357h18m-5-4 5 4-5 4" /></g>
+            <g class="fi-hl fi-hl--exit" data-k="escape"><path class="fi-post" d="M694 430v-36" /><rect x="680" y="374" width="28" height="20" rx="2" /><path class="fi-on-sign" d="M694 379v10M689 384h10" /></g>
+          </g>
+
+          <!-- Markers -->
+          <g class="fi-marks">
+            {markers.map(([k, x, y], i) => (
+              <g class="fi-mark" data-k={k} style={`--i:${i}`}>
+                <g transform={`translate(${x} ${y})`}>
+                  <g class="fi-mark__in">
+                    <circle r="13" />
+                    <path d={glyphOf[k]} transform="translate(-8.4 -8.4) scale(.7)" />
+                  </g>
+                </g>
+              </g>
+            ))}
+          </g>
+        </svg>
+        <figcaption class="fi-sheet__title">
+          <span>Section through example premises</span>
+          <span>Not to scale</span>
+        </figcaption>
+      </figure>
+
+      <div class="fi__list">
+        <ul>
+          {checks.map(check => (
+            <li>
+              <button class="fi-item" type="button" data-k={check.k} aria-pressed="false">
+                <span class="fi-item__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d={check.glyph} /></svg></span>
+                <span class="fi-item__copy"><strong>{check.title}</strong><span>{check.text}</span></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="fi__hint">Choose a check to see where we look.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-fire-inspection]');
+  if (root) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svg = root.querySelector('svg')!;
+    const items = [...root.querySelectorAll<HTMLButtonElement>('.fi-item')];
+    const keys = items.map(item => item.dataset.k!);
+    const shapes = [...svg.querySelectorAll<SVGElement>('[data-k]')];
+    let current = -1;
+    let pinned: string | null = null;
+    let preview: string | null = null;
+    let visible = false;
+    let timer = 0;
+
+    const show = (key: string | null) => {
+      root.classList.toggle('has-active', Boolean(key));
+      shapes.forEach(el => el.classList.toggle('is-on', el.dataset.k === key));
+      items.forEach(item => item.classList.toggle('is-on', item.dataset.k === key));
+    };
+    const render = () => show(preview ?? pinned ?? (current >= 0 ? keys[current] : null));
+    const stop = () => { window.clearInterval(timer); timer = 0; };
+    const play = () => {
+      if (reduced || pinned || timer || !visible) return;
+      timer = window.setInterval(() => { if (!preview) { current = (current + 1) % keys.length; render(); } }, 2600);
+    };
+
+    items.forEach(item => {
+      const key = item.dataset.k!;
+      item.addEventListener('click', () => {
+        pinned = pinned === key ? null : key;
+        items.forEach(other => other.setAttribute('aria-pressed', String(other.dataset.k === pinned)));
+        if (pinned) { stop(); current = keys.indexOf(pinned); } else play();
+        render();
+      });
+      item.addEventListener('pointerenter', () => { preview = key; render(); });
+      item.addEventListener('pointerleave', () => { preview = null; render(); });
+      item.addEventListener('focus', () => { preview = key; render(); });
+      item.addEventListener('blur', () => { preview = null; render(); });
+    });
+
+    if (!reduced) root.classList.add('is-armed');
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) { stop(); return; }
+      if (!root.classList.contains('is-drawn')) {
+        root.classList.add('is-drawn');
+        // Let the drawing finish and the markers land before the first check lights up.
+        window.setTimeout(() => { if (current < 0 && !pinned && !reduced) { current = 0; render(); } play(); }, reduced ? 0 : 2300);
+      } else play();
+    }, { threshold: 0.35 }).observe(root.querySelector('.fi-sheet')!);
+  }
+</script>
+
+<style>
+  .fi { --ink: #0a2238; --thin: #6a7f92; --hazard: #f2b51d; --hazard-ink: #7a5400; --escape: #23806b; --doors: #0f6ea5; --warning: #c8322b;
+    padding: clamp(4rem, 8vw, 6.5rem) 0; background: #eef3f7; }
+  .fi__head { max-width: 640px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .fi__head h2 { margin: 0; color: var(--navy); font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; }
+  .fi__head p { margin: 1rem 0 0; color: var(--text); font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.65; }
+  .fi__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+
+  /* Drawing sheet: white paper with a faint survey grid and a title block. */
+  .fi-sheet { margin: 0; border: 1px solid #d3dee7; border-radius: 6px; background-color: #fff; background-image: linear-gradient(#f1f5f8 1px, transparent 1px), linear-gradient(90deg, #f1f5f8 1px, transparent 1px); background-size: 24px 24px; overflow: hidden; }
+  .fi-svg { display: block; width: 100%; height: auto; padding: clamp(.6rem, 2vw, 1.4rem) clamp(.4rem, 1.5vw, 1rem) 0; }
+  .fi-sheet__title { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .65rem 1rem; border-top: 1px solid #d3dee7; background: #fff; color: #536a7e; font-size: .76rem; font-weight: 600; }
+
+  .fi-s { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .fi-s--thin { stroke-width: 1.6; }
+  .fi-s--ground { stroke-width: 2.8; }
+  .fi-hatch { fill: none; stroke: #b7c5d1; stroke-width: 1; }
+  .fi-slab { fill: var(--ink); }
+  .fi-back { fill: none; stroke: #9fb1c0; stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .fi-d, .fi-hl { fill: none; stroke: var(--thin); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .fi-hl { transition: stroke .35s ease, fill .35s ease; }
+  .fi-hl--person circle { fill: #fff; }
+  .fi-hl--door { fill: #c9d5df; stroke: var(--ink); stroke-width: 1; }
+  .fi-hl--sign { fill: var(--doors); stroke: none; opacity: .55; }
+  .fi-hl--alarm { fill: #fff; }
+  .fi-hl--exit rect { fill: var(--escape); stroke: none; }
+  .fi-on-sign { stroke: #fff; stroke-width: 1.8; }
+  .fi-post { stroke: var(--thin); }
+  .fi-cone { fill: #f2b51d; opacity: 0; transition: opacity .35s ease; }
+  .fi-route { fill: none; stroke: var(--escape); stroke-width: 2.6; stroke-dasharray: 7 7; stroke-linecap: round; stroke-linejoin: round; opacity: .4; transition: opacity .35s ease; }
+  .fi-route-head { fill: none; stroke: var(--escape); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .4; transition: opacity .35s ease; }
+
+  /* Highlight colours follow fire safety signs: yellow for hazards, green for escape,
+     blue for fire doors (mandatory signs), red for alarm and fire equipment. */
+  .fi-hl.is-on[data-k='ignition'], .fi-hl.is-on[data-k='fuel'] { stroke: var(--hazard-ink); fill: var(--hazard); }
+  .fi-hl--line.is-on[data-k] { fill: none; stroke: #e0571f; stroke-width: 3.2; }
+  .fi-hl.is-on[data-k='people'] { stroke: var(--ink); stroke-width: 2.2; }
+  .fi-hl--person.is-on circle { fill: var(--ink); }
+  .fi-hl--door.is-on { fill: var(--doors); stroke: var(--doors); }
+  .fi-hl--sign.is-on { opacity: 1; }
+  .fi-hl--alarm.is-on { fill: var(--warning); stroke: var(--warning); }
+  .fi-cone.is-on { opacity: .28; }
+  .fi-route.is-on, .fi-route-head.is-on { opacity: 1; }
+  .fi-route.is-on { animation: fi-flow 1s linear infinite; }
+  @keyframes fi-flow { to { stroke-dashoffset: -14; } }
+
+  .fi-mark__in { transform-box: fill-box; transform-origin: center; transition: transform .45s var(--ease-out), opacity .35s ease; }
+  .fi-mark circle { stroke: #fff; stroke-width: 2.5; }
+  .fi-mark path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fi-mark[data-k='ignition'] path { fill: var(--ink); stroke: none; }
+  .fi-mark[data-k='ignition'] circle, .fi-mark[data-k='fuel'] circle { fill: var(--hazard); }
+  .fi-mark[data-k='fuel'] path { stroke: var(--ink); }
+  .fi-mark[data-k='escape'] circle { fill: var(--escape); }
+  .fi-mark[data-k='doors'] circle { fill: var(--doors); }
+  .fi-mark[data-k='warning'] circle { fill: var(--warning); }
+  .fi-mark[data-k='people'] circle { fill: var(--ink); }
+  .fi.has-active .fi-mark__in { opacity: .22; transform: scale(.82); }
+  .fi.has-active .fi-mark.is-on .fi-mark__in { opacity: 1; transform: scale(1.18); }
+
+  /* First view: the structure draws itself, then the rooms and markers arrive. */
+  .fi.is-armed:not(.is-drawn) .fi-s { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .fi.is-armed .fi-s { stroke-dasharray: 1; transition: stroke-dashoffset 1.5s cubic-bezier(.65, 0, .35, 1); }
+  .fi.is-armed:not(.is-drawn) :is(.fi-slab, .fi-hatch, .fi-back, .fi-details) { opacity: 0; }
+  .fi.is-armed :is(.fi-slab, .fi-hatch, .fi-back) { transition: opacity .8s ease .7s; }
+  .fi.is-armed .fi-details { transition: opacity .9s ease 1.1s; }
+  .fi.is-armed:not(.is-drawn) .fi-mark__in { opacity: 0; transform: scale(0); }
+  .fi.is-armed.is-drawn .fi-mark__in { transition: transform .45s var(--ease-out), opacity .35s ease; }
+  .fi.is-armed.is-drawn:not(.has-active) .fi-mark__in { transition-delay: calc(1.5s + var(--i) * 60ms); }
+
+  /* The list of checks */
+  .fi__list ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+  .fi-item { --kc: var(--ink); display: flex; gap: .9rem; width: 100%; padding: .85rem .9rem; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color .3s ease, border-color .3s ease; }
+  .fi-item[data-k='ignition'], .fi-item[data-k='fuel'] { --kc: #d99a00; }
+  .fi-item[data-k='escape'] { --kc: var(--escape); }
+  .fi-item[data-k='doors'] { --kc: var(--doors); }
+  .fi-item[data-k='warning'] { --kc: var(--warning); }
+  .fi-item__glyph { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--kc); }
+  .fi-item__glyph path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fi-item[data-k='ignition'] .fi-item__glyph path { fill: var(--ink); stroke: none; }
+  .fi-item[data-k='fuel'] .fi-item__glyph path { stroke: var(--ink); }
+  .fi-item__copy { display: grid; gap: .2rem; }
+  .fi-item strong { color: var(--navy); font-size: 1rem; font-weight: 750; letter-spacing: -.015em; }
+  .fi-item__copy > span { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .fi-item:hover { background: rgba(255, 255, 255, .6); }
+  .fi-item.is-on { border-color: #d3dee7; background: #fff; box-shadow: inset 3px 0 0 var(--kc); }
+  .fi-item[aria-pressed='true'] { border-color: var(--kc); }
+  .fi-item:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .fi__hint { margin: .9rem 0 0 .9rem; color: #5f7386; font-size: .82rem; }
+
+  @media (max-width: 980px) {
+    .fi__grid { grid-template-columns: 1fr; }
+    .fi__list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .fi__list ul { grid-template-columns: 1fr; }
+    .fi-item { padding: .7rem .6rem; }
+    .fi-sheet__title span + span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fi-hl, .fi-cone, .fi-route, .fi-route-head, .fi-mark__in, .fi-item { transition: none; }
+    .fi-route.is-on { animation: none; }
+  }
+</style>

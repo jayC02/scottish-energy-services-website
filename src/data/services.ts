@@ -12,6 +12,8 @@ export type Service = {
   delivery: 'site' | 'desk';
   /** Completed the same day as the site visit instead of within 48 hours. */
   sameDay?: boolean;
+  /** What to send with the enquiry, shown in step one of "How it works". */
+  brief?: string;
 };
 
 export type ServiceCategory = 'certificates' | 'compliance' | 'modelling';
@@ -79,7 +81,8 @@ export const services: Service[] = [
     whatIncluded: ['On-site fire risk review', 'Risk rating and prioritised action schedule', 'Clear implementation guidance'],
     turnaround: SITE_TURNAROUND,
     category: 'compliance',
-    delivery: 'site'
+    delivery: 'site',
+    brief: 'Send the address, the type of premises and any previous fire risk assessment through the form.'
   },
   {
     slug: 'section-63-assessments',

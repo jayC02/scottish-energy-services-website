@@ -1,0 +1,63 @@
+---
+// Where we work and what the fee depends on. The map is the shared coverage map, and
+// the price is the owner's starting fee from data/pricing.ts.
+import CoverageMap from '../CoverageMap.astro';
+import { getServicePrice } from '../../data/pricing';
+const price = getServicePrice('fras');
+const factors = [
+  'The size of the premises and the number of floors',
+  'Whether anyone sleeps there',
+  'How many people use the building, and whether any need help to get out',
+  'Shared areas, and how many separate units are included',
+  'Access, and the scope you need'
+];
+---
+<section class="fl" aria-labelledby="fl-heading">
+  <div class="container fl__grid">
+    <div class="fl__copy">
+      <h2 id="fl-heading">Glasgow, Edinburgh and the rest of Scotland</h2>
+      <p>We are based on Bath Street in Glasgow and carry out fire risk assessments across Glasgow, Edinburgh, the central belt and the rest of Scotland, and in the north of England. Wherever the premises are, the report follows within 48 hours of the visit.</p>
+
+      {price && (
+        <div class="fl-fee">
+          <p class="fl-fee__price"><small>From</small> £{price.amount} <small>+ VAT</small></p>
+          <p class="fl-fee__lead">for a straightforward assessment. The fee for your premises depends on:</p>
+          <ul>{factors.map(item => <li>{item}</li>)}</ul>
+          <div class="fl-fee__foot">
+            <p>We confirm a fixed fee before booking the visit.</p>
+            <a class="fl-fee__btn" href="#quote" data-track="service_cta_click">Get your fixed fee</a>
+          </div>
+        </div>
+      )}
+    </div>
+    <div class="fl__map">
+      <CoverageMap pinBase="/areas" showKey={false} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .fl { padding: clamp(4rem, 8vw, 6.5rem) 0; background: #fff; }
+  .fl__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .fl h2 { margin: 0; max-width: 18ch; color: var(--navy); font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; }
+  .fl__copy > p { margin: 1rem 0 0; max-width: 54ch; color: var(--text); font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.65; }
+
+  .fl-fee { margin-top: 2rem; padding: clamp(1.4rem, 3vw, 2rem); border-radius: 6px; background: var(--navy); color: #fff; }
+  .fl-fee__price { margin: 0; color: #fff; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+  .fl-fee__price small { color: #a9bccb; font-size: .95rem; font-weight: 650; letter-spacing: 0; }
+  .fl-fee__lead { margin: .7rem 0 0; color: #c2d2df; font-size: .95rem; }
+  .fl-fee ul { display: grid; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .fl-fee li { position: relative; padding-left: 1.2rem; color: #e6eef4; font-size: .93rem; line-height: 1.5; }
+  .fl-fee li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--mint); }
+  .fl-fee__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .fl-fee__foot p { margin: 0; color: #c2d2df; font-size: .9rem; }
+  .fl-fee__btn { display: inline-flex; align-items: center; min-height: 46px; padding: .7rem 1.3rem; border-radius: 999px; background: var(--mint); color: var(--navy); font-size: .93rem; font-weight: 800; text-decoration: none; transition: filter .2s ease; }
+  .fl-fee__btn:hover { filter: brightness(1.08); }
+  .fl-fee__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .fl__map { max-width: 520px; justify-self: center; width: 100%; }
+
+  @media (max-width: 920px) {
+    .fl__grid { grid-template-columns: 1fr; }
+    .fl__map { max-width: 460px; }
+  }
+</style>

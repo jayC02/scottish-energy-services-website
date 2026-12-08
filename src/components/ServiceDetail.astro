@@ -6,8 +6,18 @@ import RelatedProjects from './RelatedProjects.astro';
 import { getServicePrice, quoteLink, startingPrice } from '../data/pricing';
 import { serviceVisuals } from '../data/service-visuals';
 import { siteConfig, turnaroundPromise } from '../data/site';
+import HeroQuoteForm from './HeroQuoteForm.astro';
 
-const { service } = Astro.props as { service: Service };
+interface Props {
+  service: Service;
+  /** Put a short quote form in the hero (ad landing pages) instead of the photo. */
+  heroForm?: { service: string; subject: string; typeLabel: string; typeOptions: string[] };
+}
+
+const { service, heroForm } = Astro.props;
+// With a form on the page, every quote button scrolls to it instead of leaving the page.
+const quoteHref = heroForm ? '#quote' : quoteLink(service.slug);
+const quoteTrack = heroForm ? 'service_cta_click' : undefined;
 const price = getServicePrice(service.slug);
 const image = serviceVisuals[service.slug];
 const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
@@ -24,7 +34,7 @@ const shortTitle = service.title
   .replace(' (TM59)', '');
 
 const steps = [
-  { title: 'Tell us about the property', text: 'Send the address, building use and any drawings or existing reports through our quote form.' },
+  { title: 'Tell us about the property', text: service.brief ?? 'Send the address, building use and any drawings or existing reports through our quote form.' },
   { title: 'Fixed quote, agreed upfront', text: 'We confirm the scope and full fee before any work begins, so there are no surprises.' },
   onSite
     ? { title: 'We visit the site', text: 'An assessor attends at a time that suits you and gathers everything needed on the day.' }
@@ -37,24 +47,29 @@ const steps = [
   <section class="sd-hero" data-sticky-after>
     <div class="container sd-hero__grid">
       <div class="sd-hero__copy">
-        <nav class="sd-crumbs enter" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services">Services</a><span aria-hidden="true">/</span><span aria-current="page">{shortTitle}</span></nav>
-        <p class="sd-eyebrow enter" style="--d:60ms">{categoryLabel(service.category)}</p>
-        <h1 class="enter" style="--d:120ms">{service.title}</h1>
-        <p class="sd-hero__intro enter" style="--d:200ms">{service.intro}</p>
+        <nav class="sd-crumbs enter-lift" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services">Services</a><span aria-hidden="true">/</span><span aria-current="page">{shortTitle}</span></nav>
+        <p class="sd-eyebrow enter-lift" style="--d:40ms">{categoryLabel(service.category)}</p>
+        <h1 class="enter-lift" style="--d:80ms">{service.title}</h1>
+        <p class="sd-hero__intro enter-lift" style="--d:120ms">{service.intro}</p>
 
-        <dl class="sd-facts enter" style="--d:280ms">
+        <dl class="sd-facts enter-lift" style="--d:160ms">
           <div class="sd-facts__item sd-facts__item--accent"><dt>Turnaround</dt><dd>{speed.short}</dd></div>
           <div class="sd-facts__item"><dt>Starting fee</dt><dd>{price ? startingPrice(price) : 'Tailored quote'}</dd></div>
           <div class="sd-facts__item"><dt>Coverage</dt><dd>Scotland & north of England</dd></div>
         </dl>
 
-        <div class="sd-actions enter" style="--d:360ms">
-          <a class="sd-btn sd-btn--primary" href={quoteLink(service.slug)}>Get a fixed quote <span aria-hidden="true">→</span></a>
+        <div class="sd-actions enter-lift" style="--d:200ms">
+          <a class:list={['sd-btn sd-btn--primary', { 'sd-btn--to-form': heroForm }]} href={quoteHref} data-track={quoteTrack}>Get a fixed quote <span aria-hidden="true">→</span></a>
           <a class="sd-btn sd-btn--ghost" href={phoneHref}>Call {siteConfig.phone}</a>
         </div>
-        {price && <p class="sd-hero__small enter" style="--d:420ms">Starting price for standard assessments, excluding VAT. We confirm the full fee before work begins.</p>}
+        {price && <p class="sd-hero__small enter-lift" style="--d:240ms">Starting price for standard assessments, excluding VAT. We confirm the full fee before work begins.</p>}
       </div>
 
+      {heroForm ? (
+        <div class="sd-hero__form enter-lift" style="--d:160ms">
+          <HeroQuoteForm {...heroForm} />
+        </div>
+      ) : (
       <div class="sd-hero__visual">
         <span class="sd-hero__block enter" style="--d:150ms" aria-hidden="true"></span>
         <div class="sd-hero__frame enter-wipe" style="--d:100ms">
@@ -67,9 +82,11 @@ const steps = [
           <span>{sameDay ? 'Report issued the same day as our visit' : onSite ? 'From site visit to finished report' : 'From complete information to results'}</span>
         </div>
       </div>
+      )}
     </div>
   </section>
 
+  {Astro.slots.has('overview') ? <div id="service-details"><slot name="overview" /></div> : (
   <section id="service-details" class="sd-overview">
     <div class="container sd-overview__grid">
       <div class="sd-overview__main">
@@ -101,6 +118,7 @@ const steps = [
       </aside>
     </div>
   </section>
+  )}
 
   <section class="sd-process" aria-labelledby="process-heading">
     <div class="container">
@@ -123,6 +141,8 @@ const steps = [
     </div>
   </section>
 
+  <slot name="after-process" />
+
   <ServiceKnowledge slug={service.slug as ServiceSlug} />
   <RelatedProjects slug={service.slug} />
 
@@ -135,7 +155,7 @@ const steps = [
           <p>Send the location, plans and deadline. We’ll confirm a fixed fee, and you’ll have your report {sameDay ? 'the same day as our visit' : `within ${hours} hours${onSite ? ' of our visit' : ' of receiving complete information'}`}.</p>
         </div>
         <div class="sd-cta__actions">
-          <a class="sd-btn sd-btn--mint" href={quoteLink(service.slug)}>Get a fixed quote <span aria-hidden="true">→</span></a>
+          <a class="sd-btn sd-btn--mint" href={quoteHref} data-track={quoteTrack}>Get a fixed quote <span aria-hidden="true">→</span></a>
           <a class="sd-btn sd-btn--ghost" href={phoneHref}>Call {siteConfig.phone}</a>
         </div>
       </div>
@@ -148,7 +168,7 @@ const steps = [
         <strong>{service.title}</strong>
         <span><b>{speed.label}</b>{price && <> · {startingPrice(price)}</>}</span>
       </div>
-      <a class="sd-btn sd-btn--primary sd-btn--small" href={quoteLink(service.slug)} tabindex="-1">Get a quote <span aria-hidden="true">→</span></a>
+      <a class="sd-btn sd-btn--primary sd-btn--small" href={quoteHref} data-track={quoteTrack} tabindex="-1">Get a quote <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </article>
@@ -193,6 +213,7 @@ const steps = [
   .sd-hero__small { margin: 1rem 0 0; color: #8eaabf; font-size: .8rem; line-height: 1.5; }
 
   .sd-hero__visual { position: relative; padding: 0 1.4rem 1.4rem 0; }
+  .sd-hero__form { position: relative; width: 100%; max-width: 500px; justify-self: end; }
   .sd-hero__block { position: absolute; right: 0; bottom: 0; width: 72%; height: 70%; background: var(--mint); }
   .sd-hero__frame { position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; background: #163a58; }
   .sd-hero__frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
@@ -258,6 +279,7 @@ const steps = [
   .sd-sticky__info span { color: #a9bccb; font-size: .8rem; }
   .sd-sticky__info b { color: var(--mint); font-weight: 750; }
 
+  @media (min-width: 921px) { .sd-btn--to-form { display: none; } }
   @media (max-width: 1000px) {
     .sd-steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; }
     .sd-steps__line { display: none; }
@@ -265,6 +287,7 @@ const steps = [
   @media (max-width: 920px) {
     .sd-hero__grid, .sd-overview__grid, .sd-cta__panel { grid-template-columns: 1fr; }
     .sd-hero__visual { max-width: 620px; }
+    .sd-hero__form { justify-self: stretch; max-width: 620px; }
     .sd-badge { left: 1rem; bottom: 2.4rem; }
     .sd-panel { position: static; }
     .sd-cta__actions { flex-direction: row; flex-wrap: wrap; }
