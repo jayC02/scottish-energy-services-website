@@ -1,7 +1,7 @@
 {
-  "pages": 331,
-  "canonicalPages": 110,
-  "sitemapURLs": 110,
+  "pages": 332,
+  "canonicalPages": 111,
+  "sitemapURLs": 111,
   "errors": [],
   "notes": [],
   "routes": [
@@ -154,6 +154,14 @@
       "canonical": "https://www.scottishenergyservices.co.uk/terms",
       "title": "Website Terms | Scottish Energy Services",
       "description": "Terms that apply when you use the website of Scottish Energy Services, a Glasgow-based building energy consultancy.",
+      "h1": 1,
+      "canonicalIndexable": true
+    },
+    {
+      "path": "/about/team",
+      "canonical": "https://www.scottishenergyservices.co.uk/about/team",
+      "title": "Who you\u2019ll work with | Scottish Energy Services",
+      "description": "Meet the team at Scottish Energy Services in Glasgow: Raj Chall BSc and Jay Chall BSc, who carry out your visit, calculations and report.",
       "h1": 1,
       "canonicalIndexable": true
     },
