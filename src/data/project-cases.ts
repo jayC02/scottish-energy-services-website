@@ -151,8 +151,8 @@ const catalogue: CaseStudy[] = [
 // Show SAP and SBEM alongside the established commercial work in the opening rows.
 // The homepage's five-video selection remains independent of this ordering.
 const featuredSlugs = [
-  'glasgow-airport', 'university-of-edinburgh', 'moda-springside',
-  'st-james-quarter', 'vita-edinburgh', 'station-house-glasgow',
+  'st-james-quarter', 'university-of-edinburgh', 'glasgow-airport',
+  'moda-springside', 'vita-edinburgh', 'station-house-glasgow',
   'kelvingrove-art-gallery', 'banchory-business-park', 'sec-armadillo'
 ];
 export const caseStudies: CaseStudy[] = [

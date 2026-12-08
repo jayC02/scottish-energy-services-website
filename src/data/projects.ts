@@ -15,11 +15,11 @@ export type Project = CaseStudy & {
 // separately so new case studies do not crowd the expanding gallery.
 const projectMedia = [
   {
-    slug: 'glasgow-airport', type: 'video',
-    src: '/videos/projects/glasgow-airport.mp4',
-    poster: '/images/projects/glasgow-airport-poster.webp',
-    thumbnail: '/images/projects/glasgow-airport-poster-small.webp',
-    alt: 'Glasgow Airport in the supplied project footage',
+    slug: 'st-james-quarter', type: 'video',
+    src: '/videos/projects/st-james-centre.mp4',
+    poster: '/images/projects/st-james-centre-poster.webp',
+    thumbnail: '/images/projects/st-james-centre-poster-small.webp',
+    alt: 'Aerial view of St James in Edinburgh from the supplied project footage',
   },
   {
     slug: 'university-of-edinburgh', type: 'video',
@@ -29,11 +29,11 @@ const projectMedia = [
     alt: 'University of Edinburgh buildings in the supplied project footage',
   },
   {
-    slug: 'st-james-quarter', type: 'video',
-    src: '/videos/projects/st-james-centre.mp4',
-    poster: '/images/projects/st-james-centre-poster.webp',
-    thumbnail: '/images/projects/st-james-centre-poster-small.webp',
-    alt: 'Aerial view of St James in Edinburgh from the supplied project footage',
+    slug: 'glasgow-airport', type: 'video',
+    src: '/videos/projects/glasgow-airport.mp4',
+    poster: '/images/projects/glasgow-airport-poster.webp',
+    thumbnail: '/images/projects/glasgow-airport-poster-small.webp',
+    alt: 'Glasgow Airport in the supplied project footage',
   },
   {
     slug: 'sec-armadillo', type: 'video',
