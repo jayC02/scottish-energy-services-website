@@ -42,6 +42,7 @@ export const GET: APIRoute = () => {
     ...sectors.map(sector => `- [${sector.title}](${url(`/projects/sector/${sector.id}`)}): ${sector.description}`),
     `- [FAQs](${url('/faq')}): EPCs, Section 63, SAP, SBEM, timescales and prices`,
     `- [About](${url('/about')})`,
+    `- [Who you'll work with](${url('/about/team')}): Raj Chall BSc (SAP, SBEM, commercial EPCs, fire risk assessments) and Jay Chall BSc (site visits, domestic EPCs and legionella)`,
     `- [Request a quote](${url('/quote')})`,
     '',
     '## Group companies',

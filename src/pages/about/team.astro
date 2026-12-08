@@ -1,0 +1,173 @@
+---
+// "Who you'll work with": the two people behind SES. Kept short and factual. Credentials
+// are as the owner gave them (Dec 2026); photos are the owner's own, also used on the
+// Fire Risk Scotland and Scotland EPC sites.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig, whatsappHref } from '../../data/site';
+import { services } from '../../data/services';
+import { productionSite } from '../../data/seo-routing.mjs';
+
+const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
+const service = (slug: string) => {
+  const found = services.find(item => item.slug === slug);
+  if (!found) throw new Error(`Unknown service: ${slug}`);
+  return { label: found.title, href: `/services/${slug}` };
+};
+
+const people = [
+  {
+    id: 'raj-chall',
+    name: 'Raj Chall',
+    suffix: 'BSc',
+    role: 'Calculations, commercial EPCs and fire risk assessments',
+    jobTitle: 'Energy and compliance consultant',
+    photo: '/images/team/raj-chall.webp',
+    bio: [
+      'Raj is an energy and compliance consultant with over 17 years’ experience on domestic and non-domestic projects across the UK. He is a qualified Level 5 Non-Domestic Energy Assessor and is legionella certified.',
+      'At SES he produces most of our SAP and SBEM calculations, commercial EPCs and fire risk assessments, along with TM59 overheating assessments, Section 63 action plans, DECs and wider compliance reporting.'
+    ],
+    credentials: ['BSc', 'Level 5 Non-Domestic Energy Assessor', 'Legionella certified', '17+ years’ experience'],
+    work: ['saps', 'sbem-calculations', 'commercial-epcs', 'fras', 'overheating-assessments-tm59', 'section-63-assessments', 'decs'].map(service)
+  },
+  {
+    id: 'jay-chall',
+    name: 'Jay Chall',
+    suffix: 'BSc',
+    role: 'Site visits and domestic work',
+    jobTitle: 'Domestic Energy Assessor',
+    photo: '/images/team/jay-chall.webp',
+    bio: [
+      'Jay carries out most of our site visits and manages the whole domestic side of the business, from arranging the visit to issuing the certificate.',
+      'Jay holds a BSc, is a qualified Domestic Energy Assessor (DEA) and is legionella certified. If you are a homeowner, landlord or letting agent, Jay is usually the person you speak to and the person who comes to the property.'
+    ],
+    credentials: ['BSc', 'Domestic Energy Assessor (DEA)', 'Legionella certified'],
+    work: [service('domestic-epcs-and-legionellas'), { label: 'Site visits and surveys', href: '' }]
+  }
+];
+
+const points = [
+  { title: 'You speak to the assessor', text: 'Questions about your project go to the person doing the work, not a call centre.' },
+  { title: 'Visit and report, one team', text: 'Site visits, calculations and reports are all done in-house, so nothing is lost between the visit and the report.' },
+  { title: 'The same people across our group', text: 'We are also the team behind our sister companies Fire Risk Scotland and Scotland EPC.' }
+];
+
+const orgId = `${productionSite}/#organisation`;
+const structuredData = people.map(person => ({
+  '@type': 'Person',
+  '@id': `${productionSite}/about/team#${person.id}`,
+  name: person.name,
+  honorificSuffix: person.suffix,
+  jobTitle: person.jobTitle,
+  image: `${productionSite}${person.photo}`,
+  worksFor: { '@id': orgId }
+}));
+---
+<BaseLayout title="Who you’ll work with" description="Meet the team at Scottish Energy Services in Glasgow: Raj Chall BSc and Jay Chall BSc, who carry out your visit, calculations and report." structuredData={structuredData}>
+  <section class="team-intro">
+    <div class="container">
+      <p class="team-kicker"><a href="/about">About SES</a></p>
+      <h1>Who you’ll work with</h1>
+      <p class="team-lead">Scottish Energy Services is a small, family-run practice in Glasgow. When you book with us, the two people below carry out the visit, do the calculations and write your report.</p>
+    </div>
+  </section>
+
+  <section class="team-people" aria-label="Our team">
+    <div class="container team-grid">
+      {people.map(person => (
+        <article class="person" id={person.id} aria-labelledby={`${person.id}-name`}>
+          <header class="person__head">
+            <img class="person__photo" src={person.photo} width="112" height="112" alt={`${person.name}, ${person.suffix}`} loading="eager" decoding="async" />
+            <div>
+              <h2 id={`${person.id}-name`}>{person.name} <span>{person.suffix}</span></h2>
+              <p class="person__role">{person.role}</p>
+            </div>
+          </header>
+          {person.bio.map(paragraph => <p class="person__bio">{paragraph}</p>)}
+          <ul class="person__creds" aria-label={`${person.name}’s qualifications`}>
+            {person.credentials.map(item => <li>{item}</li>)}
+          </ul>
+          <div class="person__work">
+            <h3>Mainly works on</h3>
+            <ul>
+              {person.work.map(item => <li>{item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="team-points">
+    <div class="container">
+      <dl class="team-points__list">
+        {points.map(point => <div><dt>{point.title}</dt><dd>{point.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="team-contact">
+    <div class="container team-contact__layout">
+      <div>
+        <h2>Talk to us</h2>
+        <p>Tell us the property, service and deadline. We’ll confirm the scope and fee.</p>
+        <p class="team-contact__details">
+          <a href={phoneHref} data-track="phone_click">{siteConfig.phone}</a>
+          <a href={whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp</a>
+          <a href={`mailto:${siteConfig.email}`} data-track="email_click">{siteConfig.email}</a>
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/quote">Request a quote</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .team-intro { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 4vw, 2.75rem); background: #fff; }
+  .team-kicker { margin: 0 0 .9rem; font-size: .82rem; font-weight: 650; }
+  .team-kicker a { color: var(--mint-strong); }
+  .team-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .team-intro h1 { margin: 0; color: var(--text-strong); font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; }
+  .team-lead { max-width: 58ch; margin: 1.1rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.7; }
+
+  .team-people { padding: 0 0 clamp(3rem, 6vw, 4.5rem); background: #fff; }
+  .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); align-items: stretch; }
+  .person { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+  .person__head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.35rem; padding-bottom: 1.35rem; border-bottom: 1px solid var(--border); }
+  .person__photo { flex: none; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #fff, 0 0 0 5px #dfe6ed; }
+  .person h2 { margin: 0; color: var(--text-strong); font-size: clamp(1.35rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; }
+  .person h2 span { color: var(--muted); font-size: .7em; font-weight: 600; letter-spacing: 0; }
+  .person__role { margin: .35rem 0 0; color: var(--mint-strong); font-size: .9rem; font-weight: 650; line-height: 1.45; }
+  .person__bio { margin: 0 0 .9rem; color: var(--muted); font-size: .95rem; line-height: 1.75; }
+  .person__creds { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.2rem 0 1.4rem; padding: 0; list-style: none; }
+  .person__creds li { padding: .3rem .65rem; border-radius: 6px; background: #f2f6f9; color: var(--text-strong); font-size: .78rem; font-weight: 650; line-height: 1.4; }
+  .person__work { margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  .person__work h3 { margin: 0 0 .6rem; color: var(--text-strong); font-size: .8rem; font-weight: 700; }
+  .person__work ul { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: .86rem; line-height: 1.6; }
+  .person__work a { color: var(--brand-strong); text-decoration: underline; text-decoration-color: rgba(15, 110, 165, .3); text-underline-offset: 3px; }
+  .person__work a:hover { text-decoration-color: currentColor; }
+  .person__work span { color: var(--muted); }
+
+  .team-points { padding: clamp(2.5rem, 5vw, 3.5rem) 0; background: #f5f8fb; border-top: 1px solid var(--border); }
+  .team-points__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); margin: 0; }
+  .team-points__list > div { padding-top: 1rem; border-top: 2px solid var(--mint); }
+  .team-points__list dt { color: var(--text-strong); font-size: .98rem; font-weight: 700; }
+  .team-points__list dd { margin: .4rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+
+  .team-contact { padding: 2.5rem 0; background: #fff; border-top: 1px solid var(--border); }
+  .team-contact__layout { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+  .team-contact h2 { margin: 0 0 .6rem; color: var(--text-strong); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; letter-spacing: -.025em; }
+  .team-contact p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.75; }
+  .team-contact__details { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-top: .9rem; font-size: .85rem; }
+  .team-contact__details a { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+  .team-contact .btn { flex: none; }
+
+  @media (max-width: 860px) {
+    .team-grid, .team-points__list { grid-template-columns: 1fr; }
+    .team-contact__layout { display: block; }
+    .team-contact .btn { margin-top: 1.4rem; }
+  }
+  @media (max-width: 420px) {
+    .person__head { gap: 1rem; }
+    .person__photo { width: 88px; height: 88px; }
+  }
+</style>

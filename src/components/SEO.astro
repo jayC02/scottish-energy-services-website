@@ -43,6 +43,7 @@ const graph: Record<string, unknown>[] = [
 if (pathname !== '/' && !noindex) {
   const crumbs = [{ name: 'Home', item: `${productionSite}/` }];
   if (url.pathname.startsWith('/services/')) crumbs.push({ name: 'Services', item: `${productionSite}/services` });
+  if (url.pathname.startsWith('/about/')) crumbs.push({ name: 'About', item: `${productionSite}/about` });
   if (url.pathname.startsWith('/projects/')) crumbs.push({ name: 'Projects', item: `${productionSite}/projects` });
   crumbs.push({ name: title, item: url.href });
   graph.push({ '@type': 'BreadcrumbList', '@id': `${url.href}#breadcrumbs`, itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })) });
