@@ -258,42 +258,41 @@ const menuId = (href: string) => `menu-${href.replace(/\W+/g, '') || 'home'}`;
 
   /* ---------- Mobile menu ---------- */
   @media (max-width: 940px) {
+    /* Quiet text button: "Menu" and two hairlines, no fill. A light tint appears only on
+       hover, focus or while the menu is open. */
     .menu-toggle {
       display: inline-flex;
       align-items: center;
-      gap: .65rem;
+      gap: .6rem;
       height: 44px;
-      padding: 0 .3rem 0 1.05rem;
+      margin-right: -.55rem;
+      padding: 0 .55rem 0 .7rem;
       border: 0;
-      border-radius: 999px;
-      background: var(--navy);
-      color: #fff;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--navy);
       font: inherit;
       font-size: .9rem;
-      font-weight: 650;
+      font-weight: 600;
       letter-spacing: .01em;
       cursor: pointer;
-      box-shadow: 0 10px 24px -12px rgba(10, 34, 56, .6);
-      transition: background-color .3s ease, box-shadow .3s ease, transform .3s var(--ease-out);
+      transition: background-color .25s ease;
     }
-    .menu-toggle:hover { background: var(--navy-2); }
-    .menu-toggle:active { transform: scale(.96); }
-    .menu-toggle:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+    .menu-toggle:hover, .menu-toggle[aria-expanded='true'] { background: #eef3f7; }
+    .menu-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
     /* Label: a one-line window over "Menu" / "Close". */
     .menu-toggle__text { display: block; height: 1.3em; overflow: hidden; line-height: 1.3; }
     .menu-toggle__text span { display: block; transition: transform .5s var(--ease-out); }
     .menu-toggle[aria-expanded='true'] .menu-toggle__text span { transform: translateY(-100%); }
 
-    /* Icon: mint disc, two navy lines; the lower one is shorter until hover or open. */
-    .menu-toggle__icon { position: relative; display: block; width: 36px; height: 36px; border-radius: 999px; background: var(--mint); transition: transform .5s var(--ease-out); }
-    .menu-toggle__icon i { position: absolute; left: 11px; width: 14px; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .45s var(--ease-out), width .3s var(--ease-out), top .3s var(--ease-out); }
-    .menu-toggle__icon i:first-child { top: 14px; }
-    .menu-toggle__icon i:last-child { top: 20px; width: 9px; }
-    .menu-toggle:hover .menu-toggle__icon i:last-child { width: 14px; }
-    .menu-toggle[aria-expanded='true'] { background: var(--navy-2); }
-    .menu-toggle[aria-expanded='true'] .menu-toggle__icon { transform: rotate(90deg); }
-    .menu-toggle[aria-expanded='true'] .menu-toggle__icon i { top: 17px; width: 14px; }
+    /* Icon: two hairlines; the lower one is shorter until hover, and they cross when open. */
+    .menu-toggle__icon { position: relative; display: block; width: 20px; height: 20px; }
+    .menu-toggle__icon i { position: absolute; left: 0; width: 20px; height: 1.75px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease-out), width .3s var(--ease-out), top .3s var(--ease-out); }
+    .menu-toggle__icon i:first-child { top: 6px; }
+    .menu-toggle__icon i:last-child { top: 12.5px; width: 13px; }
+    .menu-toggle:hover .menu-toggle__icon i:last-child { width: 20px; }
+    .menu-toggle[aria-expanded='true'] .menu-toggle__icon i { top: 9.25px; width: 20px; }
     .menu-toggle[aria-expanded='true'] .menu-toggle__icon i:first-child { transform: rotate(45deg); }
     .menu-toggle[aria-expanded='true'] .menu-toggle__icon i:last-child { transform: rotate(-45deg); }
     .nav {
