@@ -8,8 +8,13 @@ export const siteConfig = {
    * Official profiles for the business (Google Business Profile, LinkedIn, Companies House…).
    * Emitted as schema.org sameAs on every page. Add only URLs SES has confirmed it owns.
    */
-  sameAs: [] as string[]
+  sameAs: [] as string[],
+  /** The office line is on WhatsApp Business (owner confirmed, Dec 2026). International format, digits only. */
+  whatsapp: '441412551360'
 };
+
+/** Opens a WhatsApp chat with the office, with a short greeting ready to send. */
+export const whatsappHref = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hi, I’d like to ask about an assessment.')}`;
 
 export const navItems = [
   { href: '/', label: 'Home' },

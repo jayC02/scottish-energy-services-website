@@ -1,0 +1,54 @@
+---
+// Small WhatsApp button in the bottom corner on phones and tablets. It appears once the
+// visitor scrolls a little, and steps aside for the cookie notice, the open menu and the
+// service pages' bottom bar, so it never covers another control.
+import WhatsAppGlyph from './WhatsAppGlyph.astro';
+import { whatsappHref } from '../data/site';
+---
+<a class="wa-float" href={whatsappHref} target="_blank" rel="noopener" aria-label="Message us on WhatsApp" data-track="whatsapp_click" data-wa-float>
+  <WhatsAppGlyph size={24} />
+</a>
+
+<script>
+  const button = document.querySelector<HTMLElement>('[data-wa-float]');
+  if (button) {
+    let queued = false;
+    const update = () => { queued = false; button.classList.toggle('is-shown', window.scrollY > 320); };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .wa-float { display: none; }
+  @media (max-width: 940px) {
+    .wa-float {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px));
+      z-index: 890;
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: 1px solid #dfe6ed;
+      border-radius: 50%;
+      background: #fff;
+      color: #1a8f45;
+      box-shadow: 0 10px 26px -10px rgba(10, 34, 56, .45);
+      opacity: 0;
+      transform: translateY(12px) scale(.9);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .4s var(--ease-out), bottom .4s var(--ease-out);
+    }
+    .wa-float.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+    .wa-float:active { transform: scale(.94); }
+    .wa-float:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+    /* Sit above the service pages' bottom bar while it is showing. */
+    :global(body:has(.sd-sticky.is-visible)) .wa-float { bottom: max(80px, calc(env(safe-area-inset-bottom) + 74px)); }
+    /* Out of the way while the cookie notice or the menu is open. */
+    :global(body:has([data-cookie-notice]:not([hidden]))) .wa-float,
+    :global(body:has(.nav.open)) .wa-float { opacity: 0; pointer-events: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+</style>

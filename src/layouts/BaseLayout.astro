@@ -3,6 +3,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -35,6 +36,7 @@ const { title, description, ...seo } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <WhatsAppFloat />
     <CookieConsent />
     <script>
       import "../scripts/consent.js";

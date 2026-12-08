@@ -1,5 +1,6 @@
 ---
-import { navItems, siteConfig, turnaroundPromise } from '../data/site';
+import WhatsAppGlyph from './WhatsAppGlyph.astro';
+import { navItems, siteConfig, whatsappHref, turnaroundPromise } from '../data/site';
 import { services, serviceCategories, turnaroundOf } from '../data/services';
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -87,7 +88,16 @@ const menuId = (href: string) => `menu-${href.replace(/\W+/g, '') || 'home'}`;
           );
         })}
       </ul>
-      <a href={phoneHref} class="nav-phone">{siteConfig.phone}</a>
+      <div class="nav-contact">
+        <a href={phoneHref} class="nav-phone">
+          <span class="nav-contact__icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5.2 3.5h3.1l1.9 4.8-2.4 1.5a11.6 11.6 0 0 0 6.4 6.4l1.5-2.4 4.8 1.9v3.1a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.2 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg></span>
+          <span class="nav-contact__text"><small>Call us</small><strong>{siteConfig.phone}</strong></span>
+        </a>
+        <a href={whatsappHref} class="nav-whatsapp" target="_blank" rel="noopener" data-track="whatsapp_click">
+          <span class="nav-contact__icon" aria-hidden="true"><WhatsAppGlyph size={18} /></span>
+          <span class="nav-contact__text"><small>WhatsApp</small><strong>Message us</strong></span>
+        </a>
+      </div>
       <a href="/quote" class="btn btn-primary">Get a Quote</a>
     </nav>
   </div>
@@ -166,7 +176,15 @@ const menuId = (href: string) => `menu-${href.replace(/\W+/g, '') || 'home'}`;
   .has-menu:is(.is-open, :hover) .nav-caret { color: var(--brand-strong); }
   .has-menu.is-open .nav-caret svg { transform: rotate(180deg); }
   .has-menu .nav-link.active + .nav-caret { background: color-mix(in oklab, var(--surface) 64%, var(--brand-soft)); color: var(--text-strong); }
-  .nav-phone { color: var(--brand-strong); font-weight: 700; font-size: .93rem; white-space: nowrap; border-left: 1px solid var(--border); padding-left: .95rem; }
+  /* Phone: an icon and a two-line label so it reads as a contact point, not stray text. */
+  .nav-contact { display: flex; align-items: center; }
+  .nav-phone, .nav-whatsapp { display: inline-flex; align-items: center; gap: .6rem; color: var(--navy); white-space: nowrap; text-decoration: none; }
+  .nav-contact__icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--mint-soft); color: var(--mint-strong); transition: background-color .25s ease, color .25s ease; }
+  .nav-contact__text { display: grid; line-height: 1.15; }
+  .nav-contact__text small { color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .01em; }
+  .nav-contact__text strong { color: var(--navy); font-size: .95rem; font-weight: 750; letter-spacing: -.01em; }
+  .nav-phone:hover .nav-contact__icon, .nav-phone:focus-visible .nav-contact__icon { background: var(--mint-strong); color: #fff; }
+  .nav-whatsapp { display: none; }
   .menu-toggle { display: none; }
   /* Small laptops: tighten the spacing so the phone number stays on one line without
      squeezing the logo. */
@@ -177,7 +195,9 @@ const menuId = (href: string) => `menu-${href.replace(/\W+/g, '') || 'home'}`;
     .nav-list { gap: .1rem; }
     .nav-link { padding-inline: .48rem; }
     .has-menu .nav-link { padding-right: .1rem; }
-    .nav-phone { padding-left: .65rem; font-size: .88rem; }
+    .nav-contact__icon { width: 32px; height: 32px; }
+    .nav-phone { gap: .45rem; }
+    .nav-contact__text strong { font-size: .88rem; }
     .nav :global(.btn) { padding-inline: 1rem; }
   }
 
@@ -332,13 +352,20 @@ const menuId = (href: string) => `menu-${href.replace(/\W+/g, '') || 'home'}`;
     .mega__link strong span { display: none; }
     .mega__flag { display: block; margin-top: .1rem; color: var(--mint-strong); font-size: .75rem; font-weight: 700; }
     .drop { padding-bottom: .8rem; }
-    .nav-phone { border: 0; padding: .9rem .2rem .5rem; }
-    .nav .btn { margin-top: .4rem; }
+    .nav-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
+    .nav-phone, .nav-whatsapp { display: flex; min-height: 58px; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .nav-whatsapp .nav-contact__icon { background: #e7f6ec; color: #1a8f45; }
+    .nav-contact__icon { width: 34px; height: 34px; }
+    .nav-contact__text strong { font-size: .9rem; }
+    .nav .btn { margin-top: .7rem; }
   }
+
+  @media (max-width: 370px) { .nav-contact { grid-template-columns: 1fr; } }
 
   @media (prefers-reduced-motion: reduce) {
     .submenu, .submenu__inner, .nav-caret svg, .mega__promo, .mega__col li, .drop li { transition: none !important; }
     .nav.open { animation: none; }
     .menu-toggle, .menu-toggle__text span, .menu-toggle__icon, .menu-toggle__icon i { transition: none; }
+    .nav-contact__icon { transition: none; }
   }
 </style>
