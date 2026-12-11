@@ -25,6 +25,7 @@ const onSite = service.delivery === 'site';
 const hours = turnaroundPromise.hours;
 const speed = turnaroundOf(service);
 const sameDay = Boolean(service.sameDay);
+const hasBackdrop = Astro.slots.has('hero-backdrop');
 
 const shortTitle = service.title
   .replace(' Assessments', '')
@@ -44,7 +45,7 @@ const steps = [
 ---
 
 <article class="sd">
-  <section class="sd-hero" data-sticky-after>
+  <section class:list={['sd-hero', { 'sd-hero--form': heroForm, 'sd-hero--backdrop': hasBackdrop }]} data-sticky-after>
     <slot name="hero-backdrop" />
     <div class="container sd-hero__grid">
       <div class="sd-hero__copy">
@@ -56,7 +57,7 @@ const steps = [
         <dl class="sd-facts enter-lift" style="--d:160ms">
           <div class="sd-facts__item sd-facts__item--accent"><dt>Turnaround</dt><dd>{speed.short}</dd></div>
           <div class="sd-facts__item"><dt>Starting fee</dt><dd>{price ? startingPrice(price) : 'Tailored quote'}</dd></div>
-          <div class="sd-facts__item"><dt>Coverage</dt><dd>Scotland & north of England</dd></div>
+          <div class="sd-facts__item sd-facts__item--coverage"><dt>Coverage</dt><dd>Scotland & north of England</dd></div>
         </dl>
 
         <div class="sd-actions enter-lift" style="--d:200ms">
@@ -197,6 +198,7 @@ const steps = [
   /* Hero */
   .sd-hero { position: relative; overflow: hidden; padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(4rem, 7vw, 6.5rem); background: radial-gradient(ellipse at 85% 0%, rgba(76, 175, 148, .12), transparent 45%), linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; }
   .sd-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to right, black, transparent 60%); }
+  .sd-hero--backdrop::before { display: none; }
   .sd-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
   .sd-crumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; color: rgba(214, 228, 238, .65); font-size: .82rem; font-weight: 600; }
   .sd-crumbs a { transition: color .2s ease; }
@@ -299,6 +301,12 @@ const steps = [
     .sd-facts { grid-template-columns: 1fr 1fr; }
     .sd-facts__item:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
     .sd-actions .sd-btn, .sd-cta__actions .sd-btn { width: 100%; }
+    .sd-hero--form { padding-top: 2.25rem; }
+    .sd-hero--form :is(.sd-crumbs, .sd-eyebrow) { display: none; }
+    .sd-hero--form .sd-hero__intro { margin-top: 1rem; }
+    .sd-hero--form .sd-facts { margin-top: 1.5rem; }
+    .sd-hero--form .sd-facts__item--coverage { display: none; }
+    .sd-hero--form .sd-actions { margin-top: 1.5rem; }
     .sd-badge strong { font-size: 2rem; }
     .sd-steps__list { grid-template-columns: 1fr; }
     .sd-sticky__info strong { font-size: .88rem; }
