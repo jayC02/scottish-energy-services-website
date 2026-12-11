@@ -9,8 +9,8 @@ export const siteConfig = {
    * Emitted as schema.org sameAs on every page. Add only URLs SES has confirmed it owns.
    */
   sameAs: [] as string[],
-  /** The office line is on WhatsApp Business (owner confirmed, Dec 2026). International format, digits only. */
-  whatsapp: '441412551360'
+  /** WhatsApp is on the mobile 07960 041069, not the office line (owner confirmed, Dec 2026). International format, digits only. */
+  whatsapp: '447960041069'
 };
 
 /** Opens a WhatsApp chat with the office, with a short greeting ready to send. */
