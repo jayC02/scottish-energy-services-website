@@ -45,6 +45,7 @@ const steps = [
 
 <article class="sd">
   <section class="sd-hero" data-sticky-after>
+    <slot name="hero-backdrop" />
     <div class="container sd-hero__grid">
       <div class="sd-hero__copy">
         <nav class="sd-crumbs enter-lift" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services">Services</a><span aria-hidden="true">/</span><span aria-current="page">{shortTitle}</span></nav>
