@@ -63,6 +63,7 @@ const steps = [
           <a class:list={['sd-btn sd-btn--primary', { 'sd-btn--to-form': heroForm }]} href={quoteHref} data-track={quoteTrack}>Get a fixed quote <span aria-hidden="true">→</span></a>
           <a class="sd-btn sd-btn--ghost" href={phoneHref}>Call {siteConfig.phone}</a>
         </div>
+        <slot name="hero-assessor" />
         {price && <p class="sd-hero__small enter-lift" style="--d:240ms">Starting price for standard assessments, excluding VAT. We confirm the full fee before work begins.</p>}
       </div>
 

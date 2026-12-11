@@ -4,6 +4,7 @@ import ServiceDetail from '../../components/ServiceDetail.astro';
 import FireInspection from '../../components/fire/FireInspection.astro';
 import FireReport from '../../components/fire/FireReport.astro';
 import FirePremises from '../../components/fire/FirePremises.astro';
+import FireAssessor from '../../components/fire/FireAssessor.astro';
 import FireHeroBackdrop from '../../components/fire/FireHeroBackdrop.astro';
 import FireLocal from '../../components/fire/FireLocal.astro';
 import { getServicePage } from '../../data/service-pages';
@@ -15,6 +16,7 @@ const heroForm = { service: 'Fire Risk Assessments (FRAs)', subject: 'Fire risk 
 <BaseLayout title={detail.title} description={detail.description} structuredData={schema}>
   <ServiceDetail service={service} heroForm={heroForm}>
     <FireHeroBackdrop slot="hero-backdrop" />
+    <FireAssessor slot="hero-assessor" />
     <Fragment slot="overview">
       <FireInspection />
       <FireReport />

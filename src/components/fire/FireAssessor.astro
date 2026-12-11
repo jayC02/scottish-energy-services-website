@@ -1,0 +1,25 @@
+---
+// The assessor, in the fire risk hero, so a visitor from the ad sees who does the work
+// and the IFSM registration straight away. Wording as the owner uses it on the Fire Risk
+// Scotland site (Dec 2026).
+---
+<div class="fa enter-lift" style="--d:220ms">
+  <img class="fa__photo" src="/images/team/raj-chall.webp" width="56" height="56" alt="Raj Chall BSc" decoding="async" />
+  <p class="fa__text"><strong>Raj Chall BSc</strong>, lead assessor. IFSM-registered fire risk assessor with 15 years in fire safety. He carries out every visit and writes every report.</p>
+  <span class="fa__logo"><img src="/images/accreditation/ifsm.webp" width="600" height="366" alt="Registered with the Institute of Fire Safety Managers (IFSM)" decoding="async" /></span>
+</div>
+
+<style>
+  .fa { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.1rem; max-width: 580px; margin-top: 1.5rem; padding-top: 1.3rem; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .fa__photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--mint); }
+  .fa__text { margin: 0; color: #c2d2df; font-size: .9rem; line-height: 1.55; }
+  .fa__text strong { color: #fff; font-weight: 750; }
+  .fa__logo { display: grid; place-items: center; padding: .45rem .6rem; border-radius: 8px; background: #fff; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6); }
+  .fa__logo img { width: auto; height: 56px; }
+
+  @media (max-width: 520px) {
+    .fa { grid-template-columns: auto minmax(0, 1fr); }
+    .fa__logo { grid-column: 1 / -1; justify-self: start; }
+    .fa__logo img { height: 50px; }
+  }
+</style>
