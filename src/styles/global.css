@@ -14,6 +14,7 @@
   --brand-soft: #deecf6;
   --accent: #2d9d85;
   --ring: rgba(15, 110, 165, 0.24);
+  --radius-button: 6px;
   --radius-sm: 12px;
   --radius: 18px;
   --radius-lg: 26px;
@@ -97,7 +98,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-button);
   border: 1px solid transparent;
   padding: .8rem 1.3rem;
   font-weight: 600;
@@ -105,6 +106,58 @@ img { max-width: 100%; display: block; }
   transition: all .25s ease;
   white-space: nowrap;
 }
+/* Services and pricing share the same category controls. */
+.category-nav:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.4rem, 3.5vw, 3rem);
+  box-shadow: inset 0 -1px var(--border);
+  margin-bottom: 1.5rem;
+}
+.category-nav button {
+  position: relative;
+  min-height: 48px;
+  padding: .7rem .125rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.category-nav button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.category-nav button:is(:hover, :focus-visible, [aria-pressed=true], [aria-selected=true]) { color: var(--brand-strong); }
+.category-nav button:is([aria-pressed=true], [aria-selected=true])::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .category-nav button::after { transition: transform .16s var(--ease-out); }
+}
+@media (max-width: 800px) {
+  .category-nav:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .75rem;
+    box-shadow: none;
+    margin-bottom: 1rem;
+  }
+  .category-nav[role=tablist]:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .category-nav button {
+    font-size: clamp(.8rem, 3.45vw, .92rem);
+    box-shadow: inset 0 -1px var(--border);
+    text-wrap: balance;
+  }
+}
+
 .btn-primary {
   background: linear-gradient(120deg, var(--brand), var(--brand-strong));
   color: #fff;

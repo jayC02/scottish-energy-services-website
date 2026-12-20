@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
-import { siteConfig, turnaroundPromise } from '../../data/site';
+import { siteConfig } from '../../data/site';
 const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
 ---
-<BaseLayout title="Energy Assessment Services Scotland" description="Commercial EPCs, Section 63, SAP, SBEM, DSM, TM59, DECs and fire risk assessments from Glasgow, with reports within 48 hours of the site visit.">
+<BaseLayout title="Energy Assessment Services Scotland" description="Commercial EPCs, Section 63, SAP, SBEM, DSM, TM59, DECs and fire risk assessments across Scotland and northern England.">
   <ServiceCards page />
   <section class="service-help">
     <div class="container">
@@ -12,7 +12,7 @@ const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
         <span class="service-help__block" aria-hidden="true"></span>
         <div class="service-help__copy">
           <h2>Not sure which assessment you need?</h2>
-          <p>Send the address, project stage and any drawings. We’ll confirm the right assessment, a fixed fee, and your report within {turnaroundPromise.hours} hours of our visit.</p>
+          <p>Send the address, project stage and any drawings. We’ll confirm which assessment you need and how much it will cost.</p>
         </div>
         <div class="service-help__actions">
           <a class="service-help__btn service-help__btn--mint" href="/quote">Discuss your project <span aria-hidden="true">→</span></a>
@@ -30,7 +30,7 @@ const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
   h2 { margin: 0; max-width: 20ch; color: #fff; font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
   p { max-width: 58ch; margin: 1rem 0 0; color: #c2d2df; line-height: 1.6; }
   .service-help__actions { display: flex; flex-direction: column; gap: .7rem; }
-  .service-help__btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: .85rem 1.4rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; color: #fff; font-weight: 750; white-space: nowrap; transition: transform .35s var(--ease-out), background-color .25s ease, border-color .25s ease; }
+  .service-help__btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: .85rem 1.4rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: var(--radius-button); color: #fff; font-weight: 750; white-space: nowrap; transition: transform .35s var(--ease-out), background-color .25s ease, border-color .25s ease; }
   .service-help__btn:hover { transform: translateY(-2px); border-color: #fff; }
   .service-help__btn--mint { border-color: transparent; background: linear-gradient(120deg, var(--brand-bright), var(--brand)); color: #fff; }
   .service-help__btn--mint:hover { filter: brightness(1.08); border-color: transparent; }

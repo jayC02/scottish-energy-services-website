@@ -254,8 +254,9 @@ const initializeTurnstile = (form) => {
 
   const siteKey = widget.getAttribute('data-sitekey')?.trim();
   if (!siteKey) {
-    setFieldError(form, 'turnstileToken', 'Captcha is currently unavailable. Please try again shortly or call us directly.');
-    if (statusEl) statusEl.textContent = 'Captcha is currently unavailable. Please try again shortly or call us directly.';
+    const fallback = form.querySelector('template[data-form-unavailable]');
+    if (statusEl && fallback) statusEl.replaceChildren(fallback.content.cloneNode(true));
+    else if (statusEl) statusEl.textContent = 'The form is unavailable. Please call or email us.';
     if (submitButton) submitButton.disabled = true;
     return;
   }
@@ -336,6 +337,13 @@ document.querySelectorAll('[data-ajax-form]').forEach((form) => {
   const serviceSelect = form.querySelector('select[name="service"]');
   const requestedOption = serviceSelect && Array.from(serviceSelect.options).find(option => option.dataset.serviceSlug === requestedService);
   if (requestedOption) serviceSelect.value = requestedOption.value;
+  const confirmation = form.parentElement.querySelector('[data-quote-success]');
+  confirmation?.querySelector('[data-another-quote]')?.addEventListener('click', () => {
+    confirmation.hidden = true;
+    form.hidden = false;
+    if (requestedOption) serviceSelect.value = requestedOption.value;
+    serviceSelect?.focus();
+  });
 
   // Forms near the top of landing pages load the captcha on first use, not with the page.
   if (form.hasAttribute('data-turnstile-lazy')) {
@@ -372,11 +380,12 @@ document.querySelectorAll('[data-ajax-form]').forEach((form) => {
       return;
     }
 
-    const defaultText = submitButton?.dataset.submitText || submitButton?.textContent || 'Submit';
+    const submitLabel = submitButton?.querySelector('[data-submit-label]') || submitButton;
+    const defaultText = submitButton?.dataset.submitText || submitLabel?.textContent || 'Submit';
     form.dataset.submitting = 'true';
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.textContent = 'Sending...';
+      submitLabel.textContent = 'Sending…';
     }
 
     if (statusEl) statusEl.textContent = 'Submitting your request...';
@@ -403,7 +412,7 @@ document.querySelectorAll('[data-ajax-form]').forEach((form) => {
 
         const message = payload?.message || 'We could not submit your request. Please try again.';
         if (statusEl) statusEl.textContent = message;
-        showToast(message, 'error');
+        if (!confirmation) showToast(message, 'error');
         form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
@@ -411,18 +420,26 @@ document.querySelectorAll('[data-ajax-form]').forEach((form) => {
       form.reset();
       resetCaptcha();
       window.sesTrackEvent?.(`${form.getAttribute('name')}_form_submitted`);
+      if (confirmation) {
+        form.querySelector('details')?.removeAttribute('open');
+        if (statusEl) statusEl.textContent = '';
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+        return;
+      }
       const successMessage = 'Thanks — your form was submitted successfully. We will get back to you shortly.';
       if (statusEl) statusEl.textContent = successMessage;
       showToast(successMessage, 'success');
     } catch (error) {
       if (statusEl) statusEl.textContent = 'Unable to send right now. Please try again in a moment.';
-      showToast('Unable to send right now. Please try again in a moment.', 'error');
+      if (!confirmation) showToast('Unable to send right now. Please try again in a moment.', 'error');
       resetCaptcha();
     } finally {
       delete form.dataset.submitting;
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = defaultText;
+        submitLabel.textContent = defaultText;
       }
     }
   });

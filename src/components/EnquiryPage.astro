@@ -1,22 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import QuoteRequestForm from './QuoteRequestForm.astro';
-import { siteConfig, turnaroundPromise } from '../data/site';
+import { siteConfig } from '../data/site';
 import { services } from '../data/services';
 
-// /contact and /quote share this layout with their own wording, so both stay in step.
 interface Props {
   metaTitle: string;
   metaDescription: string;
-  tag: string;
   heading: string;
   lead: string;
   cardTitle: string;
-  cardText: string;
+  cardText?: string;
   formType: 'contact' | 'quote';
   submitText: string;
 }
-const { metaTitle, metaDescription, tag, heading, lead, cardTitle, cardText, formType, submitText } = Astro.props;
+const { metaTitle, metaDescription, heading, lead, cardTitle, cardText, formType, submitText } = Astro.props;
+const isQuote = formType === 'quote';
 
 const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
 const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`;
@@ -24,26 +23,26 @@ const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encode
 const reasons = [
   'Fixed fee agreed before work starts',
   'Accredited energy assessors',
-  `Reports within ${turnaroundPromise.hours} hours of our visit`,
   'Covering Scotland and the north of England'
 ];
 
 const highlights = [
   { icon: 'bolt', title: `${services.length} specialist services`, text: 'EPCs, SAP, SBEM, Section 63, fire risk and more' },
-  { icon: 'clock', title: `${turnaroundPromise.hours}-hour turnaround`, text: 'From site visit to finished report' },
+  { icon: 'clock', title: 'Agreed delivery dates', text: 'We plan around your deadline' },
   { icon: 'map', title: 'Scotland and northern England', text: 'From Glasgow to Shetland and Yorkshire', href: '/areas' },
   { icon: 'shield', title: 'Accredited assessors', text: 'Through Elmhurst Energy and ecmk' }
 ];
 ---
 <BaseLayout title={metaTitle} description={metaDescription}>
-  <section class="contact-hero">
+  <section class:list={['contact-hero', { 'quote-page': isQuote }]}>
     <div class="contact-hero__photo" aria-hidden="true">
-      <img src="/images/contact/glasgow-clyde-sunset.webp" srcset="/images/contact/glasgow-clyde-sunset-small.webp 640w, /images/contact/glasgow-clyde-sunset.webp 1200w" sizes="(min-width: 901px) 48vw, 100vw" width="1200" height="1080" alt="" fetchpriority="high" decoding="async" />
+      <slot name="photo">
+        <img src="/images/contact/glasgow-clyde-sunset.webp" srcset="/images/contact/glasgow-clyde-sunset-small.webp 640w, /images/contact/glasgow-clyde-sunset.webp 1200w" sizes="(min-width: 901px) 48vw, 100vw" width="1200" height="1080" alt="" fetchpriority="high" decoding="async" />
+      </slot>
     </div>
 
     <div class="container contact-hero__layout">
       <div class="contact-hero__copy">
-        <p class="contact-hero__tag">{tag}</p>
         <h1>{heading}</h1>
         <p class="contact-hero__lead">{lead}</p>
 
@@ -74,13 +73,13 @@ const highlights = [
 
       <div class="contact-card">
         <h2>{cardTitle}</h2>
-        <p class="contact-card__text">{cardText}</p>
+        {cardText && <p class="contact-card__text">{cardText}</p>}
         <QuoteRequestForm formType={formType} submitText={submitText} />
       </div>
     </div>
   </section>
 
-  <section class="contact-highlights" aria-label="Why choose Scottish Energy Services">
+  {!isQuote && <section class="contact-highlights" aria-label="Why choose Scottish Energy Services">
     <ul class="container">
       {highlights.map(item => {
         const Tag = item.href ? 'a' : 'div';
@@ -99,7 +98,7 @@ const highlights = [
         );
       })}
     </ul>
-  </section>
+  </section>}
 </BaseLayout>
 
 <style>
@@ -140,7 +139,6 @@ const highlights = [
   .contact-hero__layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .contact-hero__copy { padding-top: .4rem; }
 
-  .contact-hero__tag { display: inline-block; margin: 0 0 1.1rem; padding: .3rem .75rem; border-radius: 8px; background: var(--brand-soft); color: var(--navy); font-size: .82rem; font-weight: 700; }
   h1 { margin: 0; color: var(--navy); font-size: clamp(2.6rem, 5.2vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
   .contact-hero__lead { margin: 1.1rem 0 0; max-width: 46ch; color: #3b4a5c; font-size: 1.04rem; line-height: 1.65; }
 
@@ -191,5 +189,34 @@ const highlights = [
     .contact-highlights ul { grid-template-columns: 1fr; }
     .contact-highlights li + li { border-left: 0; }
     .contact-highlights__item { padding-left: 0; }
+  }
+  .quote-page { padding-block: clamp(2rem, 4vw, 3.75rem); }
+  .quote-page .contact-hero__photo {
+    width: 64vw;
+    clip-path: none;
+    opacity: .66;
+    mask-image: linear-gradient(to right, transparent, #000 42%);
+  }
+  .quote-page .contact-hero__photo::after { background: linear-gradient(transparent 65%, #fdf8f6 100%); }
+  .quote-page .contact-card { width: 100%; border-radius: 10px; }
+  .quote-page .contact-card > h2 { margin-bottom: 1.2rem; }
+  .quote-page .contact-card:has(form[hidden]) > h2 { display: none; }
+  .quote-page .contact-reasons, .quote-page .contact-methods { margin-top: 1.6rem; }
+  .quote-page h1 { font-size: clamp(2.6rem, 4.5vw, 3.8rem); }
+  @media (max-width: 900px) {
+    .quote-page { padding-block: clamp(4.75rem, 18vw, 7rem) 1.5rem; background: #fff; }
+    .quote-page .contact-hero__photo {
+      position: absolute;
+      width: 100%;
+      height: clamp(9.5rem, 36vw, 13rem);
+      opacity: .85;
+      mask-image: linear-gradient(to bottom, #000 18%, rgba(0,0,0,.4) 52%, transparent 94%);
+    }
+    .quote-page .contact-hero__photo::after { background: linear-gradient(25deg, white 14%, transparent 60%); }
+    .quote-page .contact-hero__layout { gap: 1.25rem; max-width: 38rem; }
+    .quote-page .contact-hero__copy { padding: 0; }
+    .quote-page h1 { font-size: clamp(2rem, 7vw, 2.5rem); }
+    .quote-page .contact-hero__copy > :not(h1), .quote-page .contact-card > h2 { display: none; }
+    .quote-page .contact-card { border: 0; box-shadow: none; padding: 0; background: transparent; }
   }
 </style>

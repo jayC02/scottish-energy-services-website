@@ -97,9 +97,9 @@ const others = sectors.filter(item => item.id !== sector.id);
   .sector-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .sector-others { padding: 0 0 2.5rem; }
   .sector-others ul { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
-  .sector-others a { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font-size: .9rem; font-weight: 650; }
+  .sector-others a { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-button); background: #fff; color: var(--navy); font-size: .9rem; font-weight: 650; }
   .sector-others a:hover { border-color: var(--navy); }
-  .sector-others a span { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .35rem; border-radius: 999px; background: #eef3f7; color: var(--muted); font-size: .72rem; }
+  .sector-others a span { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .35rem; border-radius: var(--radius-button); background: #eef3f7; color: var(--muted); font-size: .72rem; }
 
   @media (max-width: 900px) {
     .sector-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,14 +1,31 @@
 ---
 import EnquiryPage from '../components/EnquiryPage.astro';
+import { Image, getImage } from 'astro:assets';
+import kelvingrove from '../assets/quote/kelvingrove.jpg';
+import clyde from '../assets/quote/clyde.jpg';
+
+const waterfront = await getImage({ src: clyde, widths: [640, 960, 1440], format: 'webp', quality: 82 });
 ---
 <EnquiryPage
   metaTitle="Request an Assessment Quote"
-  metaDescription="Request a quote for an EPC, Section 63 assessment, SAP, SBEM or building-performance study. Send your property address, service and target date."
-  tag="Quotes"
+  metaDescription="Request a quote for an EPC, Section 63 assessment, SAP, SBEM or building performance study. Send your property postcode, service and target date."
   heading="Request a quote"
-  lead="Send the service, property and deadline. We’ll confirm the scope and the full fixed fee before any work begins."
+  lead="Tell us about your project. We’ll confirm what’s included and agree a fixed fee before work begins."
   cardTitle="Your project"
-  cardText="The more you can tell us, the more accurate your quote. Send what you have and we’ll advise on the rest."
   formType="quote"
   submitText="Get a fixed quote"
-/>
+>
+  <picture slot="photo">
+    <source media="(max-width: 900px)" srcset={waterfront.srcSet.attribute} sizes="100vw" type="image/webp" />
+    <Image src={kelvingrove} width={1200} widths={[800, 1200, 1600]} sizes="64vw" format="webp" quality={74} alt="" loading="eager" fetchpriority="high" />
+  </picture>
+</EnquiryPage>
+
+<style>
+  picture, picture img { display: block; width: 100%; height: 100%; }
+  picture img { object-fit: cover; object-position: center 31%; }
+  @media (max-width: 900px) {
+    picture img { object-position: center 16%; }
+  }
+  :global(body:has(.quote-page) .wa-float) { display: none; }
+</style>

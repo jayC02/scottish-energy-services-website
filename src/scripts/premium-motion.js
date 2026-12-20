@@ -82,15 +82,7 @@ if (filterBar) {
       cards.forEach((card) => {
         const match = filter === 'all' || card.dataset.category === filter;
         card.hidden = !match;
-        if (match) {
-          card.style.setProperty('--d', `${shown * 60}ms`);
-          shown += 1;
-          if (!reduced) {
-            card.classList.remove('card-pop');
-            void card.offsetWidth;
-            card.classList.add('card-pop');
-          }
-        }
+        if (match) shown += 1;
       });
       if (status) status.textContent = `Showing ${shown} service${shown === 1 ? '' : 's'}`;
     });

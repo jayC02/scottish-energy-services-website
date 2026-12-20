@@ -41,8 +41,8 @@ const stats = [
 <script>import '../scripts/count-to.js';</script>
 
 <style>
-  .tr { --tr-ink: #fff; --tr-muted: #b9cad8; --tr-line: rgba(255, 255, 255, .12); --tr-accent: var(--mint); --tr-chip: rgba(255, 255, 255, .06); --tr-fade: #0d1d2d; }
-  .tr--light { --tr-ink: var(--navy); --tr-muted: var(--muted); --tr-line: var(--line); --tr-accent: var(--mint-strong); --tr-chip: #f1f5f9; --tr-fade: #fff; }
+  .tr { --tr-ink: #fff; --tr-muted: #b9cad8; --tr-line: rgba(255, 255, 255, .12); --tr-accent: var(--mint); --tr-fade: #0d1d2d; }
+  .tr--light { --tr-ink: var(--navy); --tr-muted: var(--muted); --tr-line: var(--line); --tr-accent: var(--mint-strong); --tr-fade: #fff; }
 
   .tr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--tr-line); }
   .tr-stats li { display: flex; flex-direction: column; gap: .35rem; padding: 1.4rem 1.2rem 1.4rem 0; }
@@ -58,7 +58,7 @@ const stats = [
   .tr-row__track { display: flex; gap: .6rem; width: max-content; margin: 0; padding: 0; list-style: none; animation: tr-drift var(--dur) linear infinite; }
   .tr-row--reverse .tr-row__track { animation-direction: reverse; }
   .tr-rows:hover .tr-row__track { animation-play-state: paused; }
-  .tr-row__track li { flex: none; padding: .5rem .95rem; border: 1px solid var(--tr-line); border-radius: 999px; background: var(--tr-chip); color: var(--tr-ink); font-size: .86rem; font-weight: 600; white-space: nowrap; }
+  .tr-row__track li { flex: none; padding: 0 .8rem; border-left: 1px solid var(--tr-line); color: var(--tr-ink); font-size: .86rem; font-weight: 600; white-space: nowrap; }
   .tr-row--reverse .tr-row__track li { color: var(--tr-muted); font-weight: 550; }
   @keyframes tr-drift { to { transform: translateX(calc(-50% - .3rem)); } }
 

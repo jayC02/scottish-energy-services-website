@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CoverageMap from '../components/CoverageMap.astro';
 import CTASection from '../components/CTASection.astro';
 import { coverageFaqs, coverageRegions, coverageReviewed, projectPins, projectsInRegion } from '../data/coverage';
-import { siteConfig, turnaroundPromise } from '../data/site';
+import { siteConfig } from '../data/site';
 
 const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
 const nations = ['Scotland', 'North of England'] as const;
@@ -53,7 +53,7 @@ const listNames = (names: string[]) => names.length < 2 ? names.join('') : `${na
     <div class="container">
       <div class="cover-intro">
         <h2 id="towns-heading">Towns and cities we cover</h2>
-        <p>These are some of the places we cover, not a full list. The white pins on the map mark {projectPins.length} towns where we’ve completed projects. Wherever you are, your report arrives within {turnaroundPromise.hours} hours of our visit.</p>
+        <p>These are some of the places we cover, not a full list. The white pins on the map mark {projectPins.length} towns where we’ve completed projects.</p>
       </div>
       {nations.map(nation => (
         <div class="cover-nation">

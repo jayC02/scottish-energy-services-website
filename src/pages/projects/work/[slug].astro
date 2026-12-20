@@ -8,7 +8,7 @@ import ProjectCard from '../../../components/ProjectCard.astro';
 import { projectLog, codeLabel, yearsLabel, type LoggedProject } from '../../../data/project-log';
 import { sectorById } from '../../../data/project-sectors';
 import { whatWeDid, summaryOf, relatedTo, caseStudiesIn, projectsIn } from '../../../data/project-archive';
-import { services, turnaroundOf } from '../../../data/services';
+import { services } from '../../../data/services';
 import { quoteLink } from '../../../data/pricing';
 
 export function getStaticPaths() { return projectLog.map(project => ({ params: { slug: project.slug }, props: { project } })); }
@@ -60,7 +60,7 @@ const summary = summaryOf(project);
         <li><strong>Tell us about the property.</strong> Send the address, the building type and your deadline.</li>
         <li><strong>Fixed quote, agreed upfront.</strong> We confirm the scope and fee before any work starts.</li>
         <li><strong>We visit the site or review the drawings.</strong> Surveys for existing buildings; drawings and specifications for new builds.</li>
-        <li><strong>Report within 48 hours.</strong> From the site visit, or from receiving complete drawings for design-stage work.</li>
+        <li><strong>Receive your results.</strong> We send the report or calculations and explain the next steps.</li>
       </ol>
     </div>
 
@@ -71,7 +71,6 @@ const summary = summaryOf(project);
         <div><dt>{project.services.length > 1 ? 'Services' : 'Service'}</dt><dd>{serviceInfo.map((info, i) => <>{i > 0 && ', '}<a href={`/services/${info.slug}`}>{info.title}</a></>)}</dd></div>
         <div><dt>{project.fromYear === project.toYear ? 'Year' : 'Years'}</dt><dd>{yearsLabel(project)}</dd></div>
         {project.count && project.count > 1 && <div><dt>Assessments</dt><dd>{project.count}</dd></div>}
-        {primary && <div><dt>Turnaround</dt><dd>{turnaroundOf(primary).label}</dd></div>}
       </dl>
       {primary && <a class="btn btn-primary work-cta" href={quoteLink(primary.slug)}>Quote for a similar project <span aria-hidden="true">→</span></a>}
     </aside>

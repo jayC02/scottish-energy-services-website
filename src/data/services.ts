@@ -36,18 +36,6 @@ const DESK_TURNAROUND = 'Your results are issued within 48 hours of receiving co
 
 export const services: Service[] = [
   {
-    slug: 'commercial-epcs',
-    title: 'Commercial EPCs',
-    short: 'Energy Performance Certificates for commercial properties across Scotland and the north of England.',
-    intro: 'We assess the energy efficiency of your building and provide a legally compliant EPC, including practical recommendations to improve rating and reduce running costs.',
-    highlights: ['Suitable for sales, lettings, and compliance', '48-hour turnaround after the site visit', 'Clear guidance on improving ratings'],
-    forWho: ['Commercial landlords and asset managers', 'Property agencies and transaction teams', 'Developers completing new commercial space'],
-    whatIncluded: ['On-site non-domestic assessment', 'Accredited EPC lodgement and certificate issue', 'Practical improvement recommendations'],
-    turnaround: SITE_TURNAROUND,
-    category: 'certificates',
-    delivery: 'site'
-  },
-  {
     slug: 'saps',
     title: 'SAP calculations',
     short: 'SAP calculations for new builds and residential developments.',
@@ -58,6 +46,18 @@ export const services: Service[] = [
     turnaround: DESK_TURNAROUND,
     category: 'modelling',
     delivery: 'desk'
+  },
+  {
+    slug: 'commercial-epcs',
+    title: 'Commercial EPCs',
+    short: 'Energy Performance Certificates for commercial properties across Scotland and the north of England.',
+    intro: 'We assess the energy efficiency of your building and provide a legally compliant EPC, including practical recommendations to improve rating and reduce running costs.',
+    highlights: ['Suitable for sales, lettings, and compliance', 'Accredited assessors', 'Clear guidance on improving ratings'],
+    forWho: ['Commercial landlords and asset managers', 'Property agencies and transaction teams', 'Developers completing new commercial space'],
+    whatIncluded: ['On-site non-domestic assessment', 'Accredited EPC lodgement and certificate issue', 'Practical improvement recommendations'],
+    turnaround: SITE_TURNAROUND,
+    category: 'certificates',
+    delivery: 'site'
   },
   {
     slug: 'sbem-calculations',

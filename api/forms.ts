@@ -73,7 +73,7 @@ const validateSubmission = (values: SubmissionValues): ValidationErrors => {
   }
   if (/[\x00-\x1f\x7f]/.test(values.email) || /[\x00-\x1f\x7f]/.test(values.name)) errors.email = 'Please enter valid contact details.';
   if (values.sourcePage && !/^\/(?!\/)[a-zA-Z0-9/_-]*$/.test(values.sourcePage)) errors.sourcePage = 'Invalid source page.';
-  return { ...errors, ...validateQuoteDetails(values.propertyDetails) };
+  return { ...errors, ...validateQuoteDetails({ ...values.propertyDetails, formType: values.formType, sourcePage: values.sourcePage }) };
 };
 
 const verifyTurnstileToken = async (token: string, ipAddress: string | undefined): Promise<boolean> => {

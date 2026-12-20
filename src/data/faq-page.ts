@@ -45,7 +45,7 @@ const pricing: FaqGroup = {
     { question: 'Do your advertised prices include VAT?', answer: `No. ${vatNote}` },
     {
       question: 'How quickly can you complete an assessment?',
-      answer: 'We aim to complete every service within 48 hours of visiting the site. For design-stage work such as SAP, SBEM and modelling, the 48 hours runs from receiving complete drawings and project information. Domestic EPCs and Legionella risk assessments are completed the same day as the visit. Tell us your deadline when enquiring and we will confirm the visit date with your quote.'
+      answer: 'We aim to issue reports within 48 hours of the site visit. For design work, the clock starts when we receive the complete drawings and project details. We complete domestic EPCs and Legionella risk assessments on the day of the visit.'
     },
     {
       question: 'Can you quote for larger buildings or portfolios?',

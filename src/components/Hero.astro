@@ -1,5 +1,143 @@
 ---
-import HomeScrollHero from './HomeScrollHero.jsx';
+import { turnaroundPromise } from '../data/site';
 ---
 
-<HomeScrollHero client:load />
+<section class="home-hero" aria-labelledby="home-title">
+  <video muted loop playsinline preload="none" data-playback="play" poster="/images/hero/hero-background-poster.webp" aria-hidden="true">
+    <source src="/videos/hero-background-720.mp4" media="(max-width: 760px)" type="video/mp4" />
+    <source src="/videos/hero-background.mp4" type="video/mp4" />
+  </video>
+  <div class="container">
+    <h1 id="home-title">Energy assessments and building compliance</h1>
+    <p>EPCs, SAP and SBEM calculations, fire risk assessments and modelling across Scotland and the north of England.</p>
+    <p class="promise">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="10" fill="currentColor" />
+        <path d="m5.5 10 3 3 6-6" fill="none" stroke="var(--navy)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Reports within {turnaroundPromise.hours} hours of our site visit.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary quote" href="/quote">Request a quote</a>
+      <a class="btn explore" href="#services">Explore services
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+  <button type="button" class="playback" hidden aria-label="Play background video">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+      <path class="play" d="M5 2 16 9 5 16Z" />
+      <path class="pause" d="M4 3h3v12H4zm7 0h3v12h-3z" />
+    </svg>
+  </button>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.home-hero video');
+  const button = document.querySelector<HTMLButtonElement>('.home-hero .playback');
+  if (video && button) {
+    const updateButton = () => {
+      button.classList.toggle('playing', !video.paused);
+      button.setAttribute('aria-label', window.sesVideosPaused ? 'Play videos' : video.paused ? 'Play background video' : 'Pause background video');
+    };
+    video.addEventListener('play', updateButton);
+    video.addEventListener('pause', updateButton);
+    video.addEventListener('error', () => { button.hidden = true; });
+    button.addEventListener('click', () => {
+      video.dataset.playback = video.paused ? 'play' : 'pause';
+      if (window.sesVideosPaused) {
+        document.querySelector<HTMLButtonElement>('[data-pause-videos]')?.click();
+      } else if (video.paused) {
+        video.play().catch(updateButton);
+      } else {
+        video.pause();
+      }
+    });
+    // The site-wide motion script handles initial playback and reduced motion.
+    button.hidden = false;
+    updateButton();
+  }
+</script>
+
+<style>
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(2.5rem, 7svh, 5rem);
+    background: var(--navy);
+    color: white;
+  }
+  video, .home-hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    object-fit: cover;
+  }
+  .home-hero::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(3 19 34 / 90%), rgb(3 19 34 / 72%) 45%, rgb(3 19 34 / 8%) 90%);
+  }
+  h1 {
+    margin: 0;
+    max-width: 23ch;
+    font-size: clamp(2.5rem, 4.25vw, 3.9rem);
+    font-weight: var(--fw-display);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  p {
+    max-width: 54ch;
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .promise { display: flex; gap: .5rem; margin-top: .4rem; font-weight: 700; }
+  .promise svg { flex: none; margin-top: .25em; width: 1em; height: 1em; color: #62dfb2; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+  .btn { min-height: 44px; font-weight: 700; transition: transform .16s ease, filter .16s ease, background-color .16s ease; }
+  .explore, .playback { border: 1px solid rgb(255 255 255 / 70%); background: rgb(3 19 34 / 48%); color: white; }
+  .explore:hover, .playback:hover { background: var(--navy); }
+  .playback {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 4vw;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .playback svg { display: block; margin: auto; }
+  .playback path { transition: opacity .14s ease, filter .14s ease; }
+  .playing .play, .playback:not(.playing) .pause { opacity: 0; filter: blur(2px); }
+  .explore svg { transition: transform .16s ease; }
+  .explore:is(:hover, :focus-visible) svg { transform: translateY(2px); }
+  .btn:active { transform: scale(.97); transition-duration: .07s; }
+  :is(a, button):focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .explore svg, .playback path { transition: none; }
+    .btn:is(:hover, :active), .explore:is(:hover, :focus-visible) svg { transform: none; }
+  }
+  @media (max-width: 980px) {
+    .home-hero::before { background: linear-gradient(90deg, rgb(3 19 34 / 85%), rgb(3 19 34 / 60%) 75%, rgb(3 19 34 / 30%)); }
+  }
+  @media (max-width: 600px) {
+    .home-hero { padding-block: 3.25rem 2rem; }
+    .home-hero::before { background: linear-gradient(180deg, rgb(3 19 34 / 46%), rgb(3 19 34 / 78%) 65%); }
+    h1 { font-size: clamp(2rem, 9.5vw, 2.65rem); }
+    p { font-size: 1rem; }
+    .actions { gap: .5rem; margin-top: 1.25rem; }
+    .btn { padding: .75rem .9rem; font-size: .875rem; }
+    .playback { top: .5rem; bottom: auto; }
+  }
+  @media (max-width: 355px) {
+    .btn { padding-inline: .75rem; }
+    .explore svg { display: none; }
+  }
+</style>

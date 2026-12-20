@@ -5,7 +5,7 @@ const limit = Astro.props.limit ?? 6;
 const general = faqColumns[0][0];
 const pricing = faqColumns[0][1];
 const generalItems = [general.items[0], general.items[2], general.items[3]].slice(0, limit);
-const pricingItems = pricing.items.slice(0, Math.max(0, limit - generalItems.length));
+const pricingItems = [pricing.items[0], pricing.items[1], pricing.items[3]].slice(0, Math.max(0, limit - generalItems.length));
 ---
 <section class="section surface-band">
   <div class="container">

@@ -1,9 +1,11 @@
 ---
+import { quoteLink } from '../data/pricing';
 import content from '../data/service-content.json';
 import type { ServiceSlug } from '../data/service-pages';
 import { siteConfig } from '../data/site';
 const { slug } = Astro.props as { slug: ServiceSlug };
 const detail = content[slug];
+const quoteHref = slug === 'fras' ? '#quote' : quoteLink(slug);
 const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
 ---
 <section class="sk" aria-labelledby="sk-heading">
@@ -15,7 +17,7 @@ const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
       <div class="sk__help">
         <strong>Rather talk it through?</strong>
         <a href={phoneHref}>{siteConfig.phone}</a>
-        <a href="/quote">Send us your project details →</a>
+        <a href={quoteHref}>Send us your project details →</a>
       </div>
       <p class="sk__reviewed">Last reviewed <time datetime={detail.reviewed}>23 September 2026</time> against the official and technical sources listed.</p>
       <!-- TODO: Add a named SES technical reviewer and verified credentials when supplied by the business. -->
@@ -32,7 +34,7 @@ const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
         <summary><h3>What information should I send?</h3><span class="sk__icon" aria-hidden="true"></span></summary>
         <div class="sk__body">
           <ul>{detail.inputs.map(input => <li>{input}</li>)}</ul>
-          <p>Send what you have through our <a href="/quote">quote form</a> or <a href="/contact">contact us</a> for advice.</p>
+          <p>Send what you have through our <a href={quoteHref}>quote form</a> or <a href="/contact">contact us</a> for advice.</p>
         </div>
       </details>
       <details id="assessment-sources" class="sk__item" data-animate>
@@ -89,7 +91,7 @@ const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, '')}`;
   .sk__related { margin-top: 2.2rem; }
   .sk__related h3 { margin: 0 0 .9rem; color: var(--navy); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
   .sk__related ul { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
-  .sk__related a { display: inline-flex; gap: .45rem; padding: .6rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; color: var(--navy); font-size: .88rem; font-weight: 700; transition: border-color .25s ease, background-color .25s ease, color .25s ease; }
+  .sk__related a { display: inline-flex; gap: .45rem; padding: .6rem 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-button); background: #fff; color: var(--navy); font-size: .88rem; font-weight: 700; transition: border-color .25s ease, background-color .25s ease, color .25s ease; }
   .sk__related a span { color: var(--mint-strong); transition: transform .3s var(--ease-out); }
   .sk__related a:hover { border-color: var(--brand); background: var(--brand); color: #fff; }
   .sk__related a:hover span { color: #fff; transform: translateX(3px); }
