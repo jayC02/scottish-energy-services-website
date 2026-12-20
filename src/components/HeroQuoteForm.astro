@@ -115,7 +115,7 @@ const id = 'hq';
   .hq select.is-picked { border-color: var(--mint-strong); background-color: var(--mint-soft); }
   .hq :global(.field-error:empty) { display: none; }
   .hq__captcha:has(.cf-turnstile:empty) { display: none; }
-  .hq__submit { min-height: 52px; border: 0; border-radius: 999px; background: linear-gradient(120deg, var(--brand-bright), var(--brand)); color: #fff; font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(26, 127, 191, .8); transition: filter .2s ease, transform .3s var(--ease-out); }
+  .hq__submit { min-height: 52px; border: 0; border-radius: var(--radius-button); background: linear-gradient(120deg, var(--brand-bright), var(--brand)); color: #fff; font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(26, 127, 191, .8); transition: filter .2s ease, transform .3s var(--ease-out); }
   .hq__submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
   .hq__submit:disabled { opacity: .7; cursor: progress; transform: none; }
   .hq__status:empty { display: none; }

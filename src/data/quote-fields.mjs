@@ -1,4 +1,4 @@
-// Optional quotation details shared by the form, client validation and endpoint.
+// Quotation details shared by the form, client validation and endpoint.
 export const quoteFields = [
   { name: 'propertyAddress', label: 'Property address or postcode', limit: 300, options: [] },
   { name: 'propertyType', label: 'Property type', limit: 120, options: [], placeholder: 'e.g. office, shop, flat or mixed-use building' },
@@ -10,6 +10,10 @@ export const quoteFields = [
 
 export function validateQuoteDetails(values) {
   const errors = {};
+  // Only the full quote page requires a location. A postcode district is enough for a new site.
+  if (values.formType === 'quote' && values.sourcePage === '/quote' && !String(values.propertyAddress || '').trim()) {
+    errors.propertyAddress = 'Enter the property postcode or the first part of it.';
+  }
   for (const field of quoteFields) {
     const value = String(values[field.name] || '').trim();
     if (value.length > field.limit) errors[field.name] = `Please use no more than ${field.limit} characters.`;

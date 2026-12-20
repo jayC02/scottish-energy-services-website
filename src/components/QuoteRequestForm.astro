@@ -1,89 +1,94 @@
 ---
 import { quoteFields } from '../data/quote-fields.mjs';
+import { siteConfig } from '../data/site';
 interface Props {
   formType: 'contact' | 'quote';
   submitText?: string;
 }
 
 const { formType, submitText = 'Send enquiry' } = Astro.props;
+const compact = formType === 'quote';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
 // Keep form values stable for the API when service headings change.
 const serviceSlugs: Record<string, string> = {
-  'Commercial EPCs': 'commercial-epcs',
-  'Domestic EPCs': 'domestic-epcs-and-legionellas',
   'SAPs': 'saps',
+  'Commercial EPCs': 'commercial-epcs',
   'SBEM Calculations': 'sbem-calculations',
   'Fire Risk Assessments (FRAs)': 'fras',
   'Section 63 Assessments': 'section-63-assessments',
   'DECs': 'decs',
   'Overheating Assessments (TM59)': 'overheating-assessments-tm59',
-  'Dynamic Simulation Modelling (DSM)': 'dynamic-simulation-modelling-dsm'
+  'Dynamic Simulation Modelling (DSM)': 'dynamic-simulation-modelling-dsm',
+  'Domestic EPCs': 'domestic-epcs',
+  'Legionella Risk Assessments': 'legionella'
 };
+const serviceOptions = [...Object.keys(serviceSlugs), 'Other'];
 
-const serviceOptions = [
-  'Commercial EPCs',
-  'Domestic EPCs',
-  'Legionella Risk Assessments',
-  'SAPs',
-  'SBEM Calculations',
-  'Fire Risk Assessments (FRAs)',
-  'Section 63 Assessments',
-  'DECs',
-  'Overheating Assessments (TM59)',
-  'Dynamic Simulation Modelling (DSM)',
-  'Other'
-];
+const fields = compact
+  ? ['service', 'propertyAddress', 'message', 'name', 'email']
+  : ['name', 'email', 'phone', 'service', 'propertyAddress', 'message'];
+
+const displayNames: Record<string, string> = {
+  SAPs: 'SAP calculations',
+  'SBEM Calculations': 'SBEM calculations',
+  DECs: 'Display Energy Certificates',
+  Other: 'Other or unsure'
+};
 ---
-<form class="enquiry-form" data-ajax-form name={formType} method="post" action="/api/forms" novalidate>
+<form class:list={['enquiry-form', { 'quote-form': compact }]} data-ajax-form name={formType} method="post" action="/api/forms" novalidate>
   <input type="hidden" name="formType" value={formType} />
   <input type="hidden" name="sourcePage" value={Astro.url.pathname} />
 
   <div class="enquiry-form__grid">
-    <label>
-      <span>Name <b class="req" aria-hidden="true">*</b></span>
-      <input required type="text" name="name" maxlength="120" placeholder="Your name" aria-describedby={`${formType}-name-error`} autocomplete="name" />
-      <span class="field-error" id={`${formType}-name-error`} data-error-for="name" aria-live="polite"></span>
-    </label>
-
-    <label>
-      <span>Email <b class="req" aria-hidden="true">*</b></span>
-      <input required type="email" name="email" maxlength="254" placeholder="you@company.co.uk" aria-describedby={`${formType}-email-error`} autocomplete="email" />
-      <span class="field-error" id={`${formType}-email-error`} data-error-for="email" aria-live="polite"></span>
-    </label>
-
-    <label>
-      <span>Phone</span>
-      <input type="tel" name="phone" maxlength="20" placeholder="Your phone number" aria-describedby={`${formType}-phone-error`} autocomplete="tel" />
-      <span class="field-error" id={`${formType}-phone-error`} data-error-for="phone" aria-live="polite"></span>
-    </label>
-
-    <label>
-      <span>Service <b class="req" aria-hidden="true">*</b></span>
-      <select name="service" required aria-describedby={`${formType}-service-error`}>
-        <option value="">Select a service</option>
-        {serviceOptions.map((option) => <option value={option} data-service-slug={serviceSlugs[option]}>{option}</option>)}
-      </select>
-      <span class="field-error" id={`${formType}-service-error`} data-error-for="service" aria-live="polite"></span>
-    </label>
-
-    <label class="full">
-      <span>Property address or postcode</span>
-      <input type="text" name="propertyAddress" maxlength={quoteFields[0].limit} placeholder="e.g. G2 4JR" aria-describedby={`${formType}-propertyAddress-error`} autocomplete="off" />
-      <span class="field-error" id={`${formType}-propertyAddress-error`} data-error-for="propertyAddress" aria-live="polite"></span>
-    </label>
-
-    <label class="full">
-      <span>Project details <b class="req" aria-hidden="true">*</b></span>
-      <textarea required name="message" rows="3" maxlength="10000" placeholder="What’s the building, what do you need and when do you need it by?" aria-describedby={`${formType}-message-error`}></textarea>
-      <span class="field-error" id={`${formType}-message-error`} data-error-for="message" aria-live="polite"></span>
-    </label>
+    {fields.map(field => <>
+      {field === 'service' && <label>
+          <span>Service <b class="req" aria-hidden="true">*</b></span>
+          <select name="service" required aria-describedby={`${formType}-service-error`}>
+            <option value="">Select a service</option>
+            {serviceOptions.map((option) => <option value={option} data-service-slug={serviceSlugs[option]}>{displayNames[option] ?? option}</option>)}
+          </select>
+          <span class="field-error" id={`${formType}-service-error`} data-error-for="service" aria-live="polite"></span>
+        </label>}
+      {field === 'message' && <label class="full">
+          <span>Project details <b class="req" aria-hidden="true">*</b></span>
+          <textarea required name="message" rows={compact ? 2 : 3} maxlength="10000" placeholder={compact ? 'Building type, size and deadline' : 'What’s the building, what do you need and when do you need it by?'} aria-describedby={`${formType}-message-error`}></textarea>
+          <span class="field-error" id={`${formType}-message-error`} data-error-for="message" aria-live="polite"></span>
+        </label>}
+      {field === 'name' && <label>
+          <span>Name <b class="req" aria-hidden="true">*</b></span>
+          <input required type="text" name="name" maxlength="120" placeholder="Your name" aria-describedby={`${formType}-name-error`} autocomplete="name" />
+          <span class="field-error" id={`${formType}-name-error`} data-error-for="name" aria-live="polite"></span>
+        </label>}
+      {field === 'email' && <label>
+          <span>Email <b class="req" aria-hidden="true">*</b></span>
+          <input required type="email" name="email" maxlength="254" placeholder="you@example.uk" aria-describedby={`${formType}-email-error`} autocomplete="email" />
+          <span class="field-error" id={`${formType}-email-error`} data-error-for="email" aria-live="polite"></span>
+        </label>}
+      {field === 'phone' && <label>
+          <span>Phone</span>
+          <input type="tel" name="phone" maxlength="20" placeholder="Your phone number" aria-describedby={`${formType}-phone-error`} autocomplete="tel" />
+          <span class="field-error" id={`${formType}-phone-error`} data-error-for="phone" aria-live="polite"></span>
+        </label>}
+      {field === 'propertyAddress' && <label class:list={{ full: !compact }}>
+          <span>{compact ? 'Property postcode' : 'Property address or postcode'} {compact && <b class="req" aria-hidden="true">*</b>}</span>
+          <input required={compact} type="text" name="propertyAddress" maxlength={quoteFields[0].limit} placeholder="e.g. G2 4JR" aria-describedby={`${formType}-propertyAddress-error`} autocomplete={compact ? 'section-property postal-code' : 'off'} />
+          <span class="field-error" id={`${formType}-propertyAddress-error`} data-error-for="propertyAddress" aria-live="polite"></span>
+        </label>}
+    </>)}
   </div>
 
   <details class="enquiry-form__more">
-    <summary><span>Add more property details</span> <small>(optional)</small></summary>
-    <p>These help us confirm the scope and fee. Not sure what you need? Send what you have and we’ll advise.</p>
+    <summary><span>{compact ? 'Add phone or property details' : 'Add more property details'}</span> <small>(optional)</small></summary>
+    {!compact && <p>These help us confirm the scope and fee. Not sure what you need? Send what you have and we’ll advise.</p>}
     <div class="enquiry-form__grid">
+      {compact && (
+        <label>
+          <span>Phone</span>
+          <input type="tel" name="phone" maxlength="20" placeholder="Your phone number" aria-describedby={`${formType}-phone-error`} autocomplete="tel" />
+          <span class="field-error" id={`${formType}-phone-error`} data-error-for="phone" aria-live="polite"></span>
+        </label>
+      )}
       {quoteFields.slice(1).map(field => <label><span>{field.label}</span>
         {field.options.length ? <select name={field.name} aria-describedby={`${formType}-${field.name}-error`}>
           <option value="">Select if known</option>
@@ -107,16 +112,30 @@ const serviceOptions = [
 
   <button class="enquiry-form__submit" type="submit" data-submit-text={submitText}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.6 18-4.2-7.2L3 9.6 21 3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    <span>{submitText}</span>
+    <span data-submit-label>{submitText}</span>
   </button>
 
   <div class="form-status" data-form-status aria-live="polite"></div>
+  <template data-form-unavailable>
+    Form unavailable. <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}>Call us</a> or <a href={`mailto:${siteConfig.email}`}>email us</a>.
+  </template>
   <p class="enquiry-form__privacy">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="currentColor" /><path d="m8.8 12 2.2 2.2 4.3-4.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    <span>We only use your details to respond to your enquiry. Read our <a href="/privacy">Privacy Policy</a>.</span>
+    <span>{compact ? 'We only use your details to reply.' : 'We only use your details to respond to your enquiry. Read our'} <a href="/privacy">Privacy Policy</a>.</span>
   </p>
   <noscript><p>Please enable JavaScript to use the protected enquiry form, or contact us by phone or email.</p></noscript>
 </form>
+{compact && (
+  <div class="quote-success" hidden data-quote-success tabindex="-1" role="status">
+    <svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="var(--mint-soft)" />
+      <path d="m9 16 5 5 9-10" stroke="var(--mint-strong)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <h2>Request received</h2>
+    <p>We’ll review your project and email you about your quote.</p>
+    <button type="button" data-another-quote>Request another quote</button>
+  </div>
+)}
 
 <style>
   .enquiry-form { display: grid; gap: 1rem; }
@@ -156,7 +175,7 @@ const serviceOptions = [
     width: 100%;
     min-height: 52px;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-button);
     background: linear-gradient(120deg, var(--navy-2), var(--navy));
     color: #fff;
     font: inherit;
@@ -180,5 +199,54 @@ const serviceOptions = [
   @media (prefers-reduced-motion: reduce) {
     .enquiry-form__more summary::before, .enquiry-form__submit { transition: none; }
     .enquiry-form__submit:hover { transform: none; }
+  }
+
+  .quote-form[hidden] { display: none; }
+  .quote-form, .quote-form .enquiry-form__grid { gap: .85rem 1rem; grid-template-columns: minmax(0, 1fr); }
+  .quote-form label:not(.sr-only) { gap: .3rem; color: var(--navy); line-height: 1.4; }
+  .quote-form :is(input, select, textarea) {
+    min-width: 0;
+    min-height: 48px;
+    padding: .7rem .8rem;
+    border: 1px solid #b2c4d3;
+    border-radius: var(--radius-button);
+    font-size: 1rem;
+    line-height: 1.4;
+    scroll-margin-top: 8rem;
+  }
+  .quote-form select { padding-right: 2rem; text-overflow: ellipsis; }
+  .quote-form textarea { min-height: 5rem; }
+  .quote-form :is(input, textarea)::placeholder { color: #637487; }
+  .quote-form [aria-invalid="true"] { border-color: #bd4747; }
+  .quote-form .enquiry-form__more summary {
+    display: flex;
+    min-height: 48px;
+    color: var(--brand-strong);
+    border-block: 1px solid var(--line);
+    line-height: 1.4;
+  }
+  .quote-form .enquiry-form__more .enquiry-form__grid { margin-top: 1rem; }
+  .quote-form .captcha-wrap { min-width: 0; gap: 0; }
+  .quote-form .form-status:empty { display: none; }
+  .form-status a { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+  .quote-form .enquiry-form__submit { background: linear-gradient(120deg, var(--brand), var(--brand-strong)); box-shadow: none; }
+  .quote-form .enquiry-form__submit:disabled { transform: none; cursor: default; }
+  .quote-form[data-submitting] .enquiry-form__submit { cursor: progress; }
+  .quote-success { padding: 1.5rem 0; scroll-margin-top: 7rem; }
+  .quote-success h2 { margin: .6rem 0 0; font-size: 1.5rem; color: var(--navy); }
+  .quote-success p { margin: .4rem 0 1rem; }
+  .quote-success button { min-height: 44px; border: none; padding: 0; color: var(--brand-strong); background: transparent; font: inherit; font-weight: 650; cursor: pointer; }
+  @media (min-width: 601px) {
+    .quote-form .enquiry-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .quote-form, .quote-form .enquiry-form__grid { row-gap: .625rem; }
+    .quote-form label:not(.sr-only) { gap: .2rem; }
+    .quote-form :is(input, select, textarea) { padding-block: .6rem; min-height: 46px; }
+    .quote-form textarea { min-height: 4.5rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .quote-success svg { animation: confirm .32s ease-out; }
+    @keyframes confirm { 0% { transform: scale(.88); } 55% { transform: scale(1.08); } }
   }
 </style>

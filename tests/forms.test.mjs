@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/forms.ts';
 
-const valid = { formType: 'quote', name: 'Test enquiry', email: 'test@example.invalid', phone: '', service: 'Commercial EPCs', message: 'A fictional test property enquiry.', sourcePage: '/quote', 'cf-turnstile-response': 'test-token' };
+const valid = { formType: 'quote', name: 'Test enquiry', email: 'test@example.invalid', phone: '', service: 'Commercial EPCs', propertyAddress: 'G2 4JR', message: 'A fictional test property enquiry.', sourcePage: '/quote', 'cf-turnstile-response': 'test-token' };
 async function submit(body, headers = {}, method = 'POST') {
   let code; let result;
   const response = { setHeader() {}, status(value) { code = value; return { json(value) { result = value; } }; } };
@@ -59,6 +59,19 @@ test('form endpoint validation and mocked delivery', async (t) => {
       assert.ok(email.html.includes('&lt;img'));
       assert.ok(!email.html.includes('<img'));
       assert.ok(calls.every(call => call.options.signal));
+    });
+    await t.test('the full quote requires a property location and includes it in the email', async () => {
+      calls = [];
+      for (const propertyAddress of [undefined, '   ']) {
+        const response = await submit({ ...valid, propertyAddress });
+        assert.equal(response.code, 400);
+        assert.match(response.result.errors.propertyAddress, /postcode/);
+      }
+      assert.equal(calls.length, 0);
+      assert.equal((await submit({ ...valid, propertyAddress: 'G12' })).code, 200);
+      assert.ok(JSON.parse(calls[1].options.body).text.includes('G12'));
+      assert.equal((await submit({ ...valid, sourcePage: '/services/fras', propertyAddress: '' })).code, 200);
+      assert.equal((await submit({ ...valid, sourcePage: '/contact', formType: 'contact', propertyAddress: '' })).code, 200);
     });
     await t.test('optional quotation details are validated before providers and delivered safely', async () => {
       calls = [];

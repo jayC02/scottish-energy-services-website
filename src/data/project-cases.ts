@@ -3,14 +3,14 @@ import { moreCaseStudies } from './project-cases-more';
 import { projectImages } from './project-images';
 
 export const projectServices = {
-  'commercial-epcs': { label: 'Commercial EPCs', href: '/services/commercial-epcs' },
   saps: { label: 'SAP calculations', href: '/services/saps' },
+  'commercial-epcs': { label: 'Commercial EPCs', href: '/services/commercial-epcs' },
   'sbem-calculations': { label: 'SBEM calculations', href: '/services/sbem-calculations' },
   'section-63-assessments': { label: 'Section 63', href: '/services/section-63-assessments' },
   decs: { label: 'Display Energy Certificates', href: '/services/decs' },
-  'residential-epcs': { label: 'Residential EPCs', href: '/services/domestic-epcs-and-legionellas' },
   'overheating-assessments-tm59': { label: 'TM59 overheating', href: '/services/overheating-assessments-tm59' },
-  'dynamic-simulation-modelling-dsm': { label: 'Dynamic simulation modelling', href: '/services/dynamic-simulation-modelling-dsm' }
+  'dynamic-simulation-modelling-dsm': { label: 'Dynamic simulation modelling', href: '/services/dynamic-simulation-modelling-dsm' },
+  'residential-epcs': { label: 'Residential EPCs', href: '/services/domestic-epcs-and-legionellas' }
 } as const;
 
 export type ProjectService = keyof typeof projectServices;

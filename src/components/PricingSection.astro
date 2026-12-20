@@ -1,7 +1,7 @@
 ---
-// Homepage price checker: one tab per service group, each service as a card
-// with its starting fee, turnaround and a quote link. Fees come from data/pricing.
-import { services, serviceCategories, turnaroundOf } from '../data/services';
+// Price checker: one tab per service group, each service as a card
+// with its starting fee and a quote link. Fees come from data/pricing.
+import { services, serviceCategories } from '../data/services';
 import { getServicePrice, pricingNote, vatNote, quoteLink } from '../data/pricing';
 
 const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -13,8 +13,7 @@ const groups = serviceCategories.map(category => ({
       slug: service.slug,
       title: price?.label ?? service.title,
       amount: price ? gbp.format(price.amount) : null,
-      bespoke: price?.bespoke ?? false,
-      turnaround: turnaroundOf(service).label
+      bespoke: price?.bespoke ?? false
     };
   })
 }));
@@ -37,10 +36,10 @@ const Heading = page ? 'h1' : 'h2';
       </div>
     </header>
 
-    <div class="price-tabs" role="tablist" aria-label="Service groups" data-price-tabs hidden>
+    <div class="category-nav" role="tablist" aria-label="Service groups" data-price-tabs hidden>
       {groups.map((group, i) => (
         <button type="button" role="tab" id={`price-tab-${group.id}`} aria-controls={`price-panel-${group.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-          {group.label} <span>{group.items.length}</span>
+          {group.label}
         </button>
       ))}
     </div>
@@ -56,10 +55,6 @@ const Heading = page ? 'h1' : 'h2';
                 {item.amount
                   ? <><small>From</small> {item.amount} <small>+ VAT</small></>
                   : <span class="price-card__tailored">Tailored quote</span>}
-              </p>
-              <p class="price-card__speed">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                {item.turnaround}
               </p>
               {item.bespoke && <p class="price-card__note">Larger sites quoted individually</p>}
               <div class="price-card__actions">
@@ -119,26 +114,10 @@ const Heading = page ? 'h1' : 'h2';
 <style>
   .price { padding: var(--section-space) 0; background: #f5f8fb; scroll-margin-top: 90px; }
 
-  /* Tabs: a segmented control in the site navy. */
-  .price-tabs { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1.6rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
-  .price-tabs[hidden] { display: none; }
-  .price-tabs button { display: inline-flex; align-items: center; gap: .5rem; padding: .62rem 1.05rem; border: 0; border-radius: 999px; background: transparent; color: var(--navy); font: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
-  .price-tabs button span { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; border-radius: 999px; background: #eaf0f5; color: var(--muted); font-size: .72rem; transition: inherit; }
-  .price-tabs button:hover { background: #eef3f7; }
-  .price-tabs button[aria-selected='true'] { background: var(--navy); color: #fff; }
-  .price-tabs button[aria-selected='true'] span { background: rgba(255, 255, 255, .18); color: #fff; }
-  .price-tabs button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-
   .price-panel + .price-panel { margin-top: 2rem; }
   .price-panel__label { margin: 0 0 .9rem; color: var(--navy); font-size: 1rem; font-weight: var(--fw-title); }
   .price--tabs .price-panel + .price-panel { margin-top: 0; }
   .price--tabs .price-panel__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .price--tabs .price-panel:not([hidden]) .price-card { animation: price-in .55s var(--ease-out) both; }
-  .price--tabs .price-panel:not([hidden]) .price-card:nth-child(2) { animation-delay: 60ms; }
-  .price--tabs .price-panel:not([hidden]) .price-card:nth-child(3) { animation-delay: 120ms; }
-  .price--tabs .price-panel:not([hidden]) .price-card:nth-child(4) { animation-delay: 180ms; }
-  @keyframes price-in { from { opacity: 0; transform: translateY(12px); } }
-
   /* Cards */
   .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
   .price-card { display: flex; flex-direction: column; gap: .55rem; padding: 1.4rem 1.4rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; transition: border-color .3s ease, box-shadow .4s var(--ease-out), transform .4s var(--ease-out); }
@@ -147,10 +126,10 @@ const Heading = page ? 'h1' : 'h2';
   .price-card__amount { margin: .35rem 0 0; color: var(--navy); font-size: 2.1rem; font-weight: var(--fw-display); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
   .price-card__amount small { color: var(--muted); font-size: .8rem; font-weight: 600; letter-spacing: 0; }
   .price-card__tailored { font-size: 1.35rem; letter-spacing: -.02em; }
-  .price-card__speed { display: inline-flex; align-items: center; gap: .4rem; margin: 0; color: var(--mint-strong); font-size: .82rem; font-weight: 650; }
   .price-card__note { margin: 0; color: var(--muted); font-size: .8rem; }
   .price-card__actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--line); }
-  .price-card__quote { padding: .5rem .95rem; border-radius: 999px; background: var(--brand); color: #fff; font-size: .85rem; font-weight: 650; transition: background-color .25s ease; }
+  .price-card__quote, .price-card__more { display: inline-flex; align-items: center; min-height: 44px; }
+  .price-card__quote { padding: .5rem .95rem; border-radius: var(--radius-button); background: var(--brand); color: #fff; font-size: .85rem; font-weight: 650; transition: background-color .25s ease; }
   .price-card__quote:hover { background: var(--brand-strong); }
   .price-card__more { color: var(--brand-strong); font-size: .85rem; font-weight: 650; }
   @media (hover: hover) {
@@ -167,12 +146,9 @@ const Heading = page ? 'h1' : 'h2';
   .price-note { max-width: 90ch; margin: 1.25rem 0 0; color: var(--muted); font-size: .84rem; }
 
   @media (max-width: 760px) {
-    .price-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 14px; scrollbar-width: none; }
-    .price-tabs button { flex: none; }
     .price-bespoke { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .price-card, .price-tabs button { transition: none; }
-    .price--tabs .price-panel:not([hidden]) .price-card { animation: none; }
+    .price-card { transition: none; }
   }
 </style>

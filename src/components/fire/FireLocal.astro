@@ -16,7 +16,7 @@ const factors = [
   <div class="container fl__grid">
     <div class="fl__copy">
       <h2 id="fl-heading">Glasgow, Edinburgh and the rest of Scotland</h2>
-      <p>We are based on Bath Street in Glasgow and carry out fire risk assessments across Glasgow, Edinburgh, the central belt and the rest of Scotland, and in the north of England. Wherever the premises are, the report follows within 48 hours of the visit.</p>
+      <p>We are based on Bath Street in Glasgow and carry out fire risk assessments across Glasgow, Edinburgh, the central belt and the rest of Scotland, and in the north of England.</p>
 
       {price && (
         <div class="fl-fee">
@@ -51,7 +51,7 @@ const factors = [
   .fl-fee li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--mint); }
   .fl-fee__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); }
   .fl-fee__foot p { margin: 0; color: #c2d2df; font-size: .9rem; }
-  .fl-fee__btn { display: inline-flex; align-items: center; min-height: 46px; padding: .7rem 1.3rem; border-radius: 999px; background: var(--mint); color: var(--navy); font-size: .93rem; font-weight: 800; text-decoration: none; transition: filter .2s ease; }
+  .fl-fee__btn { display: inline-flex; align-items: center; min-height: 46px; padding: .7rem 1.3rem; border-radius: var(--radius-button); background: var(--mint); color: var(--navy); font-size: .93rem; font-weight: 800; text-decoration: none; transition: filter .2s ease; }
   .fl-fee__btn:hover { filter: brightness(1.08); }
   .fl-fee__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .fl__map { max-width: 520px; justify-self: center; width: 100%; }
